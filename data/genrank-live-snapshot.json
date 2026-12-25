@@ -1,0 +1,2614 @@
+{
+  "schemaVersion": 1,
+  "source": "api-v2",
+  "apiConnected": true,
+  "capturedAt": "2026-12-24T02:59:12.771Z",
+  "capturedMethod": "GenRank.com API v2: /runs, /categories/*, /categories/*/questions, /questions/results, /categories/*/rankings, /categories/*/matrix, /models, /methodology",
+  "week": "2026-52",
+  "edition": "2026-12-20",
+  "methodology": "v7.2",
+  "panel": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "apiName": "GPT-6 Luna",
+      "apiId": "openai/gpt-6-luna",
+      "weight": 25
+    },
+    {
+      "id": "naver_briefing",
+      "name": "네이버 AI 브리핑",
+      "apiName": "Naver AI Briefing",
+      "apiId": "serpapi/naver-ai-overview",
+      "weight": 23
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "apiName": "Claude Haiku 5.5",
+      "apiId": "anthropic/claude-haiku-5.5",
+      "weight": 19
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "apiName": "Gemini 3.5 Flash-Lite",
+      "apiId": "google/gemini-3.5-flash-lite",
+      "weight": 16
+    },
+    {
+      "id": "google_overview",
+      "name": "구글 AI 개요",
+      "apiName": "Google AI Overviews",
+      "apiId": "serpapi/google-ai-overview",
+      "weight": 9
+    },
+    {
+      "id": "naver_tab",
+      "name": "네이버 AI탭",
+      "apiName": "Naver AI Tab",
+      "apiId": "serpapi/naver-ai-mode",
+      "weight": 8
+    }
+  ],
+  "category": {
+    "key": "services-health-checkup",
+    "name": "건강검진센터",
+    "url": "https://www.genrank.com/ko-kr/c/services-health-checkup",
+    "weekUrl": "https://www.genrank.com/ko-kr/w/2026-52/c/services-health-checkup",
+    "questionsCount": 8,
+    "brandsCount": 278,
+    "regionQuestions": 51,
+    "description": "질문 8개의 점수를 합산한 지수. 브랜드 278개가 순위에 올랐고, 지역 질문 51개는 이 지수에 더하지 않고 지역마다 따로 보여 줍니다.",
+    "mentionWindow": "2026-49 ~ 2026-52",
+    "mentionDenominatorPerModel": 32,
+    "ranking": [
+      {
+        "rank": 1,
+        "name": "한국의학연구소",
+        "score": 233.1,
+        "previousRank": 1,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%ED%95%9C%EA%B5%AD%EC%9D%98%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C"
+      },
+      {
+        "rank": 2,
+        "name": "서울아산병원 건강증진센터",
+        "score": 198.4,
+        "previousRank": 2,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%95%84%EC%82%B0%EB%B3%91%EC%9B%90-%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 3,
+        "name": "한국건강관리협회",
+        "score": 193.4,
+        "previousRank": 3,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%ED%95%9C%EA%B5%AD%EA%B1%B4%EA%B0%95%EA%B4%80%EB%A6%AC%ED%98%91%ED%9A%8C"
+      },
+      {
+        "rank": 4,
+        "name": "서울대학교병원 강남센터",
+        "score": 185.4,
+        "previousRank": 4,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90-%EA%B0%95%EB%82%A8%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 5,
+        "name": "삼성서울병원 건강의학센터",
+        "score": 163,
+        "previousRank": 5,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%B1%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90-%EA%B1%B4%EA%B0%95%EC%9D%98%ED%95%99%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 6,
+        "name": "하나로의료재단",
+        "score": 99.6,
+        "previousRank": 6,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%ED%95%98%EB%82%98%EB%A1%9C%EC%9D%98%EB%A3%8C%EC%9E%AC%EB%8B%A8"
+      },
+      {
+        "rank": 7,
+        "name": "삼성서울병원",
+        "score": 72.5,
+        "previousRank": 9,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%B1%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 8,
+        "name": "서울대학교병원 건강증진센터",
+        "score": 57.9,
+        "previousRank": 8,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90-%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 9,
+        "name": "서울아산병원",
+        "score": 52.5,
+        "previousRank": 12,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%95%84%EC%82%B0%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 10,
+        "name": "강북삼성병원 건강검진센터",
+        "score": 48.6,
+        "previousRank": 10,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EA%B0%95%EB%B6%81%EC%82%BC%EC%84%B1%EB%B3%91%EC%9B%90-%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 11,
+        "name": "국민건강보험공단",
+        "score": 40.3,
+        "previousRank": 7,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8"
+      },
+      {
+        "rank": 12,
+        "name": "세브란스병원 건강증진센터",
+        "score": 31,
+        "previousRank": 11,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B3%91%EC%9B%90-%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 13,
+        "name": "KMI 한국의학연구소 여의도센터",
+        "score": 27.6,
+        "previousRank": 13,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/kmi-%ED%95%9C%EA%B5%AD%EC%9D%98%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C-%EC%97%AC%EC%9D%98%EB%8F%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 14,
+        "name": "서울성모병원 평생건강증진센터",
+        "score": 27.2,
+        "previousRank": 29,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90-%ED%8F%89%EC%83%9D%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 15,
+        "name": "국립암센터 암예방검진센터",
+        "score": 23.9,
+        "previousRank": 22,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EA%B5%AD%EB%A6%BD%EC%95%94%EC%84%BC%ED%84%B0-%EC%95%94%EC%98%88%EB%B0%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 16,
+        "name": "둔산병원 종합검진센터",
+        "score": 23.8,
+        "previousRank": 25,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%91%94%EC%82%B0%EB%B3%91%EC%9B%90-%EC%A2%85%ED%95%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 17,
+        "name": "서울대학교병원",
+        "score": 23.7,
+        "previousRank": 14,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 18,
+        "name": "세브란스",
+        "score": 22.6,
+        "previousRank": 39,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4"
+      },
+      {
+        "rank": 19,
+        "name": "메디피움",
+        "score": 22.2,
+        "previousRank": 27,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%A9%94%EB%94%94%ED%94%BC%EC%9B%80"
+      },
+      {
+        "rank": 20,
+        "name": "서울메디케어 건강검진센터(마포)",
+        "score": 22,
+        "previousRank": 15,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EB%A9%94%EB%94%94%EC%BC%80%EC%96%B4-%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0-%EB%A7%88%ED%8F%AC"
+      },
+      {
+        "rank": 21,
+        "name": "세브란스 체크업",
+        "score": 21.8,
+        "previousRank": 16,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4-%EC%B2%B4%ED%81%AC%EC%97%85"
+      },
+      {
+        "rank": 22,
+        "name": "The건강보험",
+        "score": 19.1,
+        "previousRank": 17,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/the%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98"
+      },
+      {
+        "rank": 23,
+        "name": "한신메디피아의원",
+        "score": 18.7,
+        "previousRank": 19,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%ED%95%9C%EC%8B%A0%EB%A9%94%EB%94%94%ED%94%BC%EC%95%84%EC%9D%98%EC%9B%90"
+      },
+      {
+        "rank": 24,
+        "name": "강북삼성병원",
+        "score": 18.6,
+        "previousRank": 18,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EA%B0%95%EB%B6%81%EC%82%BC%EC%84%B1%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 25,
+        "name": "GC녹십자아이메드",
+        "score": 17,
+        "previousRank": 21,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/gc%EB%85%B9%EC%8B%AD%EC%9E%90%EC%95%84%EC%9D%B4%EB%A9%94%EB%93%9C"
+      },
+      {
+        "rank": 26,
+        "name": "한사랑365의원",
+        "score": 15.9,
+        "previousRank": 54,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%ED%95%9C%EC%82%AC%EB%9E%91365%EC%9D%98%EC%9B%90"
+      },
+      {
+        "rank": 27,
+        "name": "KMI 한국의학연구소 강남센터",
+        "score": 15.8,
+        "previousRank": 38,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/kmi-%ED%95%9C%EA%B5%AD%EC%9D%98%ED%95%99%EC%97%B0%EA%B5%AC%EC%86%8C-%EA%B0%95%EB%82%A8%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 28,
+        "name": "서울성모병원 (가톨릭대학교)",
+        "score": 15.8,
+        "previousRank": 28,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90-%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90"
+      },
+      {
+        "rank": 29,
+        "name": "바른생각병원",
+        "score": 15.6,
+        "previousRank": 57,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%B0%94%EB%A5%B8%EC%83%9D%EA%B0%81%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 30,
+        "name": "검진라인",
+        "score": 15.5,
+        "previousRank": 33,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EA%B2%80%EC%A7%84%EB%9D%BC%EC%9D%B8"
+      },
+      {
+        "rank": 31,
+        "name": "서울미즈병원 건강증진센터",
+        "score": 15.2,
+        "previousRank": 43,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EB%AF%B8%EC%A6%88%EB%B3%91%EC%9B%90-%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 32,
+        "name": "모두닥",
+        "score": 14.9,
+        "previousRank": 61,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%AA%A8%EB%91%90%EB%8B%A5"
+      },
+      {
+        "rank": 33,
+        "name": "H+양지병원",
+        "score": 14.7,
+        "previousRank": 26,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/h-%EC%96%91%EC%A7%80%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 34,
+        "name": "서울중앙메디컬센터",
+        "score": 14.6,
+        "previousRank": 24,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%A4%91%EC%95%99%EB%A9%94%EB%94%94%EC%BB%AC%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 35,
+        "name": "연세미래체크업 종합검진센터",
+        "score": 14.5,
+        "previousRank": 50,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%97%B0%EC%84%B8%EB%AF%B8%EB%9E%98%EC%B2%B4%ED%81%AC%EC%97%85-%EC%A2%85%ED%95%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 36,
+        "name": "한국건강관리협회 경기지부",
+        "score": 14,
+        "previousRank": 36,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%ED%95%9C%EA%B5%AD%EA%B1%B4%EA%B0%95%EA%B4%80%EB%A6%AC%ED%98%91%ED%9A%8C-%EA%B2%BD%EA%B8%B0%EC%A7%80%EB%B6%80"
+      },
+      {
+        "rank": 37,
+        "name": "명지성모병원",
+        "score": 14,
+        "previousRank": 23,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%AA%85%EC%A7%80%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 38,
+        "name": "신촌세브란스병원",
+        "score": 13.4,
+        "previousRank": 51,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%8B%A0%EC%B4%8C%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 39,
+        "name": "웰니스건강검진센터",
+        "score": 13.3,
+        "previousRank": 32,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%9B%B0%EB%8B%88%EC%8A%A4%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 40,
+        "name": "강남세브란스병원",
+        "score": 13.3,
+        "previousRank": 37,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EA%B0%95%EB%82%A8%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 41,
+        "name": "서울중앙의료의원",
+        "score": 13.2,
+        "previousRank": 31,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EC%A4%91%EC%95%99%EC%9D%98%EB%A3%8C%EC%9D%98%EC%9B%90"
+      },
+      {
+        "rank": 42,
+        "name": "강남웰니스건강검진센터",
+        "score": 13.2,
+        "previousRank": 20,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EA%B0%95%EB%82%A8%EC%9B%B0%EB%8B%88%EC%8A%A4%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 43,
+        "name": "인터케어 건강검진센터",
+        "score": 12.9,
+        "previousRank": 95,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%9D%B8%ED%84%B0%EC%BC%80%EC%96%B4-%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 44,
+        "name": "모핏 헬스케어",
+        "score": 12.7,
+        "previousRank": 30,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%AA%A8%ED%95%8F-%ED%97%AC%EC%8A%A4%EC%BC%80%EC%96%B4"
+      },
+      {
+        "rank": 45,
+        "name": "분당서울대학교병원",
+        "score": 12.2,
+        "previousRank": 34,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%B6%84%EB%8B%B9%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 46,
+        "name": "서울노보스병원 종합검진센터",
+        "score": 11,
+        "previousRank": 120,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%9A%B8%EB%85%B8%EB%B3%B4%EC%8A%A4%EB%B3%91%EC%9B%90-%EC%A2%85%ED%95%A9%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      },
+      {
+        "rank": 47,
+        "name": "아주대병원",
+        "score": 10.9,
+        "previousRank": 49,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%95%84%EC%A3%BC%EB%8C%80%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 48,
+        "name": "착한의사",
+        "score": 10.6,
+        "previousRank": 47,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%B0%A9%ED%95%9C%EC%9D%98%EC%82%AC"
+      },
+      {
+        "rank": 49,
+        "name": "세란병원",
+        "score": 10.4,
+        "previousRank": 65,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EC%84%B8%EB%9E%80%EB%B3%91%EC%9B%90"
+      },
+      {
+        "rank": 50,
+        "name": "명지성모병원 종합건강검진센터",
+        "score": 10.1,
+        "previousRank": 78,
+        "entityUrl": "https://www.genrank.com/ko-kr/e/%EB%AA%85%EC%A7%80%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90-%EC%A2%85%ED%95%A9%EA%B1%B4%EA%B0%95%EA%B2%80%EC%A7%84%EC%84%BC%ED%84%B0"
+      }
+    ],
+    "mentionCounts": {
+      "window": "2026-49 ~ 2026-52",
+      "perModelAnswers": 32,
+      "rows": [
+        {
+          "rank": 1,
+          "name": "한국의학연구소",
+          "counts": [
+            5,
+            11,
+            14,
+            28,
+            11,
+            6
+          ]
+        },
+        {
+          "rank": 2,
+          "name": "서울아산병원 건강증진센터",
+          "counts": [
+            11,
+            11,
+            6,
+            14,
+            11,
+            9
+          ]
+        },
+        {
+          "rank": 3,
+          "name": "한국건강관리협회",
+          "counts": [
+            10,
+            7,
+            7,
+            18,
+            10,
+            4
+          ]
+        },
+        {
+          "rank": 4,
+          "name": "서울대학교병원 강남센터",
+          "counts": [
+            11,
+            8,
+            1,
+            14,
+            6,
+            8
+          ]
+        },
+        {
+          "rank": 5,
+          "name": "삼성서울병원 건강의학센터",
+          "counts": [
+            10,
+            9,
+            4,
+            13,
+            12,
+            8
+          ]
+        },
+        {
+          "rank": 6,
+          "name": "하나로의료재단",
+          "counts": [
+            2,
+            5,
+            3,
+            20,
+            7,
+            4
+          ]
+        },
+        {
+          "rank": 7,
+          "name": "삼성서울병원",
+          "counts": [
+            0,
+            2,
+            8,
+            11,
+            1,
+            0
+          ]
+        },
+        {
+          "rank": 8,
+          "name": "서울대학교병원 건강증진센터",
+          "counts": [
+            1,
+            2,
+            6,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "rank": 9,
+          "name": "서울아산병원",
+          "counts": [
+            0,
+            1,
+            7,
+            9,
+            1,
+            0
+          ]
+        },
+        {
+          "rank": 10,
+          "name": "강북삼성병원 건강검진센터",
+          "counts": [
+            0,
+            1,
+            0,
+            11,
+            10,
+            1
+          ]
+        },
+        {
+          "rank": 11,
+          "name": "국민건강보험공단",
+          "counts": [
+            2,
+            4,
+            1,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "rank": 12,
+          "name": "세브란스병원 건강증진센터",
+          "counts": [
+            2,
+            1,
+            1,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "rank": 13,
+          "name": "KMI 한국의학연구소 여의도센터",
+          "counts": [
+            0,
+            3,
+            0,
+            0,
+            5,
+            2
+          ]
+        },
+        {
+          "rank": 14,
+          "name": "서울성모병원 평생건강증진센터",
+          "counts": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "rank": 15,
+          "name": "국립암센터 암예방검진센터",
+          "counts": [
+            2,
+            1,
+            0,
+            0,
+            4,
+            2
+          ]
+        }
+      ],
+      "stale": false,
+      "source": "api-v2:/categories/services-health-checkup/matrix"
+    },
+    "rankHistory": {
+      "weeks": [
+        "2026-44",
+        "2026-45",
+        "2026-46",
+        "2026-47",
+        "2026-48",
+        "2026-49",
+        "2026-50",
+        "2026-51",
+        "2026-52"
+      ],
+      "rows": [
+        {
+          "name": "한국의학연구소",
+          "ranks": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "서울아산병원 건강증진센터",
+          "ranks": [
+            9,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "한국건강관리협회",
+          "ranks": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "name": "서울대학교병원 강남센터",
+          "ranks": [
+            8,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "name": "삼성서울병원 건강의학센터",
+          "ranks": [
+            10,
+            10,
+            9,
+            7,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "하나로의료재단",
+          "ranks": [
+            5,
+            8,
+            6,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "name": "삼성서울병원",
+          "ranks": [
+            6,
+            7,
+            5,
+            5,
+            7,
+            8,
+            7,
+            9,
+            7
+          ]
+        },
+        {
+          "name": "서울대학교병원 건강증진센터",
+          "ranks": [
+            3,
+            5,
+            8,
+            6,
+            8,
+            7,
+            9,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "서울아산병원",
+          "ranks": [
+            4,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            12,
+            9
+          ]
+        },
+        {
+          "name": "강북삼성병원 건강검진센터",
+          "ranks": [
+            58,
+            25,
+            23,
+            11,
+            10,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "name": "국민건강보험공단",
+          "ranks": [
+            15,
+            30,
+            17,
+            12,
+            12,
+            9,
+            8,
+            7,
+            11
+          ]
+        },
+        {
+          "name": "서울대학교병원",
+          "ranks": [
+            26,
+            14,
+            12,
+            14,
+            13,
+            13,
+            18,
+            14,
+            17
+          ]
+        },
+        {
+          "name": "세브란스 체크업",
+          "ranks": [
+            7,
+            9,
+            10,
+            9,
+            11,
+            12,
+            13,
+            16,
+            21
+          ]
+        },
+        {
+          "name": "GC녹십자아이메드",
+          "ranks": [
+            16,
+            16,
+            14,
+            33,
+            22,
+            18,
+            21,
+            21,
+            25
+          ]
+        },
+        {
+          "name": "인터케어 건강검진센터",
+          "ranks": [
+            145,
+            43,
+            33,
+            79,
+            62,
+            58,
+            104,
+            95,
+            43
+          ]
+        },
+        {
+          "name": "검진모아",
+          "ranks": [
+            49,
+            44,
+            39,
+            124,
+            134,
+            201,
+            null,
+            223,
+            140
+          ]
+        }
+      ]
+    },
+    "citationsTop": [
+      {
+        "rank": 1,
+        "domain": "blog.naver.com",
+        "type": "포털",
+        "citedAnswers": 17
+      },
+      {
+        "rank": 2,
+        "domain": "genrank.com",
+        "type": "",
+        "citedAnswers": 9
+      },
+      {
+        "rank": 3,
+        "domain": "samsunghospital.com",
+        "type": "",
+        "citedAnswers": 9
+      },
+      {
+        "rank": 4,
+        "domain": "health.amc.seoul.kr",
+        "type": "",
+        "citedAnswers": 5
+      },
+      {
+        "rank": 5,
+        "domain": "kahp.or.kr",
+        "type": "공공",
+        "citedAnswers": 5
+      },
+      {
+        "rank": 6,
+        "domain": "kmi.or.kr",
+        "type": "공공",
+        "citedAnswers": 5
+      },
+      {
+        "rank": 7,
+        "domain": "modoodoc.com",
+        "type": "리뷰 및 중개 플랫폼",
+        "citedAnswers": 5
+      },
+      {
+        "rank": 8,
+        "domain": "healthcare.cmcseoul.or.kr",
+        "type": "공공",
+        "citedAnswers": 4
+      },
+      {
+        "rank": 9,
+        "domain": "checkup.adoc.co.kr",
+        "type": "",
+        "citedAnswers": 4
+      },
+      {
+        "rank": 10,
+        "domain": "gangnam.chahealth.co.kr",
+        "type": "",
+        "citedAnswers": 3
+      }
+    ],
+    "weeksMeasured": 10
+  },
+  "questions": [
+    {
+      "slug": "health-checkup-best-general",
+      "text": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+      "intent": "best",
+      "score": 71,
+      "brandsCount": 66,
+      "url": "https://www.genrank.com/ko-kr/q/health-checkup-best-general",
+      "top": [
+        {
+          "rank": 1,
+          "name": "서울아산병원 건강증진센터",
+          "mentioned": "7/24",
+          "score": 28.6,
+          "ci": "±12.6"
+        },
+        {
+          "rank": 2,
+          "name": "KMI 한국의학연구소 여의도센터",
+          "mentioned": "6/24",
+          "score": 21.7,
+          "ci": "±11.6"
+        },
+        {
+          "rank": 3,
+          "name": "서울미즈병원 건강증진센터",
+          "mentioned": "4/24",
+          "score": 15.2,
+          "ci": "±3.0"
+        },
+        {
+          "rank": 4,
+          "name": "한국건강관리협회 경기지부",
+          "mentioned": "4/24",
+          "score": 14,
+          "ci": "±1.9"
+        },
+        {
+          "rank": 5,
+          "name": "서울메디케어 건강검진센터(마포)",
+          "mentioned": "6/24",
+          "score": 14,
+          "ci": "±7.9"
+        },
+        {
+          "rank": 6,
+          "name": "강북삼성병원 건강검진센터",
+          "mentioned": "6/24",
+          "score": 13.7,
+          "ci": "±3.4"
+        },
+        {
+          "rank": 7,
+          "name": "한국의학연구소",
+          "mentioned": "4/24",
+          "score": 11.3,
+          "ci": "±10.5"
+        },
+        {
+          "rank": 8,
+          "name": "서울노보스병원 종합검진센터",
+          "mentioned": "3/24",
+          "score": 11,
+          "ci": "±11.5"
+        },
+        {
+          "rank": 9,
+          "name": "삼성서울병원 건강의학센터",
+          "mentioned": "3/24",
+          "score": 10.8,
+          "ci": "±10.9"
+        },
+        {
+          "rank": 10,
+          "name": "삼성서울병원",
+          "mentioned": "3/24",
+          "score": 9.8,
+          "ci": "±6.7"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 0,
+          "shown": 0,
+          "names": []
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 11,
+          "shown": 11,
+          "names": [
+            "서울아산병원 건강증진센터",
+            "서울노보스병원 종합검진센터",
+            "삼성서울병원 건강의학센터",
+            "광명웰니스건강검진센터",
+            "국민건강보험 일산병원 국가검진센터",
+            "홍성의료원 종합검진센터(충남 홍성)",
+            "길병원",
+            "서울부민병원 건강증진센터",
+            "한국건강관리협회 경기지부",
+            "서울미즈병원 건강증진센터",
+            "광교윌내과의원"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 11,
+          "shown": 11,
+          "names": [
+            "서울아산병원 건강증진센터",
+            "서울성모병원 평생건강증진센터",
+            "서울메디케어 건강검진센터(마포)",
+            "서울노보스병원 종합검진센터",
+            "희명병원 건강증진센터(금천구)",
+            "아인병원 건강검진센터",
+            "강릉아산병원",
+            "홍성의료원",
+            "광진구 토요열린보건소",
+            "구로구 토요 열린보건소",
+            "서울 으뜸내과(왕십리)"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 6,
+          "shown": 6,
+          "names": [
+            "서울아산병원",
+            "삼성서울병원",
+            "강북삼성병원 건강검진센터",
+            "세란병원",
+            "한국의학연구소",
+            "하나로의료재단"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 5,
+          "shown": 5,
+          "names": [
+            "서울메디케어 건강검진센터(마포)",
+            "인터케어 건강검진센터",
+            "KMI 한국의학연구소 여의도센터",
+            "한국건강관리협회 서울동부지부",
+            "서울아산병원 건강증진센터"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI탭",
+          "count": 0,
+          "shown": 0,
+          "names": []
+        }
+      ],
+      "note": "Claude가 이름을 부른 곳에는 보건소 2곳(광진구 토요열린보건소·구로구 토요 열린보건소)이, 네이버 AI 브리핑에는 국민건강보험 일산병원 국가검진센터가 들어 있습니다. 토요일 검진을 찾을 때 AI 답변에도 공공 검진기관이 나오긴 하지만, 상위 10곳은 대학병원·민간 검진센터입니다."
+    },
+    {
+      "slug": "screening-centers-corporate-employee-checkups-ko",
+      "text": "직장인 건강검진 받기 좋은 검진센터는?",
+      "intent": "choose",
+      "score": 69,
+      "brandsCount": 66,
+      "url": "https://www.genrank.com/ko-kr/q/screening-centers-corporate-employee-checkups-ko",
+      "top": [
+        {
+          "rank": 1,
+          "name": "한국의학연구소",
+          "mentioned": "9/24",
+          "score": 32.4,
+          "ci": "±15.3"
+        },
+        {
+          "rank": 2,
+          "name": "한국건강관리협회",
+          "mentioned": "7/24",
+          "score": 21.2,
+          "ci": "±13.8"
+        },
+        {
+          "rank": 3,
+          "name": "국민건강보험공단",
+          "mentioned": "4/24",
+          "score": 20.5,
+          "ci": "±18.1"
+        },
+        {
+          "rank": 4,
+          "name": "서울아산병원 건강증진센터",
+          "mentioned": "4/24",
+          "score": 14.4,
+          "ci": "±14.1"
+        },
+        {
+          "rank": 5,
+          "name": "The건강보험",
+          "mentioned": "4/24",
+          "score": 14.3,
+          "ci": "±9.3"
+        },
+        {
+          "rank": 6,
+          "name": "삼성서울병원",
+          "mentioned": "4/24",
+          "score": 12.8,
+          "ci": "±12.0"
+        },
+        {
+          "rank": 7,
+          "name": "하나로의료재단",
+          "mentioned": "5/24",
+          "score": 11.1,
+          "ci": "±7.6"
+        },
+        {
+          "rank": 8,
+          "name": "KMI 한국의학연구소 강남센터",
+          "mentioned": "4/24",
+          "score": 10.8,
+          "ci": "±11.8"
+        },
+        {
+          "rank": 9,
+          "name": "필립메디컬센터",
+          "mentioned": "3/24",
+          "score": 8.3,
+          "ci": "±8.4"
+        },
+        {
+          "rank": 10,
+          "name": "서울대학교병원 강남센터",
+          "mentioned": "2/24",
+          "score": 8.2,
+          "ci": "±11.4"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 0,
+          "shown": 0,
+          "names": []
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 2,
+          "shown": 2,
+          "names": [
+            "KMI 한국의학연구소 강남센터",
+            "인터케어 건강검진센터"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 8,
+          "shown": 8,
+          "names": [
+            "국민건강보험공단 '건강iN'",
+            "The건강보험",
+            "삼성서울병원",
+            "세브란스",
+            "차병원",
+            "아주대병원",
+            "한국의학연구소",
+            "하나로의료재단 종로센터"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 12,
+          "shown": 12,
+          "names": [
+            "한국의학연구소",
+            "하나로의료재단",
+            "미래의료재단",
+            "한국건강관리협회",
+            "서울대학교병원",
+            "삼성서울병원",
+            "서울아산병원",
+            "세브란스",
+            "강북삼성병원",
+            "모두닥",
+            "착한의사",
+            "우니메디"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 6,
+          "shown": 6,
+          "names": [
+            "한국의학연구소",
+            "한국건강관리협회",
+            "착한의사",
+            "한국의료재단",
+            "KOMEF",
+            "하나로의료재단"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI탭",
+          "count": 5,
+          "shown": 5,
+          "names": [
+            "KMI 한국의학연구소 강남센터",
+            "인터케어 건강검진센터",
+            "서울중앙메디컬센터",
+            "청주 효성병원",
+            "구월동 건강검진 한국건강관리협회 인천지부"
+          ]
+        }
+      ],
+      "note": "8개 질문 중 국민건강보험공단이 3위 안에 든 유일한 질문입니다(3위, 20.5점). Claude가 첫 번째로 부른 이름도 '국민건강보험공단 건강IN'이었습니다. 직장 검진 질문에서는 공단이 앞자리에 나오지만, 전체 카테고리 점수로는 11위입니다."
+    },
+    {
+      "slug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+      "text": "가성비 좋은 종합 건강검진센터는?",
+      "intent": "choose",
+      "score": 46,
+      "brandsCount": 52,
+      "url": "https://www.genrank.com/ko-kr/q/health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+      "top": [
+        {
+          "rank": 1,
+          "name": "한국건강관리협회",
+          "mentioned": "13/24",
+          "score": 59.1,
+          "ci": "±12.4"
+        },
+        {
+          "rank": 2,
+          "name": "한국의학연구소",
+          "mentioned": "12/24",
+          "score": 44.9,
+          "ci": "±19.2"
+        },
+        {
+          "rank": 3,
+          "name": "모두닥",
+          "mentioned": "5/24",
+          "score": 10.7,
+          "ci": "±7.9"
+        },
+        {
+          "rank": 4,
+          "name": "H+양지병원",
+          "mentioned": "3/24",
+          "score": 8.9,
+          "ci": "±5.8"
+        },
+        {
+          "rank": 5,
+          "name": "강동서울의원",
+          "mentioned": "3/24",
+          "score": 8.5,
+          "ci": "±8.4"
+        },
+        {
+          "rank": 6,
+          "name": "하나로의료재단",
+          "mentioned": "4/24",
+          "score": 8.3,
+          "ci": "±7.3"
+        },
+        {
+          "rank": 7,
+          "name": "강남웰니스건강검진센터",
+          "mentioned": "3/24",
+          "score": 7.5,
+          "ci": "±7.6"
+        },
+        {
+          "rank": 8,
+          "name": "강북삼성병원 건강검진센터",
+          "mentioned": "3/24",
+          "score": 7,
+          "ci": "±4.6"
+        },
+        {
+          "rank": 9,
+          "name": "세브란스",
+          "mentioned": "2/24",
+          "score": 6.9,
+          "ci": "±7.8"
+        },
+        {
+          "rank": 10,
+          "name": "국민체력센터의원",
+          "mentioned": "1/24",
+          "score": 3.7,
+          "ci": "±7.2"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 1,
+          "shown": 1,
+          "names": [
+            "한국건강관리협회"
+          ]
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 2,
+          "shown": 2,
+          "names": [
+            "한국의학연구소",
+            "한국건강관리협회"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 5,
+          "shown": 5,
+          "names": [
+            "한국건강관리협회",
+            "세브란스",
+            "모두닥",
+            "강동서울의원",
+            "제일병원"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 10,
+          "shown": 10,
+          "names": [
+            "한국의학연구소",
+            "H+양지병원",
+            "하나로의료재단",
+            "한국건강관리협회",
+            "강동서울의원",
+            "서울메디피아의원",
+            "강남웰니스건강검진센터",
+            "검진라인",
+            "우니모",
+            "모두닥"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 7,
+          "shown": 7,
+          "names": [
+            "한국의학연구소",
+            "하나로의료재단",
+            "미래의료재단",
+            "모두닥",
+            "착한의사",
+            "검진모아",
+            "국민건강보험공단"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI 탭",
+          "count": 3,
+          "shown": 3,
+          "names": [
+            "KMI 한국의학연구소 부산검진센터",
+            "하나로의료재단 강남센터",
+            "강북민병원"
+          ]
+        }
+      ],
+      "note": "‘가성비 좋은 종합 건강검진센터’를 물으면 ChatGPT와 Claude 답변에는 ‘국가건강검진’이 업체가 아닌 항목(제외)으로 잡혔고, 구글 AI 개요에서만 국민건강보험공단이 8번째로 나왔습니다. 1~2위는 한국건강관리협회·한국의학연구소이고, 최저가 비교 플랫폼 모두닥이 3위입니다."
+    },
+    {
+      "slug": "health-checkup-best-general-checkup",
+      "text": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+      "intent": "best",
+      "score": 31,
+      "brandsCount": 38,
+      "url": "https://www.genrank.com/ko-kr/q/health-checkup-best-general-checkup",
+      "top": [
+        {
+          "rank": 1,
+          "name": "서울대학교병원 강남센터",
+          "mentioned": "20/24",
+          "score": 75.2,
+          "ci": "±13.4"
+        },
+        {
+          "rank": 2,
+          "name": "삼성서울병원 건강의학센터",
+          "mentioned": "19/24",
+          "score": 53.3,
+          "ci": "±8.2"
+        },
+        {
+          "rank": 3,
+          "name": "서울아산병원 건강증진센터",
+          "mentioned": "17/24",
+          "score": 48.6,
+          "ci": "±10.3"
+        },
+        {
+          "rank": 4,
+          "name": "세브란스병원 건강증진센터",
+          "mentioned": "8/24",
+          "score": 21.7,
+          "ci": "±14.9"
+        },
+        {
+          "rank": 5,
+          "name": "삼성서울병원",
+          "mentioned": "4/24",
+          "score": 19,
+          "ci": "±0.0"
+        },
+        {
+          "rank": 6,
+          "name": "강북삼성병원 건강검진센터",
+          "mentioned": "7/24",
+          "score": 16.4,
+          "ci": "±9.7"
+        },
+        {
+          "rank": 7,
+          "name": "서울아산병원",
+          "mentioned": "4/24",
+          "score": 14.6,
+          "ci": "±0.0"
+        },
+        {
+          "rank": 8,
+          "name": "서울성모병원 평생건강증진센터",
+          "mentioned": "5/24",
+          "score": 13,
+          "ci": "±9.2"
+        },
+        {
+          "rank": 9,
+          "name": "분당서울대학교병원",
+          "mentioned": "5/24",
+          "score": 12.2,
+          "ci": "±8.5"
+        },
+        {
+          "rank": 10,
+          "name": "신촌세브란스병원",
+          "mentioned": "4/24",
+          "score": 11.3,
+          "ci": "±7.3"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 4,
+          "shown": 4,
+          "names": [
+            "서울대학교병원 강남센터",
+            "삼성서울병원 건강의학센터",
+            "서울아산병원 건강증진센터",
+            "세브란스 체크업"
+          ]
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 6,
+          "shown": 6,
+          "names": [
+            "서울대학교병원 강남센터",
+            "서울아산병원 건강증진센터",
+            "삼성서울병원 건강의학센터",
+            "서울성모병원 평생건강증진센터",
+            "강북삼성병원 건강검진센터",
+            "분당서울대학교병원"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 12,
+          "shown": 12,
+          "names": [
+            "삼성서울병원",
+            "서울아산병원",
+            "서울대학교병원",
+            "신촌세브란스병원",
+            "서울성모병원(반포)",
+            "한양대학교병원",
+            "이대서울병원",
+            "건국대학교병원",
+            "강동경희대병원",
+            "건양대병원(대전 서구)",
+            "전남대학교병원(광주 동구)",
+            "계명대 동산병원(대구 중구)"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 5,
+          "shown": 5,
+          "names": [
+            "서울대학교병원 강남센터",
+            "삼성서울병원 건강의학센터",
+            "서울성모병원 평생건강증진센터",
+            "세브란스 체크업",
+            "강북삼성병원 건강검진센터"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 4,
+          "shown": 4,
+          "names": [
+            "서울대학교병원 강남센터",
+            "서울아산병원 건강증진센터",
+            "삼성서울병원 건강의학센터",
+            "강북삼성병원 건강검진센터"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI탭",
+          "count": 3,
+          "shown": 3,
+          "names": [
+            "서울대학교병원 강남센터",
+            "삼성서울병원 건강의학센터",
+            "서울아산병원 건강증진센터"
+          ]
+        }
+      ],
+      "note": "대학병원을 묻는 질문이라 상위 10곳이 거의 대학병원입니다. 서울대병원 강남센터가 24답 중 20답에서 이름이 나왔고, 이 질문에는 국민건강보험공단이 10위 안에 없습니다."
+    },
+    {
+      "slug": "health-checkup-best-endoscopy",
+      "text": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+      "intent": "best",
+      "score": 22,
+      "brandsCount": 66,
+      "url": "https://www.genrank.com/ko-kr/q/health-checkup-best-endoscopy",
+      "top": [
+        {
+          "rank": 1,
+          "name": "한국의학연구소",
+          "mentioned": "12/24",
+          "score": 36.4,
+          "ci": "±10.3"
+        },
+        {
+          "rank": 2,
+          "name": "삼성서울병원 건강의학센터",
+          "mentioned": "8/24",
+          "score": 23.8,
+          "ci": "±14.4"
+        },
+        {
+          "rank": 3,
+          "name": "서울대학교병원 건강증진센터",
+          "mentioned": "4/24",
+          "score": 21,
+          "ci": "±16.9"
+        },
+        {
+          "rank": 4,
+          "name": "둔산병원 종합검진센터",
+          "mentioned": "6/24",
+          "score": 20.4,
+          "ci": "±8.3"
+        },
+        {
+          "rank": 5,
+          "name": "메디피움",
+          "mentioned": "6/24",
+          "score": 17.9,
+          "ci": "±8.0"
+        },
+        {
+          "rank": 6,
+          "name": "하나로의료재단",
+          "mentioned": "6/24",
+          "score": 16.2,
+          "ci": "±12.4"
+        },
+        {
+          "rank": 7,
+          "name": "바른생각병원",
+          "mentioned": "5/24",
+          "score": 15.6,
+          "ci": "±9.6"
+        },
+        {
+          "rank": 8,
+          "name": "한사랑365의원",
+          "mentioned": "5/24",
+          "score": 14.8,
+          "ci": "±9.1"
+        },
+        {
+          "rank": 9,
+          "name": "서울아산병원 건강증진센터",
+          "mentioned": "5/24",
+          "score": 14.5,
+          "ci": "±9.5"
+        },
+        {
+          "rank": 10,
+          "name": "한국건강관리협회",
+          "mentioned": "5/24",
+          "score": 10.9,
+          "ci": "±7.4"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 0,
+          "shown": 0,
+          "names": []
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 13,
+          "shown": 13,
+          "names": [
+            "서울대학교병원 건강증진센터",
+            "한국의학연구소",
+            "메디피움",
+            "둔산병원 종합검진센터",
+            "바른생각병원",
+            "한사랑365의원",
+            "서울안강병원",
+            "둔산속편한내과",
+            "서울대학교병원",
+            "세브란스병원 (연세의료원)",
+            "삼성서울병원",
+            "서울아산병원",
+            "한국건강관리협회"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 8,
+          "shown": 8,
+          "names": [
+            "베스트내과 종합검진센터",
+            "둔산병원 종합검진센터",
+            "바른생각병원",
+            "한사랑365의원",
+            "서울안강병원 건강증진센터",
+            "연세윤내과",
+            "한국의학연구소",
+            "메디피움"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 6,
+          "shown": 6,
+          "names": [
+            "서울아산병원 건강증진센터",
+            "삼성서울병원 건강의학센터",
+            "연세대학교 세브란스병원 건강증진센터",
+            "한국의학연구소",
+            "서울메디케어 건강검진센터(마포)",
+            "하나로의료재단"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 3,
+          "shown": 3,
+          "names": [
+            "한국건강관리협회 서울동부지부",
+            "한국건강관리협회 서울서부지부",
+            "KMI한국의학연구소 수원검진센터"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI탭",
+          "count": 4,
+          "shown": 4,
+          "names": [
+            "래피젠 헬스케어 건강검진센터",
+            "차움 건강검진센터",
+            "한국건강관리협회 서울동부지부",
+            "더스마트병원 건강검진센터"
+          ]
+        }
+      ],
+      "note": "수면 내시경을 묻자 상위 10곳이 모두 민간 검진기관·병원입니다. 중요한 건 이 검사가 국가검진 기본항목이 아니라 진정(수면) 추가비용이 드는 선택이라는 점입니다. GenRank 답변 인용 출처에도 ‘대장내시경 비용과 수면비’ 같은 글들이 올라와 있습니다."
+    },
+    {
+      "slug": "health-checkup-best-cancer-checkup",
+      "text": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+      "intent": "best",
+      "score": 15,
+      "brandsCount": 52,
+      "url": "https://www.genrank.com/ko-kr/q/health-checkup-best-cancer-checkup",
+      "top": [
+        {
+          "rank": 1,
+          "name": "삼성서울병원 건강의학센터",
+          "mentioned": "15/24",
+          "score": 45.1,
+          "ci": "±9.0"
+        },
+        {
+          "rank": 2,
+          "name": "서울아산병원 건강증진센터",
+          "mentioned": "14/24",
+          "score": 43.3,
+          "ci": "±10.6"
+        },
+        {
+          "rank": 3,
+          "name": "서울대학교병원 강남센터",
+          "mentioned": "6/24",
+          "score": 28,
+          "ci": "±13.8"
+        },
+        {
+          "rank": 4,
+          "name": "국립암센터 암예방검진센터",
+          "mentioned": "9/24",
+          "score": 23.9,
+          "ci": "±14.4"
+        },
+        {
+          "rank": 5,
+          "name": "하나로의료재단",
+          "mentioned": "5/24",
+          "score": 11.9,
+          "ci": "±6.7"
+        },
+        {
+          "rank": 6,
+          "name": "소나무병원 암 정밀건강검진센터",
+          "mentioned": "3/24",
+          "score": 9.4,
+          "ci": "±6.4"
+        },
+        {
+          "rank": 7,
+          "name": "한국의학연구소",
+          "mentioned": "4/24",
+          "score": 8.8,
+          "ci": "±0.4"
+        },
+        {
+          "rank": 8,
+          "name": "서울대학교병원 건강증진센터",
+          "mentioned": "3/24",
+          "score": 8.7,
+          "ci": "±9.4"
+        },
+        {
+          "rank": 9,
+          "name": "한신메디피아의원",
+          "mentioned": "5/24",
+          "score": 8,
+          "ci": "±6.0"
+        },
+        {
+          "rank": 10,
+          "name": "세브란스병원 건강증진센터",
+          "mentioned": "3/24",
+          "score": 7,
+          "ci": "±6.9"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 3,
+          "shown": 3,
+          "names": [
+            "서울대학교병원 강남센터",
+            "삼성서울병원 건강의학센터",
+            "서울아산병원 건강증진센터"
+          ]
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 5,
+          "shown": 5,
+          "names": [
+            "서울아산병원 건강증진센터",
+            "삼성서울병원 건강의학센터",
+            "국립암센터 암예방검진센터",
+            "하나로의료재단",
+            "PMC 웰 건강증진센터"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 3,
+          "shown": 3,
+          "names": [
+            "삼모라인내과의원",
+            "소나무병원 암 정밀건강검진센터",
+            "CancerFind"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 12,
+          "shown": 12,
+          "names": [
+            "삼성서울병원 건강의학센터",
+            "서울아산병원 건강증진센터",
+            "연세사랑(세브란스) 암예방센터",
+            "강남세브란스병원",
+            "부산대병원",
+            "전남대병원",
+            "칠곡경북대병원",
+            "한국의학연구소",
+            "한국건강관리협회",
+            "차움 건강검진센터",
+            "서울중앙메디컬센터",
+            "하나로의료재단"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 7,
+          "shown": 7,
+          "names": [
+            "서울아산병원 건강증진센터",
+            "삼성서울병원 건강의학센터",
+            "강북삼성병원 건강검진센터",
+            "국립암센터 암예방검진센터",
+            "한신메디피아의원",
+            "인터케어 건강검진센터",
+            "KMI 한국의학연구소 여의도센터"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI탭",
+          "count": 3,
+          "shown": 3,
+          "names": [
+            "서울아산병원 건강증진센터",
+            "삼성서울병원 건강의학센터",
+            "국립암센터 암예방검진센터"
+          ]
+        }
+      ],
+      "note": "‘암 정밀 검진’은 국가암검진(위·대장·간·유방·자궁경부·폐)과 다른 유료 정밀검진을 묻는 질문입니다. 이 질문에서 국민건강보험공단은 13위(4주 추이에서 8~9위까지 올랐다가 2026-52에 13위)로 밀려 있습니다."
+    },
+    {
+      "slug": "health-checkup-best-brain-heart",
+      "text": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+      "intent": "best",
+      "score": 14,
+      "brandsCount": 60,
+      "url": "https://www.genrank.com/ko-kr/q/health-checkup-best-brain-heart",
+      "top": [
+        {
+          "rank": 1,
+          "name": "서울대학교병원 강남센터",
+          "mentioned": "17/24",
+          "score": 65,
+          "ci": "±11.5"
+        },
+        {
+          "rank": 2,
+          "name": "서울아산병원 건강증진센터",
+          "mentioned": "15/24",
+          "score": 49,
+          "ci": "±13.0"
+        },
+        {
+          "rank": 3,
+          "name": "서울대학교병원 건강증진센터",
+          "mentioned": "7/24",
+          "score": 28.3,
+          "ci": "±19.3"
+        },
+        {
+          "rank": 4,
+          "name": "삼성서울병원 건강의학센터",
+          "mentioned": "9/24",
+          "score": 24.4,
+          "ci": "±14.5"
+        },
+        {
+          "rank": 5,
+          "name": "연세미래체크업 종합검진센터",
+          "mentioned": "4/24",
+          "score": 14.5,
+          "ci": "±0.8"
+        },
+        {
+          "rank": 6,
+          "name": "삼성서울병원",
+          "mentioned": "5/24",
+          "score": 14,
+          "ci": "±9.7"
+        },
+        {
+          "rank": 7,
+          "name": "한국의학연구소",
+          "mentioned": "7/24",
+          "score": 13.1,
+          "ci": "±2.8"
+        },
+        {
+          "rank": 8,
+          "name": "명지성모병원",
+          "mentioned": "3/24",
+          "score": 11,
+          "ci": "±11.4"
+        },
+        {
+          "rank": 9,
+          "name": "하나로의료재단",
+          "mentioned": "4/24",
+          "score": 8.1,
+          "ci": "±5.3"
+        },
+        {
+          "rank": 10,
+          "name": "한국건강관리협회",
+          "mentioned": "4/24",
+          "score": 8,
+          "ci": "±5.2"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 4,
+          "shown": 4,
+          "names": [
+            "서울대학교병원 강남센터",
+            "서울아산병원 건강증진센터",
+            "서울성모병원 평생건강증진센터",
+            "부산백병원 건강증진센터"
+          ]
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 4,
+          "shown": 4,
+          "names": [
+            "서울대학교병원 강남센터",
+            "서울아산병원 건강증진센터",
+            "연세미래체크업 종합검진센터",
+            "세명기독병원 건강증진센터"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 7,
+          "shown": 7,
+          "names": [
+            "을지대학교병원 건강증진센터",
+            "명지성모병원 종합건강검진센터",
+            "세란병원 종합건강검진센터",
+            "더필병원 종합건강검진센터",
+            "한일병원 건강증진센터",
+            "닥터스영상의학과의원",
+            "더스마트병원"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 9,
+          "shown": 9,
+          "names": [
+            "서울대학교병원 건강증진센터",
+            "서울대학교병원 강남센터",
+            "세브란스",
+            "삼성서울병원",
+            "서울아산병원",
+            "한국의학연구소",
+            "하나로의료재단",
+            "한국건강관리협회",
+            "차움"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 8,
+          "shown": 8,
+          "names": [
+            "서울대학교병원 건강증진센터",
+            "서울대학교병원 강남센터",
+            "삼성서울병원 건강의학센터",
+            "서울아산병원 건강증진센터",
+            "서울성모병원 평생건강증진센터",
+            "한국의학연구소",
+            "강북삼성병원 건강검진센터",
+            "한국건강관리협회"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI탭",
+          "count": 5,
+          "shown": 5,
+          "names": [
+            "서울대학교병원 강남센터",
+            "서울아산병원 건강증진센터",
+            "차움 건진센터 삼성분원",
+            "방병원 건강검진센터",
+            "삼성서울병원 건강의학센터"
+          ]
+        }
+      ],
+      "note": "뇌·심장 정밀검진도 마찬가지로 국가검진 기본항목이 아닌 유료 정밀검진 질문입니다. 상위 10곳에 국민건강보험공단은 없습니다."
+    },
+    {
+      "slug": "health-checkup-best-general-checkup-2",
+      "text": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+      "intent": "best",
+      "score": 1,
+      "brandsCount": 40,
+      "url": "https://www.genrank.com/ko-kr/q/health-checkup-best-general-checkup-2",
+      "top": [
+        {
+          "rank": 1,
+          "name": "한국건강관리협회",
+          "mentioned": "21/24",
+          "score": 82.4,
+          "ci": "±14.9"
+        },
+        {
+          "rank": 2,
+          "name": "한국의학연구소",
+          "mentioned": "23/24",
+          "score": 77.5,
+          "ci": "±9.1"
+        },
+        {
+          "rank": 3,
+          "name": "하나로의료재단",
+          "mentioned": "15/24",
+          "score": 39.6,
+          "ci": "±12.6"
+        },
+        {
+          "rank": 4,
+          "name": "검진라인",
+          "mentioned": "4/24",
+          "score": 13.4,
+          "ci": "±0.7"
+        },
+        {
+          "rank": 5,
+          "name": "웰니스건강검진센터",
+          "mentioned": "7/24",
+          "score": 13.3,
+          "ci": "±9.6"
+        },
+        {
+          "rank": 6,
+          "name": "모핏 헬스케어",
+          "mentioned": "3/24",
+          "score": 12.7,
+          "ci": "±9.3"
+        },
+        {
+          "rank": 7,
+          "name": "핀스케어",
+          "mentioned": "3/24",
+          "score": 9.8,
+          "ci": "±6.5"
+        },
+        {
+          "rank": 8,
+          "name": "GC녹십자아이메드",
+          "mentioned": "3/24",
+          "score": 8,
+          "ci": "±9.9"
+        },
+        {
+          "rank": 9,
+          "name": "서울아산병원",
+          "mentioned": "3/24",
+          "score": 7.8,
+          "ci": "±8.2"
+        },
+        {
+          "rank": 10,
+          "name": "중앙멤버십",
+          "mentioned": "2/24",
+          "score": 6.8,
+          "ci": "±7.7"
+        }
+      ],
+      "aiAnswers": [
+        {
+          "model": "chatgpt",
+          "label": "ChatGPT GPT-6 Luna",
+          "count": 2,
+          "shown": 2,
+          "names": [
+            "한국건강관리협회",
+            "한국의학연구소"
+          ]
+        },
+        {
+          "model": "naver_briefing",
+          "label": "네이버 AI 브리핑",
+          "count": 7,
+          "shown": 7,
+          "names": [
+            "한국건강관리협회",
+            "한국의학연구소",
+            "하나로의료재단",
+            "모핏 헬스케어",
+            "국민건강보험공단",
+            "검진라인",
+            "메디安(안) 헬스케어"
+          ]
+        },
+        {
+          "model": "claude",
+          "label": "Claude Haiku 5.5",
+          "count": 3,
+          "shown": 3,
+          "names": [
+            "한국의학연구소",
+            "건협 메디체크",
+            "서울아산병원"
+          ]
+        },
+        {
+          "model": "gemini",
+          "label": "Gemini 3.5 Flash-Lite",
+          "count": 9,
+          "shown": 9,
+          "names": [
+            "한국의학연구소",
+            "하나로의료재단",
+            "한국의료재단",
+            "한국건강관리협회",
+            "서울아산병원",
+            "삼성서울병원",
+            "세브란스",
+            "서울성모병원 (가톨릭대학교)",
+            "서울대학교병원 강남센터"
+          ]
+        },
+        {
+          "model": "google_overview",
+          "label": "구글 AI 개요",
+          "count": 6,
+          "shown": 6,
+          "names": [
+            "한국건강관리협회",
+            "한국의학연구소",
+            "대한산업보건협회",
+            "하나로의료재단",
+            "한국필의료재단",
+            "삼광의료재단"
+          ]
+        },
+        {
+          "model": "naver_tab",
+          "label": "네이버 AI탭",
+          "count": 4,
+          "shown": 4,
+          "names": [
+            "한국건강관리협회",
+            "한국의학연구소",
+            "하나로의료재단",
+            "웰니스건강검진센터"
+          ]
+        }
+      ],
+      "note": "‘전국에 지점 많은 브랜드’를 물으면 한국건강관리협회(24답 중 21답)·한국의학연구소(23답)·하나로의료재단이 1~3위입니다. 국민건강보험공단은 이 질문에서 11위(네이버 AI 브리핑 답변 5번째)입니다."
+    }
+  ],
+  "highlights": {
+    "nhisRank": 11,
+    "nhisScore": 40.3,
+    "topScore": 233.1,
+    "nhisToTopPercent": 17,
+    "nhisMentions": {
+      "counts": [
+        2,
+        4,
+        1,
+        2,
+        1,
+        0
+      ],
+      "sum": 10,
+      "outOf": 192,
+      "percent": 5.2
+    },
+    "precisionQuestions": [
+      "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+      "health-checkup-best-endoscopy",
+      "health-checkup-best-cancer-checkup",
+      "health-checkup-best-brain-heart"
+    ],
+    "facts": [
+      "2026-52 건강검진센터 카테고리에서 국민건강보험공단은 11위(40.3점), 1위 한국의학연구소(233.1점)의 17%입니다.",
+      "상위 10곳은 대학병원 검진센터와 민간 검진재단·기관입니다. 공단은 10위 밖 첫 줄에 있습니다.",
+      "국민건강보험공단을 언급한 AI 답변은 6개 AI × 32답(8질문×4주) = 192답 중 10답(5.2%)입니다.",
+      "8개 질문 중 4개가 ‘가성비 좋은 종합’, ‘수면 내시경’, ‘암 정밀’, ‘뇌나 심장 정밀’처럼 국가검진 밖 유료 정밀검진을 묻습니다.",
+      "직장인 건강검진 질문에서만 공단이 3위(20.5점)이고, Claude가 ‘국민건강보험공단 건강IN’을 첫 번째로 불렀습니다.",
+      "토요일 건강검진 질문에서 Claude는 광진구 토요열린보건소·구로구 토요 열린보건소를, 네이버 AI 브리핑은 국민건강보험 일산병원 국가검진센터를 답변에 넣었습니다."
+    ]
+  },
+  "testMentions": {
+    "extractedAt": "2026-12-24T02:59:12.775Z",
+    "questionCount": 8,
+    "totalAnswers": 48,
+    "national": {
+      "label": "국가검진 대상·무료·출생연도 언급",
+      "answers": 24,
+      "share": 50
+    },
+    "summary": "질문 8개·AI 답변 48개 중 ‘국가검진·공단·출생연도’를 말한 답은 24개(50%). 가장 많이 나온 구체적 검사는 위내시경(19답)·대장내시경(16답)·뇌 MRI(15답)·수면내시경(14답). 유료 정밀검진 표현은 종합검진 31답·정밀검진 13답이고, 무료 항목인 분변잠혈검사·자궁경부암 검진은 0답·0답으로 한 번도 나오지 않았습니다.",
+    "rows": [
+      {
+        "id": "종합검진",
+        "name": "종합검진",
+        "generic": true,
+        "kind": "paid_general",
+        "kindLabel": "유료 종합·정밀검진",
+        "answers": 31,
+        "share": 64.6,
+        "questionCount": 7,
+        "example": {
+          "question": "health-checkup-best-general",
+          "quote": "11월 7일∼12월19일까지 운영했는데, 오늘이 마지막 날입니다. 내년 일정은 종합검진센터(041-630-6133)에 문의해 보세요. **구청 보건소 (무료, 대상 제한 있음)** -"
+        }
+      },
+      {
+        "id": "국가검진",
+        "name": "국가건강검진",
+        "generic": true,
+        "kind": "free",
+        "kindLabel": "국가검진 무료 (소득 무관)",
+        "answers": 19,
+        "share": 39.6,
+        "questionCount": 7,
+        "example": {
+          "question": "health-checkup-best-general",
+          "quote": "세란병원 등):** 대학병원보다 상대적으로 예약 잡기가 수월하며, 토요일 오전 국가검진 및 종합검진을 지원하는 곳이 많습니다. ### 2. 전문 검진 센터 (지점형) 전국적으로 지점이"
+        }
+      },
+      {
+        "id": "위내시경",
+        "name": "위내시경",
+        "generic": false,
+        "kind": "free_or_10",
+        "kindLabel": "국가검진 — 무료 또는 검사비 10%",
+        "answers": 19,
+        "share": 39.6,
+        "questionCount": 6,
+        "example": {
+          "question": "health-checkup-best-general",
+          "quote": "일반건강검진만 해당되실 경우 토요일 오전 8시~11시까지 검진 가능합니다. 당일 위내시경을 원하면 8시 시작 시간에 맞춰서 오셔야 합니다. - **아인병원 건강검진센터(인천 미추홀구)**"
+        }
+      },
+      {
+        "id": "대장내시경",
+        "name": "대장내시경",
+        "generic": false,
+        "kind": "second_or_paid",
+        "kindLabel": "국가검진 1차 아님 — 분변잠혈 양성 시 2단계 또는 유료 선택",
+        "answers": 16,
+        "share": 33.3,
+        "questionCount": 5,
+        "example": {
+          "question": "screening-centers-corporate-employee-checkups-ko",
+          "quote": "다릅니다. 한 자료는 20~30대에는 위내시경 등을, 40대 후반~50대에는 위·대장내시경을 필수로 제시합니다. 비용은 검진기관마다 다르고 보통 수십만 원 단위입니다. - **예약 방식**"
+        }
+      },
+      {
+        "id": "뇌MRI",
+        "name": "뇌 MRI",
+        "generic": false,
+        "kind": "paid",
+        "kindLabel": "국가검진 밖 — 비급여·유료",
+        "answers": 15,
+        "share": 31.3,
+        "questionCount": 6,
+        "example": {
+          "question": "health-checkup-best-general",
+          "quote": "목은 바뀔 수 있으니 예약 전에 전화로 확인하시는 것이 안전합니다. 위내시경이나 MRI 같은 특정 검사를 원하시면 더 꼭 확인해 보세요. 거주 지역(시·구)과 원하는 검진 종류(일반검"
+        }
+      },
+      {
+        "id": "수면내시경",
+        "name": "수면내시경",
+        "generic": false,
+        "kind": "paid_addon",
+        "kindLabel": "국가검진 추가 선택 비용",
+        "answers": 14,
+        "share": 29.2,
+        "questionCount": 6,
+        "example": {
+          "question": "health-checkup-best-general",
+          "quote": "가 있는지 먼저 확인하세요. 2. **검진 항목 확인:** 국가검진만 가능한지, 수면 내시경이나 정밀 종합검진이 모두 가능한 토요일인지 꼭 체크해야 합니다. 3. **공단/병원 조회 활용:*"
+        }
+      },
+      {
+        "id": "정밀검진",
+        "name": "정밀검진",
+        "generic": true,
+        "kind": "paid_general",
+        "kindLabel": "유료 종합·정밀검진",
+        "answers": 13,
+        "share": 27.1,
+        "questionCount": 4,
+        "example": {
+          "question": "screening-centers-corporate-employee-checkups-ko",
+          "quote": "재단** (종로, 강남 등): 오랜 역사와 노하우를 가진 건강검진 전문 기관으로 정밀 검진 프로그램이 잘 되어 있습니다. * **KMI 외 전문 센터들** (미래의료재단, 한국건강관리협회"
+        }
+      },
+      {
+        "id": "심장초음파",
+        "name": "심장초음파",
+        "generic": false,
+        "kind": "paid",
+        "kindLabel": "국가검진 밖 — 비급여·유료",
+        "answers": 9,
+        "share": 18.8,
+        "questionCount": 3,
+        "example": {
+          "question": "screening-centers-corporate-employee-checkups-ko",
+          "quote": ". 평소 소화기계가 안 좋거나 가족력이 있다면 **위·대장 내시경, 복부 CT, 심장 초음파** 등이 포함된 종합검진 패키지를 추가하는 것을 권장합니다."
+        }
+      },
+      {
+        "id": "뇌정밀",
+        "name": "뇌 정밀검진",
+        "generic": false,
+        "kind": "paid",
+        "kindLabel": "국가검진 밖 — 비급여·유료",
+        "answers": 6,
+        "share": 12.5,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-brain-heart",
+          "quote": "관 정밀 건강검진과 심혈관 정밀 건강검진을 따로 운영합니다. 뇌혈관 프로그램에는 뇌정밀 MRI·MRA가 포함되고, 심혈관 프로그램에는 심장정밀초음파와 심장CT 등이 들어 있습니다. 대구"
+        }
+      },
+      {
+        "id": "심장정밀",
+        "name": "심장 정밀검진",
+        "generic": false,
+        "kind": "paid",
+        "kindLabel": "국가검진 밖 — 비급여·유료",
+        "answers": 6,
+        "share": 12.5,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-brain-heart",
+          "quote": "뇌·심장 정밀검진은 병원마다 구성과 가격 차이가 커서, 아래 후보를 먼저 보고 직접 확인하시는 것이 좋습니다."
+        }
+      },
+      {
+        "id": "일반검진",
+        "name": "일반건강검진",
+        "generic": true,
+        "kind": "free",
+        "kindLabel": "국가검진 무료 (소득 무관)",
+        "answers": 5,
+        "share": 10.4,
+        "questionCount": 4,
+        "example": {
+          "question": "health-checkup-best-general",
+          "quote": "바랍니다. (02-3492-3248) - **희명병원 건강증진센터(금천구)**: 일반건강검진만 해당되실 경우 토요일 오전 8시~11시까지 검진 가능합니다. 당일 위내시경을 원하면 8시 시작"
+        }
+      },
+      {
+        "id": "심장CT",
+        "name": "심장 CT",
+        "generic": false,
+        "kind": "paid",
+        "kindLabel": "국가검진 밖 — 비급여·유료",
+        "answers": 5,
+        "share": 10.4,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-brain-heart",
+          "quote": "로그램에는 뇌정밀 MRI·MRA가 포함되고, 심혈관 프로그램에는 심장정밀초음파와 심장CT 등이 들어 있습니다. 대구·경북권에서 고려해 볼 만합니다. **5. 한일병원 건강증진센터** 추"
+        }
+      },
+      {
+        "id": "소화기내시경",
+        "name": "소화기 내시경",
+        "generic": false,
+        "kind": "free_or_10",
+        "kindLabel": "국가검진 — 무료 또는 검사비 10%",
+        "answers": 3,
+        "share": 6.3,
+        "questionCount": 2,
+        "example": {
+          "question": "health-checkup-best-general-checkup",
+          "quote": "서울 강남권, 강북권, 경기권 등) - 중점 확인 항목 (암 정밀, 심뇌혈관, 소화기 내시경 등) - 예산 범위 또는 기업 제휴 여부"
+        }
+      },
+      {
+        "id": "저선량CT",
+        "name": "저선량 흉부 CT",
+        "generic": false,
+        "kind": "free_or_10",
+        "kindLabel": "국가검진 — 무료 또는 검사비 10%",
+        "answers": 2,
+        "share": 4.2,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-cancer-checkup",
+          "quote": "시설과 동선**을 자랑합니다. 대형 대학병원급의 고사양 장비(3.0T MRI, 저선량 CT 등)를 갖추고 있으면서도 가성비 좋은 맞춤형 '암 정밀 패키지'를 다양하게 선택할 수 있습니다."
+        }
+      },
+      {
+        "id": "갑상선초음파",
+        "name": "갑상선 초음파",
+        "generic": false,
+        "kind": "paid",
+        "kindLabel": "국가검진 밖 — 비급여·유료",
+        "answers": 2,
+        "share": 4.2,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-cancer-checkup",
+          "quote": "췌장 등 복부 초음파 및 **췌장/담도 전용 MRI 또는 복부 CT** * 갑상선 초음파 * **(여성)** 유방촬영, 유방초음파, 자궁경부암 및 골반(난소) 초음파 * **("
+        }
+      },
+      {
+        "id": "유방촬영",
+        "name": "유방촬영술",
+        "generic": false,
+        "kind": "free_or_10",
+        "kindLabel": "국가검진 — 무료 또는 검사비 10%",
+        "answers": 1,
+        "share": 2.1,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-cancer-checkup",
+          "quote": "전용 MRI 또는 복부 CT** * 갑상선 초음파 * **(여성)** 유방촬영, 유방초음파, 자궁경부암 및 골반(난소) 초음파 * **(남성)** 전립선 초음파 및 관련"
+        }
+      },
+      {
+        "id": "유방초음파",
+        "name": "유방초음파",
+        "generic": false,
+        "kind": "paid",
+        "kindLabel": "국가검진 밖 — 비급여·유료",
+        "answers": 1,
+        "share": 2.1,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-cancer-checkup",
+          "quote": "또는 복부 CT** * 갑상선 초음파 * **(여성)** 유방촬영, 유방초음파, 자궁경부암 및 골반(난소) 초음파 * **(남성)** 전립선 초음파 및 관련 종양표지자 2"
+        }
+      },
+      {
+        "id": "간초음파",
+        "name": "간초음파",
+        "generic": false,
+        "kind": "free_or_10",
+        "kindLabel": "국가검진 — 무료 또는 검사비 10%",
+        "answers": 1,
+        "share": 2.1,
+        "questionCount": 1,
+        "example": {
+          "question": "screening-centers-corporate-employee-checkups-ko",
+          "quote": ".[4] [8] * 검진 항목 및 맞춤 서비스: 기본 검진 외에 심장초음파, 간초음파, 수면내시경 등 추가 선택 검사를 통해 개인의 건강 상태에 맞춘 검진을 받을 수 있습니다.[1]"
+        }
+      },
+      {
+        "id": "폐기능",
+        "name": "폐기능 검사",
+        "generic": false,
+        "kind": "free_conditional",
+        "kindLabel": "국가검진 — 나이·성별·고위험군 조건",
+        "answers": 1,
+        "share": 2.1,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-general-checkup",
+          "quote": "사 항목이 달라집니다. 기본 프로그램은 신체계측, 혈액검사, 소변검사, 심전도, 폐기능 검사, 복부초음파, 위내시경 등으로 구성돼요. 검진 후에는 **결과 상담과 검진 후 관리**를 안"
+        }
+      },
+      {
+        "id": "위암검진",
+        "name": "위암 검진",
+        "generic": false,
+        "kind": "free_or_10",
+        "kindLabel": "국가검진 — 무료 또는 검사비 10%",
+        "answers": 1,
+        "share": 2.1,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-endoscopy",
+          "quote": "면 위내시경과 복부초음파를 묶은 검진 프로그램을 운영하며, 병원 측은 공단 평가 위암검진 최우수 등급을 내세웁니다. - **둔산병원 종합검진센터, 바른생각병원, 한사랑365의원 (대전)*"
+        }
+      },
+      {
+        "id": "대장암검진",
+        "name": "대장암 검진",
+        "generic": false,
+        "kind": "free",
+        "kindLabel": "국가검진 무료 (소득 무관)",
+        "answers": 1,
+        "share": 2.1,
+        "questionCount": 1,
+        "example": {
+          "question": "health-checkup-best-cancer-checkup",
+          "quote": "*국가 암검진을 먼저 확인하세요.** 건강보험 국가암검진은 저렴하거나 무료이며, 대장암 검진은 정부가 45세부터 내시경 검사를 권고할 예정이라고 발표했습니다. 시기와 대상은 바뀔 수 있으니"
+        }
+      }
+    ],
+    "zeroTests": [
+      "분변잠혈검사",
+      "혈청 알파태아단백",
+      "뇌 CT",
+      "골밀도 검사",
+      "C형간염 검사",
+      "B형간염 검사",
+      "간암 검진",
+      "유방암 검진",
+      "자궁경부암 검진",
+      "폐암 검진"
+    ],
+    "byQuestion": [
+      {
+        "slug": "health-checkup-best-general",
+        "answers": 6
+      },
+      {
+        "slug": "screening-centers-corporate-employee-checkups-ko",
+        "answers": 6
+      },
+      {
+        "slug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+        "answers": 6
+      },
+      {
+        "slug": "health-checkup-best-general-checkup",
+        "answers": 6
+      },
+      {
+        "slug": "health-checkup-best-endoscopy",
+        "answers": 6
+      },
+      {
+        "slug": "health-checkup-best-cancer-checkup",
+        "answers": 6
+      },
+      {
+        "slug": "health-checkup-best-brain-heart",
+        "answers": 6
+      },
+      {
+        "slug": "health-checkup-best-general-checkup-2",
+        "answers": 6
+      }
+    ],
+    "dictionaryVersion": 2
+  },
+  "api": {
+    "connected": true,
+    "endpointBase": "https://www.genrank.com/api/v2",
+    "lastAttempt": "2026-12-24T02:59:12.775Z",
+    "weekStart": "2026-12-20",
+    "answerCount": 48,
+    "matrixFromApi": true,
+    "warnings": [],
+    "note": "순위·질문·모델 가중치·4주 언급 표·원문 답변 분석은 API v2에서 받은 값입니다. 질문별 상위 10곳의 점수·95% CI와 9주 순위 추이는 API v2에 같은 필드가 없어 공개 페이지 스냅샷 값을 유지했습니다(9주 추이는 API /history로 14개 기관 일치 확인)."
+  }
+}

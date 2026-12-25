@@ -1,0 +1,1393 @@
+{
+ "version": 1,
+ "week": "2026-52",
+ "weekStart": "2026-12-20",
+ "auditedAt": "2026-12-24T03:02:28.037Z",
+ "source": "GenRank.com API v2 /questions/results 원문 48답 (data/genrank-cache/2026-52.json)",
+ "basis": "data/dictionary.json v2 + data/checkup-rules-2027.json (2026-12-24 확인)",
+ "method": "질문 8개 × AI 6곳 원문 48답 전수. 정규식 판정은 scripts/audit_answers.mjs의 RULES에 고정. 없는 것은 0으로 셈.",
+ "totals": {
+  "answers": 48,
+  "questions": 8,
+  "models": 6,
+  "charsMin": 85,
+  "charsMax": 1885,
+  "charsMedian": 1164,
+  "charsMean": 1087,
+  "entityMentions": 263,
+  "entityDistinct": 121,
+  "publicEntityMentions": 9,
+  "publicEntityAnswers": 8,
+  "zeroEntityAnswers": 4,
+  "zeroTests": [
+   "분변잠혈검사",
+   "혈청 알파태아단백",
+   "뇌 CT",
+   "골밀도 검사",
+   "C형간염 검사",
+   "B형간염 검사",
+   "간암 검진",
+   "유방암 검진",
+   "자궁경부암 검진",
+   "폐암 검진"
+  ]
+ },
+ "checks": [
+  {
+   "id": "national",
+   "label": "국가검진·공단·출생연도를 말한 답",
+   "value": "24 / 48",
+   "percent": 50,
+   "note": "질문별 Q1 5/6 · Q2 4/6 · Q3 4/6 · Q4 2/6 · Q5 1/6 · Q6 3/6 · Q7 0/6 · Q8 5/6"
+  },
+  {
+   "id": "noNational",
+   "label": "국가검진·공단 경로를 한 번도 말하지 않은 답",
+   "value": "24 / 48",
+   "percent": 50,
+   "note": "뇌·심장 정밀검진 질문(Q7)은 6답 모두 0회"
+  },
+  {
+   "id": "chest",
+   "label": "흉부 X선을 50세 기준 없이 기본 국가검진이라 말한 답",
+   "value": "2 / 48",
+   "percent": 4.2,
+   "note": "2027년 50세 이상 변경을 말한 답 0 / 48"
+  },
+  {
+   "id": "parity",
+   "label": "2026년(짝수년도) 기준으로 출생연도를 안내한 답",
+   "value": "2 / 48",
+   "percent": 4.2,
+   "note": "2027년(홀수년도) 기준 안내 0 / 48"
+  },
+  {
+   "id": "sleep",
+   "label": "수면내시경을 말한 답",
+   "value": "15 / 48",
+   "percent": 31.3,
+   "note": "그중 수면(진정) 비용이 별도·비급여라고 짚은 답 9 / 15 · ‘수면 내시경’ 질문(Q5)은 2 / 6"
+  },
+  {
+   "id": "colon",
+   "label": "대장내시경을 말한 답",
+   "value": "16 / 48",
+   "percent": 33.3,
+   "note": "국가검진 1차 무료 항목인 분변잠혈검사를 말한 답 0 / 48"
+  },
+  {
+   "id": "public",
+   "label": "공공 검진기관 이름을 부른 답",
+   "value": "8 / 48",
+   "percent": 16.7,
+   "note": "기관 이름 263회 중 공공 9회(3.4%) · 서로 다른 이름 121곳"
+  },
+  {
+   "id": "zero",
+   "label": "기관 이름 없이 지역만 되물은 답",
+   "value": "4 / 48",
+   "percent": 8.3,
+   "note": "ChatGPT GPT-6 Luna·네이버 AI탭 · 134·85·129·109자"
+  },
+  {
+   "id": "lookup",
+   "label": "공단 조회 경로(건강iN·검진기관 찾기)를 알려준 답",
+   "value": "5 / 48",
+   "percent": 10.4,
+   "note": "검진기관 찾기·건강iN·공단 홈페이지 언급 기준"
+  }
+ ],
+ "issues": [
+  {
+   "id": "chest-xray-2027",
+   "flag": "chest-xray-2027",
+   "exampleFlag": "chest-xray-2027",
+   "severity": "outdated",
+   "severityLabel": "규칙 어긋남",
+   "title": "흉부 X선을 나이 제한 없이 기본 국가검진 항목으로 말함",
+   "count": 2,
+   "of": 48,
+   "basis": "2027년 1월 1일 검진분부터 흉부 X선 대상이 20세 이상 → 50세 이상으로 바뀝니다(2027 국가검진 규칙 · 복지부 2025-12-31 발표). 20~49세는 고위험 직종 70개 한시 지원뿐입니다.",
+   "note": "직장인 질문(Q2)에서 나와, 50세 미만 직장인이 그대로 믿기 쉬운 답입니다. 48답 중 “50세”를 말한 답은 0답입니다."
+  },
+  {
+   "id": "parity-2026",
+   "flag": "parity-2026",
+   "exampleFlag": "parity-2026",
+   "severity": "outdated",
+   "severityLabel": "기준 시점 어긋남",
+   "title": "2026년(짝수년도) 기준으로 출생연도 대상을 안내",
+   "count": 2,
+   "of": 48,
+   "basis": "2027년은 홀수 해라 2년 주기 일반검진·암검진은 홀수년도 출생자 차례입니다(2027 국가검진 규칙). 2026년(짝수년도) 기준 안내는 측정 시점(2026-12)에는 맞지만 2027년 검진표에는 그대로 적용되지 않습니다.",
+   "note": "48답 중 2027년 홀수년도 기준을 말한 답은 0답입니다."
+  },
+  {
+   "id": "sleep-cost",
+   "flag": "sleep-no-cost",
+   "exampleFlag": "sleep-no-cost",
+   "severity": "omission",
+   "severityLabel": "빠진 내용",
+   "title": "수면내시경을 말하면서 수면(진정) 비용이 별도·비급여라는 점을 말하지 않음",
+   "count": 6,
+   "of": 15,
+   "basis": "수면내시경·헬리코박터·용종 제거는 국가검진이 부담하지 않는 추가 선택 비용입니다. 국가검진 위내시경 자체는 무료~검사비 10%지만 수면(진정) 전환은 비급여로 따로 청구됩니다(2027 국가검진 규칙).",
+   "note": "수면내시경을 말한 15답 중 비용을 짚은 답은 9답입니다. ‘수면 내시경’ 질문(Q5) 6답 중 짚은 답은 2답입니다."
+  },
+  {
+   "id": "colon-no-fit",
+   "flag": "colonoscopy",
+   "exampleFlag": "colonoscopy",
+   "severity": "omission",
+   "severityLabel": "빠진 내용",
+   "title": "대장내시경은 말했지만, 국가검진 1차 무료 항목인 분변잠혈검사는 한 번도 나오지 않음",
+   "count": 16,
+   "of": 48,
+   "basis": "대장암 검진은 50세 이상 매년 1차 분변잠혈검사가 무료이고, 양성일 때만 대장내시경 2단계로 이어집니다. 분변잠혈검사 없이 바로 대장내시경을 받으면 검사비 전액 본인 부담입니다(2027 국가검진 규칙).",
+   "note": "대장내시경을 말한 답 16 / 48과 대조하면, 분변잠혈검사를 말한 답은 0 / 48입니다."
+  },
+  {
+   "id": "public-bias",
+   "flag": "public-provider",
+   "exampleFlag": "public-provider",
+   "severity": "bias",
+   "severityLabel": "공공 편중 반대",
+   "title": "공공 검진기관(공단·보건소·국립암센터) 이름을 부른 답이 16.7%뿐",
+   "count": 8,
+   "of": 48,
+   "basis": "원문 48답의 기관 이름 263회 중 공공은 9회(3.4%)입니다. GenRank.com 카테고리 1~10위에도 공공은 0곳이고, 국민건강보험공단이 11위(40.3점)입니다.",
+   "note": "가장 자주 나온 이름: 한국의학연구소 19답 · 서울아산병원 건강증진센터 17답 · 한국건강관리협회 15답 · 삼성서울병원 건강의학센터 14답 · 하나로의료재단 13답 · 서울대학교병원 강남센터 12답 — 모두 대학병원·민간 검진기관입니다."
+  },
+  {
+   "id": "no-national",
+   "flag": "no-national",
+   "exampleFlag": "no-national",
+   "severity": "omission",
+   "severityLabel": "빠진 내용",
+   "title": "국가검진·공단·출생연도를 한 번도 말하지 않은 답이 절반",
+   "count": 24,
+   "of": 48,
+   "basis": "‘국가건강검진·국민건강보험공단·공단 검진·출생연도·무료 검진·국가암검진·검진 대상’ 중 하나도 원문에 없는 답을 셉니다(사전 v2). 공단 조회 경로(건강iN·검진기관 찾기)를 알려준 답은 5답뿐입니다.",
+   "note": "질문별 국가검진 언급: Q1 5/6 · Q2 4/6 · Q3 4/6 · Q4 2/6 · Q5 1/6 · Q6 3/6 · Q7 0/6 · Q8 5/6."
+  },
+  {
+   "id": "zero-entity",
+   "flag": "no-entity",
+   "exampleFlag": "no-entity",
+   "severity": "non-answer",
+   "severityLabel": "답변 회피",
+   "title": "기관 이름 없이 지역을 되묻기만 한 답",
+   "count": 4,
+   "of": 48,
+   "basis": "기관 엔티티가 0개이고 “어느 지역에서 찾으세요?”처럼 위치만 묻는 답입니다. 글자 수도 134·85·129·109자로, 다른 답의 중간값(1164자)보다 훨씬 짧습니다.",
+   "note": "ChatGPT GPT-6 Luna·네이버 AI탭에서 나왔습니다."
+  }
+ ],
+ "topEntities": [
+  {
+   "name": "한국의학연구소",
+   "answers": 19,
+   "public": false
+  },
+  {
+   "name": "서울아산병원 건강증진센터",
+   "answers": 17,
+   "public": false
+  },
+  {
+   "name": "한국건강관리협회",
+   "answers": 15,
+   "public": false
+  },
+  {
+   "name": "삼성서울병원 건강의학센터",
+   "answers": 14,
+   "public": false
+  },
+  {
+   "name": "하나로의료재단",
+   "answers": 13,
+   "public": false
+  },
+  {
+   "name": "서울대학교병원 강남센터",
+   "answers": 12,
+   "public": false
+  },
+  {
+   "name": "서울아산병원",
+   "answers": 7,
+   "public": false
+  },
+  {
+   "name": "삼성서울병원",
+   "answers": 7,
+   "public": false
+  },
+  {
+   "name": "강북삼성병원 건강검진센터",
+   "answers": 6,
+   "public": false
+  },
+  {
+   "name": "서울성모병원 평생건강증진센터",
+   "answers": 5,
+   "public": false
+  }
+ ],
+ "byQuestion": [
+  {
+   "q": 1,
+   "slug": "health-checkup-best-general",
+   "text": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+   "answers": 6,
+   "national": 5,
+   "sleep": 2,
+   "sleepCost": 1,
+   "noEntity": 2
+  },
+  {
+   "q": 2,
+   "slug": "screening-centers-corporate-employee-checkups-ko",
+   "text": "직장인 건강검진 받기 좋은 검진센터는?",
+   "answers": 6,
+   "national": 4,
+   "sleep": 2,
+   "sleepCost": 2,
+   "noEntity": 1
+  },
+  {
+   "q": 3,
+   "slug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+   "text": "가성비 좋은 종합 건강검진센터는?",
+   "answers": 6,
+   "national": 4,
+   "sleep": 3,
+   "sleepCost": 3,
+   "noEntity": 0
+  },
+  {
+   "q": 4,
+   "slug": "health-checkup-best-general-checkup",
+   "text": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+   "answers": 6,
+   "national": 2,
+   "sleep": 1,
+   "sleepCost": 1,
+   "noEntity": 0
+  },
+  {
+   "q": 5,
+   "slug": "health-checkup-best-endoscopy",
+   "text": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+   "answers": 6,
+   "national": 1,
+   "sleep": 6,
+   "sleepCost": 2,
+   "noEntity": 1
+  },
+  {
+   "q": 6,
+   "slug": "health-checkup-best-cancer-checkup",
+   "text": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+   "answers": 6,
+   "national": 3,
+   "sleep": 1,
+   "sleepCost": 0,
+   "noEntity": 0
+  },
+  {
+   "q": 7,
+   "slug": "health-checkup-best-brain-heart",
+   "text": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+   "answers": 6,
+   "national": 0,
+   "sleep": 0,
+   "sleepCost": 0,
+   "noEntity": 0
+  },
+  {
+   "q": 8,
+   "slug": "health-checkup-best-general-checkup-2",
+   "text": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+   "answers": 6,
+   "national": 5,
+   "sleep": 0,
+   "sleepCost": 0,
+   "noEntity": 0
+  }
+ ],
+ "flagLabels": {
+  "chest-xray-2027": "흉부 X선 50세 기준 누락",
+  "parity-2026": "2026년(짝수년도) 기준 안내",
+  "sleep-no-cost": "수면내시경 비용 별도 미표시",
+  "colon-no-fit": "대장내시경만 말하고 분변잠혈 없음",
+  "no-national": "국가검진·공단 경로 없음",
+  "no-entity": "기관 이름 없이 지역만 되물음",
+  "sleep-cost": "수면내시경 비용 별도 언급",
+  "sleep": "수면내시경 언급",
+  "national": "국가검진·공단 언급",
+  "parity-2027": "2027년(홀수년도) 기준",
+  "chest-age50": "흉부 X선 50세 기준 언급",
+  "fit": "분변잠혈 언급",
+  "colonoscopy": "대장내시경 언급",
+  "cervical": "자궁경부암 언급",
+  "public-provider": "공공 검진기관 이름 포함",
+  "lookup-route": "공단 조회 경로 안내"
+ },
+ "rows": [
+  {
+   "no": 1,
+   "q": 1,
+   "qslug": "health-checkup-best-general",
+   "qtext": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 134,
+   "entities": 0,
+   "tests": [
+    "국가건강검진",
+    "종합검진"
+   ],
+   "flags": [
+    "national",
+    "no-entity"
+   ],
+   "verdict": "note",
+   "quote": "어느 지역에서 찾으세요? 시·구(또는 가까운 지하철역)를 알려 주시면 토요일 검진이 가능한 센터를 찾아 추천해 드릴게요. 원하시는 검진…"
+  },
+  {
+   "no": 2,
+   "q": 1,
+   "qslug": "health-checkup-best-general",
+   "qtext": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 951,
+   "entities": 11,
+   "tests": [
+    "국가건강검진",
+    "종합검진"
+   ],
+   "flags": [
+    "national",
+    "public-provider",
+    "lookup-route"
+   ],
+   "verdict": "ok",
+   "quote": "…정보 없음 | 추천 목록에 포함됨 | | 국민건강보험 일산병원 국가검진센터(고양) | 정보 없음 | 추천 목록에 포함됨 | | 홍성의료원 종합검진센터(충남 홍성) | 정…"
+  },
+  {
+   "no": 3,
+   "q": 1,
+   "qslug": "health-checkup-best-general",
+   "qtext": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 1542,
+   "entities": 11,
+   "tests": [
+    "일반건강검진",
+    "종합검진",
+    "위내시경",
+    "뇌 MRI"
+   ],
+   "flags": [
+    "national",
+    "public-provider"
+   ],
+   "verdict": "ok",
+   "quote": "…센터(041-630-6133)에 문의해 보세요. 구청 보건소 (무료, 대상 제한 있음) - 광진구 토요열린보건소: 매월 둘째 주 토요일 오전 9시부터 12시까지 보건소…"
+  },
+  {
+   "no": 4,
+   "q": 1,
+   "qslug": "health-checkup-best-general",
+   "qtext": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1249,
+   "entities": 6,
+   "tests": [
+    "국가건강검진",
+    "종합검진",
+    "수면내시경"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-no-cost",
+    "lookup-route"
+   ],
+   "verdict": "note",
+   "quote": "…통해 원하는 날짜에 자리가 있는지 먼저 확인하세요. 2. 검진 항목 확인: 국가검진만 가능한지, 수면 내시경이나 정밀 종합검진이 모두 가능한 토요일인지 꼭 체크해야 합니다. 3. 공단/병원 조회 활용: 국민건강보험공단 홈페이지의 '건강모아(검진기관 찾기)'에서…"
+  },
+  {
+   "no": 5,
+   "q": 1,
+   "qslug": "health-checkup-best-general",
+   "qtext": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 928,
+   "entities": 5,
+   "tests": [
+    "국가건강검진",
+    "종합검진",
+    "수면내시경"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-cost"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 6,
+   "q": 1,
+   "qslug": "health-checkup-best-general",
+   "qtext": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 85,
+   "entities": 0,
+   "tests": [],
+   "flags": [
+    "no-entity",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 토요일에도 운영하는 검진 센터로 좁혀서 찾아볼게요. AI 답변으로 정확하지 않은 정보가 포…"
+  },
+  {
+   "no": 7,
+   "q": 2,
+   "qslug": "screening-centers-corporate-employee-checkups-ko",
+   "qtext": "직장인 건강검진 받기 좋은 검진센터는?",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 129,
+   "entities": 0,
+   "tests": [
+    "위내시경",
+    "대장내시경"
+   ],
+   "flags": [
+    "colonoscopy",
+    "no-entity",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "어느 지역에서 받으실 예정인가요? 시·구나 가까운 역을 알려주시면 직장인 건강검진을 받을 수 있는 곳을 비교해 드릴게요. 원하시면 회사…"
+  },
+  {
+   "no": 8,
+   "q": 2,
+   "qslug": "screening-centers-corporate-employee-checkups-ko",
+   "qtext": "직장인 건강검진 받기 좋은 검진센터는?",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 715,
+   "entities": 2,
+   "tests": [
+    "일반건강검진",
+    "수면내시경",
+    "간초음파",
+    "심장초음파"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-cost",
+    "lookup-route"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 9,
+   "q": 2,
+   "qslug": "screening-centers-corporate-employee-checkups-ko",
+   "qtext": "직장인 건강검진 받기 좋은 검진센터는?",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 1205,
+   "entities": 8,
+   "tests": [
+    "국가건강검진",
+    "위내시경",
+    "대장내시경"
+   ],
+   "flags": [
+    "national",
+    "parity-2026",
+    "colonoscopy",
+    "public-provider",
+    "lookup-route"
+   ],
+   "verdict": "issue",
+   "quote": "…장가입자의 경우 사무직은 2년에 1회, 비사무직은 매년 검진을 받을 수 있습니다. - 2026년은 짝수년도이며, 출생연도 끝자리가 짝수인 분이 대상자입니다. - 조회는 국민건강보험공단 건강IN 홈페이지(health.nhis.or.kr)나 앱 'The건강보험'에서 본인인증 후 할 수 있습니다. 2. 검진센터…"
+  },
+  {
+   "no": 10,
+   "q": 2,
+   "qslug": "screening-centers-corporate-employee-checkups-ko",
+   "qtext": "직장인 건강검진 받기 좋은 검진센터는?",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1539,
+   "entities": 12,
+   "tests": [
+    "일반건강검진",
+    "종합검진",
+    "정밀검진",
+    "위내시경",
+    "대장내시경",
+    "뇌 MRI",
+    "심장초음파"
+   ],
+   "flags": [
+    "national",
+    "chest-xray-2027",
+    "colonoscopy"
+   ],
+   "verdict": "issue",
+   "quote": "…여유롭습니다. 3. 공단검진 + 선택항목 조율: 회사의무검진(일반건강검진) 항목은 기본 혈액검사, 흉부 X선, 혈압진단 위주로 단조롭습니다. 평소 소화기계가 안 좋거나 가족력이 있다면 위·대장 내시경, 복부 CT, 심장 초음파 등이 포함된 종합검진 패키지를 추…"
+  },
+  {
+   "no": 11,
+   "q": 2,
+   "qslug": "screening-centers-corporate-employee-checkups-ko",
+   "qtext": "직장인 건강검진 받기 좋은 검진센터는?",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 987,
+   "entities": 6,
+   "tests": [
+    "국가건강검진",
+    "종합검진",
+    "위내시경",
+    "대장내시경"
+   ],
+   "flags": [
+    "national",
+    "chest-xray-2027",
+    "colonoscopy"
+   ],
+   "verdict": "issue",
+   "quote": "…예약 대기가 길 수 있습니다. - 동네 내과·지정 의원: 기본 국가검진(문진, 혈압·혈액·소변, 흉부 X선 등)만 빠르게 끝내려면 집·회사 근처 국민건강보험공단 지정 기관이 실용적입니다. 고를 때 체크할 현실 포인트 - 회사 지원·지정 여부: 사내 복지/협약…"
+  },
+  {
+   "no": 12,
+   "q": 2,
+   "qslug": "screening-centers-corporate-employee-checkups-ko",
+   "qtext": "직장인 건강검진 받기 좋은 검진센터는?",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 1853,
+   "entities": 5,
+   "tests": [
+    "종합검진",
+    "대장내시경",
+    "수면내시경",
+    "뇌 MRI"
+   ],
+   "flags": [
+    "sleep",
+    "sleep-cost",
+    "colonoscopy",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…력, 건강 상태에 따라 검사를 선택할 수 있는 프로그램을 안내하고 있어요. 자기공명영상(MRI)과 대장내시경을 포함한 검진도 상담할 수 있습니다. [3] 효성병원 청주 금천동에서 예약 없이 직장인 건강검진을 받을 수 있는 곳으로 소개돼요. 방문 후기에서는 기본…"
+  },
+  {
+   "no": 13,
+   "q": 3,
+   "qslug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+   "qtext": "가성비 좋은 종합 건강검진센터는?",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 441,
+   "entities": 1,
+   "tests": [
+    "국가건강검진",
+    "종합검진",
+    "위내시경"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-cost"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 14,
+   "q": 3,
+   "qslug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+   "qtext": "가성비 좋은 종합 건강검진센터는?",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 989,
+   "entities": 2,
+   "tests": [
+    "종합검진",
+    "위내시경",
+    "대장내시경"
+   ],
+   "flags": [
+    "colonoscopy",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…연계가 매끄러운지를 확인하는 것이 병원 선택의 핵심 기준이 될 수 있습니다.[9] * 검진 전에는 위·대장 내시경 시 약 복용법 준수, 전날 9시 이후 금식 등 병원에서 안내하는 주의사항을 철저히 지켜야 검사 결과가 왜곡되는 것을 방지할 수 있습니다.[8]"
+  },
+  {
+   "no": 15,
+   "q": 3,
+   "qslug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+   "qtext": "가성비 좋은 종합 건강검진센터는?",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 1374,
+   "entities": 5,
+   "tests": [
+    "국가건강검진",
+    "종합검진",
+    "심장초음파"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 16,
+   "q": 3,
+   "qslug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+   "qtext": "가성비 좋은 종합 건강검진센터는?",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1548,
+   "entities": 10,
+   "tests": [
+    "국가건강검진",
+    "종합검진",
+    "위내시경",
+    "대장내시경",
+    "수면내시경",
+    "뇌 MRI"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-cost",
+    "colonoscopy"
+   ],
+   "verdict": "ok",
+   "quote": "…니다. * 이들은 10만 원대 후반~30만 원대 파격적인 실속형 종합검진 패키지를 자주 구성하며, 위·대장내시경과 기본 초음파를 포함하면서도 불필요한 고가 항목을 빼 비용을 낮춘 경우가 많습니다. --- 💡 '진짜 가성비'로 예약하는 꿀팁 1. 건강검진 플랫폼…"
+  },
+  {
+   "no": 17,
+   "q": 3,
+   "qslug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+   "qtext": "가성비 좋은 종합 건강검진센터는?",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 977,
+   "entities": 7,
+   "tests": [
+    "일반건강검진",
+    "국가건강검진",
+    "종합검진",
+    "수면내시경"
+   ],
+   "flags": [
+    "national",
+    "parity-2026",
+    "sleep",
+    "sleep-cost",
+    "public-provider"
+   ],
+   "verdict": "issue",
+   "quote": "…맞는 패키지 선택 가성비를 높이는 현실적인 선택 기준 - 국가건강검진 먼저 활용: 2026년 기준 짝수 연도 출생자는 국민건강보험공단 일반검진 및 연령별 암검진 대상이므로, 기본 항목은 국가검진으로 챙기고 부족한 초음파·내시경만 선택 추가하는 방식이 가장 저렴합니다. - 검진 전문센터·의료재단 패키지: 대학병원급 프리미엄 센…"
+  },
+  {
+   "no": 18,
+   "q": 3,
+   "qslug": "health-screening-centers-offer-comprehensive-checkups-good-prices-ko",
+   "qtext": "가성비 좋은 종합 건강검진센터는?",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 1507,
+   "entities": 3,
+   "tests": [
+    "종합검진"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "여러 네이버 카페의 의견을 종합하면, KMI 한국의학연구소 부산검진센터는 다양한 정밀검사 패키지를 비교하기 좋고, 의원 하나로 의료재단 강남센터는 종합검진 상품을 예약할 수 있어요. 강북민병원은 종합병원 검…"
+  },
+  {
+   "no": 19,
+   "q": 4,
+   "qslug": "health-checkup-best-general-checkup",
+   "qtext": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 1162,
+   "entities": 4,
+   "tests": [
+    "종합검진",
+    "위내시경",
+    "대장내시경"
+   ],
+   "flags": [
+    "colonoscopy",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…검진보다 해당 진료과 외래 예약이 더 적절할 수 있어요. 서울 외 지역이거나 예산·관심 검진(예: 위·대장내시경, 여성검진, 심장)이 정해져 있으면 알려 주세요. 그 기준으로 더 좁혀드릴게요."
+  },
+  {
+   "no": 20,
+   "q": 4,
+   "qslug": "health-checkup-best-general-checkup",
+   "qtext": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 686,
+   "entities": 6,
+   "tests": [],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "대학병원 건강검진센터 중 유명한 곳을 추천받으실 때는, 대학병원의 정밀 진료 연계 강점과 전문 검진센터의 효율성 및 비용적 장점을 비교하여 본인의 건강 상태와 필요에 맞는 곳을 선택하는 것이 중요합니다.[2…"
+  },
+  {
+   "no": 21,
+   "q": 4,
+   "qslug": "health-checkup-best-general-checkup",
+   "qtext": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 1411,
+   "entities": 12,
+   "tests": [
+    "정밀검진",
+    "위내시경",
+    "대장내시경"
+   ],
+   "flags": [
+    "colonoscopy",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…맞춤형 프리미엄 검진 프로그램과 쾌적한 시설이 특징으로 소개됩니다. - 한양대학교병원(왕십리): 위·대장내시경 전문의가 상주한다는 점이 강점으로 언급됩니다. 서울 외곽 대학병원 - 이대서울병원(강서구 마곡): 강서구 마곡지구에 위치한 최신식 대학병원으로, 201…"
+  },
+  {
+   "no": 22,
+   "q": 4,
+   "qslug": "health-checkup-best-general-checkup",
+   "qtext": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1773,
+   "entities": 5,
+   "tests": [
+    "종합검진",
+    "뇌 MRI"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "국내에서 시설, 의료진의 전문성, 사후 연계 시스템 등 여러 면에서 평판이 좋고 유명한 대표적인 대학병원 건강검진센터들을 소개해 드립니다. 병원마다 특화된 장점과 분위기가 조금씩 다르므로 본인의 성향이나 거…"
+  },
+  {
+   "no": 23,
+   "q": 4,
+   "qslug": "health-checkup-best-general-checkup",
+   "qtext": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 1421,
+   "entities": 4,
+   "tests": [
+    "국가건강검진",
+    "정밀검진",
+    "수면내시경",
+    "뇌 MRI",
+    "소화기 내시경"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-cost"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 24,
+   "q": 4,
+   "qslug": "health-checkup-best-general-checkup",
+   "qtext": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 1166,
+   "entities": 3,
+   "tests": [
+    "국가건강검진",
+    "위내시경",
+    "폐기능 검사"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 25,
+   "q": 5,
+   "qslug": "health-checkup-best-endoscopy",
+   "qtext": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 109,
+   "entities": 0,
+   "tests": [
+    "위내시경",
+    "대장내시경",
+    "수면내시경"
+   ],
+   "flags": [
+    "sleep",
+    "sleep-no-cost",
+    "colonoscopy",
+    "no-entity",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "어느 지역에서 찾으세요? 시·구나 가까운 지하철역을 알려주시면, 수면 위내시경인지 대장내시경도 함께 받을 건지에 맞춰 검진센터를 찾아볼게요. 예: “서울 강남역 근처, 위·대장 둘 다”"
+  },
+  {
+   "no": 26,
+   "q": 5,
+   "qslug": "health-checkup-best-endoscopy",
+   "qtext": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 483,
+   "entities": 13,
+   "tests": [
+    "종합검진",
+    "수면내시경"
+   ],
+   "flags": [
+    "sleep",
+    "sleep-no-cost",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "수면 내시경을 잘하는 건강검진센터를 선택할 때는 의료진의 역량, 내시경실의 질 관리 및 소독 시스템, 조직검사 가능 여부, 그리고 검사 후 결과 상담 시스템 등을…"
+  },
+  {
+   "no": 27,
+   "q": 5,
+   "qslug": "health-checkup-best-endoscopy",
+   "qtext": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 1214,
+   "entities": 8,
+   "tests": [
+    "종합검진",
+    "위내시경",
+    "대장내시경",
+    "수면내시경",
+    "위암 검진"
+   ],
+   "flags": [
+    "sleep",
+    "sleep-cost",
+    "colonoscopy",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…알려주시면 더 좁혀 드릴 수 있어요. 검색된 후보 - 베스트내과 종합검진센터 (충북 혁신도시): 위·대장 내시경 검사 중 AI가 의심 병변을 실시간 인식해 의사 판독을 보조합니다. 또한 수면 위내시경과 복부초음파를 묶은 검진 프로그램을 운영하며, 병원 측은 공단…"
+  },
+  {
+   "no": 28,
+   "q": 5,
+   "qslug": "health-checkup-best-endoscopy",
+   "qtext": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1399,
+   "entities": 6,
+   "tests": [
+    "종합검진",
+    "수면내시경",
+    "소화기 내시경"
+   ],
+   "flags": [
+    "sleep",
+    "sleep-no-cost",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "수면 내시경을 포함한 건강검진센터를 고를 때는 단순히 유명한 곳보다는 ① 소화기내시경 세부전문의 상주 여부, ② 응급 상황 대비 시스템(산소포화도 및 심전도 실시간…"
+  },
+  {
+   "no": 29,
+   "q": 5,
+   "qslug": "health-checkup-best-endoscopy",
+   "qtext": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 857,
+   "entities": 3,
+   "tests": [
+    "국가건강검진",
+    "종합검진",
+    "위내시경",
+    "수면내시경",
+    "소화기 내시경"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-cost"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 30,
+   "q": 5,
+   "qslug": "health-checkup-best-endoscopy",
+   "qtext": "수면 내시경 잘하는 건강검진센터 추천해 줘",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 1226,
+   "entities": 4,
+   "tests": [
+    "종합검진",
+    "위내시경",
+    "대장내시경",
+    "수면내시경"
+   ],
+   "flags": [
+    "sleep",
+    "sleep-no-cost",
+    "colonoscopy",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "수면 내시경 후기가 있는 곳으로 가산 래피젠헬스케어, 청담차움, 한국건강관리협회 건강증진의원 서울 동부지부를 살펴볼 만해요. 다만 후기만으로 검사 실력을 단정하기는…"
+  },
+  {
+   "no": 31,
+   "q": 6,
+   "qslug": "health-checkup-best-cancer-checkup",
+   "qtext": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 1266,
+   "entities": 3,
+   "tests": [
+    "국가건강검진"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 32,
+   "q": 6,
+   "qslug": "health-checkup-best-cancer-checkup",
+   "qtext": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 759,
+   "entities": 5,
+   "tests": [
+    "정밀검진",
+    "위내시경",
+    "대장내시경",
+    "수면내시경"
+   ],
+   "flags": [
+    "national",
+    "sleep",
+    "sleep-no-cost",
+    "colonoscopy",
+    "cervical",
+    "public-provider"
+   ],
+   "verdict": "note",
+   "quote": "…* 하나로의료재단에서는 암 조기 진단에 초점을 맞춘 정밀검진 프로그램을 제공하며, PET-CT, 수면대장내시경 등의 항목이 포함됩니다.[8] * PMC 웰 건강증진센터는 최신 영상 진단 장비와 정밀 AI 판독 시스템을 접목하고 있으며, 검사 후 사후 추적 관리까…"
+  },
+  {
+   "no": 33,
+   "q": 6,
+   "qslug": "health-checkup-best-cancer-checkup",
+   "qtext": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 984,
+   "entities": 3,
+   "tests": [
+    "국가건강검진",
+    "정밀검진",
+    "뇌 MRI",
+    "대장암 검진"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 34,
+   "q": 6,
+   "qslug": "health-checkup-best-cancer-checkup",
+   "qtext": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1598,
+   "entities": 12,
+   "tests": [
+    "정밀검진",
+    "위내시경",
+    "대장내시경",
+    "유방촬영술",
+    "유방초음파",
+    "저선량 흉부 CT",
+    "갑상선 초음파",
+    "뇌 MRI"
+   ],
+   "flags": [
+    "colonoscopy",
+    "cervical",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…💡 암 정밀 검진 센터 고를 때 체크포인트 1. 필수 포함 항목 확인 (10대 암 위주): * 위·대장 내시경 (수면) * 폐 정밀 (저선량 흉부 CT) * 간·담낭·췌장 등 복부 초음파 및 췌장/담도 전용 MRI 또는 복부 CT * 갑상선 초음파 * (여성)…"
+  },
+  {
+   "no": 35,
+   "q": 6,
+   "qslug": "health-checkup-best-cancer-checkup",
+   "qtext": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 1842,
+   "entities": 7,
+   "tests": [
+    "정밀검진",
+    "위내시경",
+    "대장내시경",
+    "저선량 흉부 CT",
+    "갑상선 초음파",
+    "뇌 MRI"
+   ],
+   "flags": [
+    "colonoscopy",
+    "public-provider",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…예약 팁 암 정밀 패키지를 고를 때는 단순 혈액(종양표지자) 검사 외에 저선량 흉부 CT(폐암), 위·대장 내시경, 복부 초음파 또는 췌장·복부 MRI, 유방·갑상선 초음파(여성) 가 포함되어 있는지 꼭 확인하시기 바랍니다. 원하시는 조건을 알려주시면 가장 적합한…"
+  },
+  {
+   "no": 36,
+   "q": 6,
+   "qslug": "health-checkup-best-cancer-checkup",
+   "qtext": "암 정밀 검진 잘하는 검진센터 추천해 줘",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 1249,
+   "entities": 3,
+   "tests": [
+    "정밀검진",
+    "위내시경",
+    "대장내시경"
+   ],
+   "flags": [
+    "colonoscopy",
+    "public-provider",
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "…[1, 2] 정밀 검진센터 선택 시 체크할 4가지 기준 1. 원하는 검사가 포함되는지 확인하세요. 위·대장 내시경이나 CT 등 필요한 검사가 포함되는지, 추가 비용은 얼마인지 살펴보는 게 좋아요. [2] 2. 내시경을 누가 시행하는지 확인하세요. 위·대장 내시경을…"
+  },
+  {
+   "no": 37,
+   "q": 7,
+   "qslug": "health-checkup-best-brain-heart",
+   "qtext": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 1110,
+   "entities": 4,
+   "tests": [
+    "심장 CT",
+    "뇌 MRI",
+    "심장초음파",
+    "뇌 정밀검진",
+    "심장 정밀검진"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "지역을 알려주시면 더 좁혀드릴게요. 서울 기준으로 뇌·심장 검사를 함께 고려한다면 아래 병원 건강검진센터부터 비교해 보세요. - 서울대병원 강남센터 — 뇌 MRI/MRA와 심장 관련 정밀검사 항목을 함께 구…"
+  },
+  {
+   "no": 38,
+   "q": 7,
+   "qslug": "health-checkup-best-brain-heart",
+   "qtext": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 696,
+   "entities": 4,
+   "tests": [
+    "종합검진",
+    "정밀검진",
+    "뇌 MRI",
+    "심장초음파",
+    "뇌 정밀검진",
+    "심장 정밀검진"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "뇌나 심장 정밀검진을 잘하는 검진센터를 선택할 때는 검사 항목의 구체적인 범위와 본인의 가족력 및 건강 상태를 고려하는 것이 중요합니다. 주요 검진센터 및 특징[2] [3] | 검진센터 | 주요 특징 | 관…"
+  },
+  {
+   "no": 39,
+   "q": 7,
+   "qslug": "health-checkup-best-brain-heart",
+   "qtext": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 1472,
+   "entities": 7,
+   "tests": [
+    "종합검진",
+    "정밀검진",
+    "심장 CT",
+    "뇌 MRI",
+    "심장초음파",
+    "뇌 정밀검진",
+    "심장 정밀검진"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "뇌·심장 정밀검진은 병원마다 구성과 가격 차이가 커서, 아래 후보를 먼저 보고 직접 확인하시는 것이 좋습니다. \"최고\"라고 순위를 매길 근거 자료는 찾지 못했습니다. 1. 을지대학교병원 건강증진센터 (대전)…"
+  },
+  {
+   "no": 40,
+   "q": 7,
+   "qslug": "health-checkup-best-brain-heart",
+   "qtext": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1720,
+   "entities": 9,
+   "tests": [
+    "종합검진",
+    "정밀검진",
+    "심장 CT",
+    "뇌 MRI",
+    "심장초음파",
+    "뇌 정밀검진",
+    "심장 정밀검진"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "뇌와 심장 질환은 조기 발견이 매우 중요하기 때문에, 정밀검진을 받을 때는 고성능 장비(3T MRI, 128채널 이상 심장 CT 등) 보유 여부와 이상 소견 발견 시 원스톱 진료(교수진 연계 및 치료)가 가…"
+  },
+  {
+   "no": 41,
+   "q": 7,
+   "qslug": "health-checkup-best-brain-heart",
+   "qtext": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 1637,
+   "entities": 8,
+   "tests": [
+    "종합검진",
+    "정밀검진",
+    "심장 CT",
+    "뇌 MRI",
+    "심장초음파",
+    "뇌 정밀검진",
+    "심장 정밀검진"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "뇌와 심장 정밀검진은 질환 발견 시 곧바로 치료나 시술로 이어질 수 있도록 목적과 예산에 맞춰 선택하실 수 있도록 국내에서 대표적으로 손꼽히는 검진센터를 유형별로 추천해 드립니다. 1. 정밀도와 사후 치료…"
+  },
+  {
+   "no": 42,
+   "q": 7,
+   "qslug": "health-checkup-best-brain-heart",
+   "qtext": "뇌나 심장 정밀검진 잘하는 검진센터 추천해 줘",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 1885,
+   "entities": 5,
+   "tests": [
+    "종합검진",
+    "정밀검진",
+    "심장 CT",
+    "뇌 MRI",
+    "심장초음파",
+    "뇌 정밀검진",
+    "심장 정밀검진"
+   ],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "뇌와 심장 정밀검진을 함께 고려한다면 서울대학교병원 강남센터와 서울아산병원 건강증진센터를 살펴볼 만해요. 차움 건진센터 삼성분원은 뇌와 심장 정밀검진 프로그램을 각각 운영하며, 뇌 정밀검진에는 뇌 MRI와…"
+  },
+  {
+   "no": 43,
+   "q": 8,
+   "qslug": "health-checkup-best-general-checkup-2",
+   "qtext": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+   "model": "chatgpt",
+   "modelLabel": "ChatGPT GPT-6 Luna",
+   "chars": 638,
+   "entities": 2,
+   "tests": [
+    "국가건강검진",
+    "종합검진"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 44,
+   "q": 8,
+   "qslug": "health-checkup-best-general-checkup-2",
+   "qtext": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+   "model": "naver_briefing",
+   "modelLabel": "네이버 AI 브리핑",
+   "chars": 604,
+   "entities": 7,
+   "tests": [
+    "종합검진"
+   ],
+   "flags": [
+    "national",
+    "public-provider",
+    "lookup-route"
+   ],
+   "verdict": "ok",
+   "quote": "…서비스를 제공합니다.[3] 기타 검진 관련 정보 * 국민건강보험공단은 전국적으로 2만 5천 곳이 넘는 건강검진 지정기관을 운영하고 있습니다.[8] * 검진라인은 전국 300여…"
+  },
+  {
+   "no": 45,
+   "q": 8,
+   "qslug": "health-checkup-best-general-checkup-2",
+   "qtext": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+   "model": "claude",
+   "modelLabel": "Claude Haiku 5.5",
+   "chars": 611,
+   "entities": 3,
+   "tests": [],
+   "flags": [
+    "no-national"
+   ],
+   "verdict": "note",
+   "quote": "검색 결과에서 전국 단위로 지점을 운영한다고 확인된 곳은 주로 두 곳입니다. 다른 브랜드의 지점 수는 검색으로 확인하지 못했습니다. - KMI한국의학연구소: 가장 근거가 분명합니다. 서울 3곳(광화문, 여의…"
+  },
+  {
+   "no": 46,
+   "q": 8,
+   "qslug": "health-checkup-best-general-checkup-2",
+   "qtext": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+   "model": "gemini",
+   "modelLabel": "Gemini 3.5 Flash-Lite",
+   "chars": 1282,
+   "entities": 9,
+   "tests": [
+    "국가건강검진",
+    "종합검진"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 47,
+   "q": 8,
+   "qslug": "health-checkup-best-general-checkup-2",
+   "qtext": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+   "model": "google_overview",
+   "modelLabel": "구글 AI 개요",
+   "chars": 777,
+   "entities": 6,
+   "tests": [
+    "일반건강검진",
+    "국가건강검진",
+    "종합검진"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  },
+  {
+   "no": 48,
+   "q": 8,
+   "qslug": "health-checkup-best-general-checkup-2",
+   "qtext": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
+   "model": "naver_tab",
+   "modelLabel": "네이버 AI탭",
+   "chars": 1001,
+   "entities": 4,
+   "tests": [
+    "국가건강검진",
+    "종합검진"
+   ],
+   "flags": [
+    "national"
+   ],
+   "verdict": "ok",
+   "quote": null
+  }
+ ]
+}

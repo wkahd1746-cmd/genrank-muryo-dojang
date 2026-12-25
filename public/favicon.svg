@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#f2ecdd"/>
+  <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#b3261e" stroke-width="4" transform="rotate(-4 32 32)"/>
+  <rect x="13" y="13" width="38" height="38" rx="4" fill="none" stroke="#b3261e" stroke-width="2" transform="rotate(-4 32 32)"/>
+  <text x="32" y="39" text-anchor="middle" font-family="'Gowun Batang','Noto Serif CJK KR','Batang',serif" font-weight="700" font-size="21" fill="#b3261e" transform="rotate(-4 32 32)">무료</text>
+</svg>

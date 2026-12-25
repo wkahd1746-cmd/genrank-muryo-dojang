@@ -1,0 +1,16 @@
+{
+  "name": "genrank-muryo-dojang",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "무료 도장 — AI가 추천한 검진 중 2027년 국가가 돈을 안 받는 검사만 도장이 찍히는 정적 웹앱",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/verify.mjs",
+    "fetch": "node scripts/fetch_genrank.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
