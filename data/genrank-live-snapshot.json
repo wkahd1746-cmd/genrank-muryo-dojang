@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "api-v2",
   "apiConnected": true,
-  "capturedAt": "2026-12-24T02:59:12.771Z",
+  "capturedAt": "2026-12-25T11:18:22.295Z",
   "capturedMethod": "GenRank.com API v2: /runs, /categories/*, /categories/*/questions, /questions/results, /categories/*/rankings, /categories/*/matrix, /models, /methodology",
   "week": "2026-52",
   "edition": "2026-12-20",
@@ -2248,7 +2248,7 @@
     ]
   },
   "testMentions": {
-    "extractedAt": "2026-12-24T02:59:12.775Z",
+    "extractedAt": "2026-12-25T11:18:22.299Z",
     "questionCount": 8,
     "totalAnswers": 48,
     "national": {
@@ -2604,7 +2604,7 @@
   "api": {
     "connected": true,
     "endpointBase": "https://www.genrank.com/api/v2",
-    "lastAttempt": "2026-12-24T02:59:12.775Z",
+    "lastAttempt": "2026-12-25T11:18:22.299Z",
     "weekStart": "2026-12-20",
     "answerCount": 48,
     "matrixFromApi": true,

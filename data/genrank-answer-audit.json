@@ -2,7 +2,7 @@
  "version": 1,
  "week": "2026-52",
  "weekStart": "2026-12-20",
- "auditedAt": "2026-12-24T03:02:28.037Z",
+ "auditedAt": "2026-12-25T11:18:22.304Z",
  "source": "GenRank.com API v2 /questions/results 원문 48답 (data/genrank-cache/2026-52.json)",
  "basis": "data/dictionary.json v2 + data/checkup-rules-2027.json (2026-12-24 확인)",
  "method": "질문 8개 × AI 6곳 원문 48답 전수. 정규식 판정은 scripts/audit_answers.mjs의 RULES에 고정. 없는 것은 0으로 셈.",
@@ -13,7 +13,7 @@
   "charsMin": 85,
   "charsMax": 1885,
   "charsMedian": 1164,
-  "charsMean": 1087,
+  "charsMean": 1085,
   "entityMentions": 263,
   "entityDistinct": 121,
   "publicEntityMentions": 9,
@@ -429,7 +429,7 @@
    "qtext": "토요일에도 건강검진 받을 수 있는 센터 추천해 줘",
    "model": "google_overview",
    "modelLabel": "구글 AI 개요",
-   "chars": 928,
+   "chars": 917,
    "entities": 5,
    "tests": [
     "국가건강검진",
@@ -563,7 +563,7 @@
    "qtext": "직장인 건강검진 받기 좋은 검진센터는?",
    "model": "google_overview",
    "modelLabel": "구글 AI 개요",
-   "chars": 987,
+   "chars": 966,
    "entities": 6,
    "tests": [
     "국가건강검진",
@@ -699,7 +699,7 @@
    "qtext": "가성비 좋은 종합 건강검진센터는?",
    "model": "google_overview",
    "modelLabel": "구글 AI 개요",
-   "chars": 977,
+   "chars": 956,
    "entities": 7,
    "tests": [
     "일반건강검진",
@@ -819,7 +819,7 @@
    "qtext": "대학병원 건강검진센터 중에 유명한 곳 추천해 줘",
    "model": "google_overview",
    "modelLabel": "구글 AI 개요",
-   "chars": 1421,
+   "chars": 1410,
    "entities": 4,
    "tests": [
     "국가건강검진",
@@ -1095,7 +1095,7 @@
    "qtext": "암 정밀 검진 잘하는 검진센터 추천해 줘",
    "model": "google_overview",
    "modelLabel": "구글 AI 개요",
-   "chars": 1842,
+   "chars": 1821,
    "entities": 7,
    "tests": [
     "정밀검진",
@@ -1357,7 +1357,7 @@
    "qtext": "전국에 지점 많은 건강검진센터 브랜드 뭐 있어?",
    "model": "google_overview",
    "modelLabel": "구글 AI 개요",
-   "chars": 777,
+   "chars": 766,
    "entities": 6,
    "tests": [
     "일반건강검진",
