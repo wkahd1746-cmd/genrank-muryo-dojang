@@ -1,6 +1,7 @@
 // 무료 도장 클라이언트 스크립트 (홈 화면)
-// 정적 HTML에 들어 있는 규칙·스냅샷을 읽어 검진표를 다시 찍고,
-// 복사·PNG 저장·.ics 내려받기를 처리합니다.
+// 1) 파일 상단: 정적 HTML의 규칙·스냅샷 읽기 + AI 자료 다시 불러오기 상태 UI
+//    (정상 · 3초 지연 · 12초 타임아웃/오류 · 빈 결과 · 재시도)
+// 2) 아래: 검진표 다시 찍기, 복사·PNG 저장·.ics 내려받기
 
 import {
   computeCheckup,
@@ -22,10 +23,83 @@ function readJson(id, fallback = null) {
   }
 }
 
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
 const rules = readJson('rules-data');
 const snapshot = readJson('snapshot-data');
 const answerAudit = readJson('audit-data');
 const aiCtx = snapshot ? createAiContext(snapshot, answerAudit) : null;
+const snapshotWeek = (snapshot && snapshot.week) || '2026-52';
+
+// ----- AI 자료 다시 불러오기: 정상 · 3초 지연 · 오류(12초 타임아웃/네트워크) · 빈 결과 -----
+// DOM: #reload-ai(버튼) · #reload-status(role=status) · #ai-error(role=alert) · #retry-ai · #ai-empty(role=status)
+function bindAiReloadStatus() {
+  const reloadBtn = $('#reload-ai');
+  const reloadStatus = $('#reload-status');
+  const aiErrorBox = $('#ai-error');
+  const aiEmptyBox = $('#ai-empty');
+  if (!reloadBtn || !reloadStatus) return;
+
+  const failText = `AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 ${snapshotWeek}주 자료는 그대로 볼 수 있어요.`;
+  let slowTimer = null;
+  let busy = false;
+
+  const runCheck = async () => {
+    if (busy) return;
+    busy = true;
+    reloadBtn.disabled = true;
+    if (aiErrorBox) aiErrorBox.hidden = true;
+    if (aiEmptyBox) aiEmptyBox.hidden = true;
+    reloadStatus.textContent = 'GenRank.com 공개 자료를 다시 확인하는 중이에요…';
+    reloadStatus.className = 'reload-status is-loading';
+    reloadStatus.setAttribute('aria-busy', 'true');
+    slowTimer = setTimeout(() => {
+      reloadStatus.textContent = '응답이 3초 넘게 오고 있어요. 기다리면 이어서 불러옵니다…';
+      reloadStatus.className = 'reload-status is-slow';
+    }, 3000);
+    const ctrl = new AbortController();
+    const hardTimer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch(`data/snapshot.json?ts=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || typeof data !== 'object' || !data.week || !Array.isArray(data.questions) || !data.questions.length) {
+        if (aiEmptyBox) aiEmptyBox.hidden = false;
+        reloadStatus.textContent = `아직 받은 AI 자료가 비어 있어요. 숫자를 지어내지 않고, 지금 화면의 ${snapshotWeek}주 자료를 그대로 보여 드립니다. 다음 주 월요일 07:00 KST에 다시 받습니다.`;
+        reloadStatus.className = 'reload-status is-empty';
+        return;
+      }
+      if (!snapshot || data.week === snapshot.week) {
+        reloadStatus.textContent = `확인했어요. 지금이 최신 측정 주(${data.week} · ${data.edition} 에디션 · 방법론 ${data.methodology})예요.`;
+      } else {
+        reloadStatus.textContent = `새 측정 주(${data.week} · ${data.edition} 에디션)가 나왔어요. 새로 고침하면 반영됩니다.`;
+      }
+      reloadStatus.className = 'reload-status is-ok';
+    } catch (err) {
+      if (aiErrorBox) aiErrorBox.hidden = false;
+      reloadStatus.textContent = failText;
+      reloadStatus.className = 'reload-status is-error';
+    } finally {
+      clearTimeout(slowTimer);
+      clearTimeout(hardTimer);
+      reloadBtn.disabled = false;
+      reloadStatus.removeAttribute('aria-busy');
+      busy = false;
+    }
+  };
+
+  reloadBtn.addEventListener('click', runCheck);
+  const retryBtn = $('#retry-ai');
+  if (retryBtn) retryBtn.addEventListener('click', runCheck);
+
+  // 스냅샷·규칙 데이터를 읽지 못했으면 첫 화면부터 오류 상태를 보여 줍니다.
+  if (!snapshot || !rules) {
+    if (aiErrorBox) aiErrorBox.hidden = false;
+    reloadStatus.textContent = failText;
+    reloadStatus.className = 'reload-status is-error';
+  }
+}
 
 const DEFAULT_PROFILE = { birthYear: 1999, sex: 'f', aid: 'h', low50: 'unknown', liverHighRisk: false, lungHighRisk: false };
 const FONT_SERIF = '"Gowun Batang", "Noto Serif CJK KR", "Batang", serif';
@@ -36,9 +110,6 @@ const PAGE_URL = location.href.split('?')[0].split('#')[0];
 let profile = normalizeProfile({ ...DEFAULT_PROFILE, ...profileFromQuery(location.search) });
 let current = attachAi(computeCheckup(rules, profile), aiCtx);
 let toastTimer = null;
-
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const yearInput = $('#year');
 const resultBox = $('#sheet-result');
@@ -399,71 +470,7 @@ document.addEventListener('click', async (e) => {
   }
 });
 
-// ----- AI 자료 다시 불러오기 (정상·3초 지연·빈 결과·실패) -----
-const reloadBtn = $('#reload-ai');
-const reloadStatus = $('#reload-status');
-const aiErrorBox = $('#ai-error');
-const aiEmptyBox = $('#ai-empty');
-const snapshotWeek = (snapshot && snapshot.week) || '2026-52';
-
-if (reloadBtn && reloadStatus) {
-  let slowTimer = null;
-  let busy = false;
-  const runCheck = async () => {
-    if (busy) return;
-    busy = true;
-    reloadBtn.disabled = true;
-    if (aiErrorBox) aiErrorBox.hidden = true;
-    if (aiEmptyBox) aiEmptyBox.hidden = true;
-    reloadStatus.textContent = 'GenRank.com 공개 자료를 다시 확인하는 중이에요…';
-    reloadStatus.className = 'reload-status is-loading';
-    reloadStatus.setAttribute('aria-busy', 'true');
-    slowTimer = setTimeout(() => {
-      reloadStatus.textContent = '응답이 3초 넘게 오고 있어요. 기다리면 이어서 불러옵니다…';
-      reloadStatus.className = 'reload-status is-slow';
-    }, 3000);
-    const ctrl = new AbortController();
-    const hardTimer = setTimeout(() => ctrl.abort(), 12000);
-    try {
-      const res = await fetch(`data/snapshot.json?ts=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (!data || typeof data !== 'object' || !data.week || !Array.isArray(data.questions) || !data.questions.length) {
-        if (aiEmptyBox) aiEmptyBox.hidden = false;
-        reloadStatus.textContent = `아직 받은 AI 자료가 비어 있어요. 숫자를 지어내지 않고, 지금 화면의 ${snapshotWeek}주 자료를 그대로 보여 드립니다. 다음 주 월요일 07:00 KST에 다시 받습니다.`;
-        reloadStatus.className = 'reload-status is-empty';
-        return;
-      }
-      if (!snapshot || data.week === snapshot.week) {
-        reloadStatus.textContent = `확인했어요. 지금이 최신 측정 주(${data.week} · ${data.edition} 에디션 · 방법론 ${data.methodology})예요.`;
-      } else {
-        reloadStatus.textContent = `새 측정 주(${data.week} · ${data.edition} 에디션)가 나왔어요. 새로 고침하면 반영됩니다.`;
-      }
-      reloadStatus.className = 'reload-status is-ok';
-    } catch (err) {
-      if (aiErrorBox) aiErrorBox.hidden = false;
-      reloadStatus.textContent = `AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 ${snapshotWeek}주 자료는 그대로 볼 수 있어요.`;
-      reloadStatus.className = 'reload-status is-error';
-    } finally {
-      clearTimeout(slowTimer);
-      clearTimeout(hardTimer);
-      reloadBtn.disabled = false;
-      reloadStatus.removeAttribute('aria-busy');
-      busy = false;
-    }
-  };
-  reloadBtn.addEventListener('click', runCheck);
-  const retryBtn = $('#retry-ai');
-  if (retryBtn) retryBtn.addEventListener('click', runCheck);
-
-  // 스냅샷 데이터를 읽지 못했으면 첫 화면부터 오류 상태를 보여 줍니다.
-  if (!snapshot || !rules) {
-    if (aiErrorBox) aiErrorBox.hidden = false;
-    reloadStatus.textContent = `AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 ${snapshotWeek}주 자료는 그대로 볼 수 있어요.`;
-    reloadStatus.className = 'reload-status is-error';
-  }
-}
-
 // ----- 시작 -----
 syncControls();
+bindAiReloadStatus();
 if (rules) render({ animate: true });

@@ -54,7 +54,8 @@ export function renderGenrankLinks(alert, week) {
   const links = (alert?.links || []).filter((l) => l && l.href);
   if (!links.length) return '';
   const one = (l) => `<a class="gr-ref" data-genrank-link="${esc(l.kind || 'question')}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label || 'GenRank.com')}${l.kind === 'week' ? '' : ' 원문'} <span aria-hidden="true">↗</span></a>`;
-  const allWeek = links.every((l) => l.kind === 'week');
+  // 주차 링크(…주차 ↗)가 이미 있으면 측정 주 표기를 한 번 더 붙이지 않습니다.
+  const hasWeekLink = links.some((l) => l.kind === 'week');
   let body;
   if (links.length === 1) {
     const l = links[0];
@@ -62,7 +63,7 @@ export function renderGenrankLinks(alert, week) {
   } else {
     body = `<span class="gr-src">GenRank.com</span> ${links.map(one).join('<span class="gr-sep" aria-hidden="true">·</span>')}`;
   }
-  return `<span class="gr-links">${body}${allWeek ? '' : ` <span class="gr-week">${esc(week || '')}주</span>`}</span>`;
+  return `<span class="gr-links">${body}${hasWeekLink ? '' : ` <span class="gr-week">${esc(week || '')}주</span>`}</span>`;
 }
 
 function renderRowAi(alert, week) {

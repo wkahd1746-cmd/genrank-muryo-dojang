@@ -5,7 +5,7 @@
 - **측정 주**: 2026-52 · 2026-12-20 에디션 · 방법론 v7.2
 - **출처: GenRank.com** (화면 머리글·바닥글·데이터 행 옆에 표시)
 - **국가검진 기준**: 국민건강보험공단·보건복지부·질병관리청 공개 자료, 2026-12-24 확인, 2027년 안내문 발송 전 기준
-- **현재 단계**: **1차 AI 심사 `51.5 / 80` (예선 통과, 공개됨) 피드백 반영 개선판 완성**. GitHub 공개 저장소 `github.com/wkahd1746-cmd/genrank-muryo-dojang`, **GitHub Pages 배포 완료**(`https://wkahd1746-cmd.github.io/genrank-muryo-dojang/`), 시연 영상 YouTube 공개(`https://youtube.com/shorts/wHTH2LdVxVk`), GenRank 개발 트랙 **참가번호 0622**. 재제출(`수정해서 다시 제출`)은 단희님 확인 뒤 진행합니다.
+- **현재 단계**: **2차 AI 재심사 `58.5 / 80` (예선 통과, 공개됨 · 커밋 `5a3c9d9`)** — 1차 `51.5 / 80`에서 +7.0점. 이어서 2026-12-26 안정성·가독성 정리(상태 UI를 `src/app.js` 상단으로, README 상단에 기술 요약·최신 단계 정리) 반영본을 커밋·배포했습니다. GitHub 공개 저장소 `github.com/wkahd1746-cmd/genrank-muryo-dojang`, **GitHub Pages 배포 완료**(`https://wkahd1746-cmd.github.io/genrank-muryo-dojang/`), 시연 영상 YouTube 공개(`https://youtube.com/shorts/wHTH2LdVxVk`), GenRank 개발 트랙 **참가번호 0622**. 재제출(`수정해서 다시 제출`)은 단희님 확인 뒤 진행하며, 2026-12-26에 추가 심사 1회를 이미 사용해 재제출분은 **2026-12-27 00:00 KST 이후**에 심사됩니다.
 
 | 첫 화면 (390×844) — 입력 → `무료 도장 4개 · AI 주의 3건` → 즉시 행동 3개 → 첫 도장 | 내 검진표 도장 옆 AI 48답 경고 (1987 여, 390px) |
 |---|---|
@@ -17,6 +17,20 @@
 
 그 밖의 화면: [AI 섹션 요약](docs/screenshots/ai-section-mobile-390.png) · [검사 대조표](docs/screenshots/testmentions-mobile-390.png) · [원문 답변 검수 요약](docs/screenshots/audit-mobile-390.png) · [검수표 펼침](docs/screenshots/audit-table-mobile-390.png) · [데스크톱 검수](docs/screenshots/audit-desktop-1440.png) · [PNG 저장 결과](docs/screenshots/sheet-export-png.png) · [검사 상세](docs/screenshots/page-test-cervical.png) · [질문 상세](docs/screenshots/page-ai-question.png) · [공단 페이지](docs/screenshots/page-center-nhis.png) · [사람별 검진표](docs/screenshots/page-sheet-1999-f-h.png)
 
+
+## 기술 요약 (한눈에 보기)
+
+| 항목 | 내용 | 확인 위치 |
+|---|---|---|
+| **GenRank API v2 호출 8개** — 모두 `GET` · `Authorization: Bearer $GENRANK_API_KEY` · 기준 `https://www.genrank.com/api/v2` | ① `/api/v2/runs?language=ko` ② `/api/v2/categories/services-health-checkup/questions?language=ko&limit=200` ③ `/api/v2/questions/results?language=ko&slugs={질문 8개 slug}` ④ `/api/v2/models?language=ko` ⑤ `/api/v2/methodology?language=ko` ⑥ `/api/v2/categories/services-health-checkup?language=ko` ⑦ `/api/v2/categories/services-health-checkup/rankings?language=ko&week=2026-12-20` ⑧ `/api/v2/categories/services-health-checkup/matrix?language=ko&limit=15` | `scripts/fetch_genrank.mjs` `api()` 호출부 · §5.1 |
+| 1회 대조용 경로 (스크립트 미호출) | `GET /api/v2/categories/services-health-checkup/history?weeks=9&top=15&entity=국민건강보험공단&language=ko` — 2026-12-24 9주 순위 추이 14개 기관 일치 확인 | §5.1 |
+| **오류·지연·빈 결과 상태 UI** | 정상 `#reload-status`(`role="status"`) · **3초 지연** 시 `is-slow`(“응답이 3초 넘게 오고 있어요…”) · **오류** `#ai-error`(`role="alert"`) + `#retry-ai` 재시도(12초 타임아웃·네트워크 실패) · **빈 결과** `#ai-empty`(`role="status"`) · JS 꺼짐 `<noscript>` 폴백 · 주간 수집 실패 배너 `data/fetch-failed.json` | `src/app.js` **상단 `bindAiReloadStatus()`**(35–102줄) · `scripts/build.mjs` `#ai-live` · §5.3 |
+| **정적 생성 페이지 320개** | `/` 1 + `/about/`·`/limits/` 2 + `/week/2026-52/` 1 + `/test/…` 26 + `/ai/…` 8 + `/center/…` 30 + `/sheet/…` 252 = **320개** (`sitemap.xml` 320개 주소, 404 포함 HTML 321개). 예: `/` · `/sheet/1999-f-h/` · `/test/국가-자궁경부암검진/` · `/ai/health-checkup-best-general/` · `/center/국민건강보험공단/` | `scripts/build.mjs` · §6 |
+| **페이지별 메타** | 320개 페이지 전부 고유 `title` · `description` · `og:image`(1200×630 PNG) · `canonical` · JSON-LD, `sitemap.xml` 전체 등록 (`tests/verify.mjs` 고유성 검사) | `scripts/build.mjs` · `tests/verify.mjs` · §6 |
+| **주간 자동 갱신** | `.github/workflows/update-genrank.yml` `cron: '0 22 * * 0'`(UTC) = **매주 월요일 07:00 KST** 수집 → `data/` 자동 커밋 → 빌드·검증 → GitHub Pages 배포 (`workflow_dispatch` 수동 실행, `main` 푸시는 빌드·배포만) | `.github/workflows/update-genrank.yml` · §5.1 |
+| **비밀키 격리** | `secrets.GENRANK_API_KEY`는 빌드 타임 `scripts/fetch_genrank.mjs`에서만 사용. 브라우저는 API를 직접 부르지 않고 정적 `data/snapshot.json`만 fetch → 저장소·HTML·번들에 `grk_` 0건(`tests/verify.mjs` 검사) | §5.1 · `tests/verify.mjs` |
+
+라이브: <https://wkahd1746-cmd.github.io/genrank-muryo-dojang/> · 저장소: <https://github.com/wkahd1746-cmd/genrank-muryo-dojang>
 
 ---
 
@@ -302,6 +316,8 @@ GET /api/v2/categories/services-health-checkup/matrix?language=ko&limit=15
 | **안정성 7.0** — “API 경로 목록 미확인” · “빈 결과·지연·오류 화면 없음” | 호출 API 8개 + `/history` 전수 목록(메서드·전체 경로). `#reload-status`(3초 지연)·`#ai-error`(`role="alert"`·재시도)·`#ai-empty`(`role="status"`) 실제 DOM + `<noscript>` 폴백. 실제 fetch 지연·실패·빈 응답으로 Playwright 검증 | `README §5.1·§5.3`, `src/app.js`, `/about/`, `/limits/` |
 | **검색 노출 9.0** — “페이지별 설정·별도 주소 확인 안 됨” | 하위 320개 페이지 전부 고유 `title`·`description`·`og:title`·`og:image`·`canonical` + og 파일 실재를 검증. 정적 라우트와 sitemap 320개 주소를 README에 정리 | `tests/verify.mjs` 메타 고유성 검사, `README §6` |
 
+> 개선판(커밋 `5a3c9d9`) 재심사 결과: **`58.5 / 80` (+7.0)** — 예선 통과·공개 유지. 이어서 2026-12-26 상태 UI·API 목록을 코드·README 상단으로 옮기는 가독성 정리를 반영했습니다(§12).
+
 ## 10. 검수·한계 (자세한 것은 `/limits/`)
 
 - 2027년 안내문 발송 전이라 **2026년 공개 기준 + 2027년 시행 개편**으로 계산했습니다.
@@ -331,7 +347,9 @@ GET /api/v2/categories/services-health-checkup/matrix?language=ko&limit=15
 - [x] **1차 공모전 제출** — 참가번호 `0622` 제출 완료 → 1차 AI 심사 `51.5 / 80` 예선 통과, 공개됨.
 - [x] **검증** — 빌드(HTML 321개) + `node tests/verify.mjs` 162개 통과 + 키 노출 0 + GenRank 링크 52/52 HTTP 검증 + Playwright 390/320/1440 가로 넘침 0·콘솔 오류 0.
 - [x] **1차 심사 개선판** — 6개 감점 항목 반영(위 §9), 변경 내역 문서 `documents/GenRank_개발트랙/05_1차심사_개선판_변경내역.md`.
-- [ ] **단희님 확인 뒤 재제출** — GenRank 개발 트랙 “수정해서 다시 제출”(오늘 재심사 1회, 마감 2027-01-11 23:59). 제출 전 **개발 트랙 통과 목록을 다시 읽어** 새 통과작과 겹침이 없는지 재대조.
+- [x] **2차 AI 재심사** — 개선판(커밋 `5a3c9d9`) 추가 심사 `58.5 / 80` (+7.0), 예선 통과·공개 유지.
+- [x] **안정성·가독성 정리** — 상태 UI(`bindAiReloadStatus`)를 `src/app.js` 상단(35–102줄)으로, 도장 행 주차 표기 중복 제거(`src/render.js`), README 상단에 기술 요약·최신 단계 반영. 변경 내역 `documents/GenRank_개발트랙/06_안정성_가독성_정리내역.md`.
+- [ ] **단희님 확인 뒤 재제출** — GenRank 개발 트랙 “수정해서 다시 제출”(2026-12-26 추가 심사 1회 사용 → 재제출분은 2026-12-27 00:00 KST 이후 심사, 마감 2027-01-11 23:59). 제출 전 **개발 트랙 통과 목록을 다시 읽어** 새 통과작과 겹침이 없는지 재대조.
 - [ ] **주간 자동화** — 매주 월요일 07:00 KST Actions 실행 후 live 스냅샷·검수표·캐시 자동 커밋 확인.
 - [ ] **소개 글** 최대 3개(블로그·X·인스타) — GenRank.com과 API가 나오게. 스타·조회수 조작 금지.
 
