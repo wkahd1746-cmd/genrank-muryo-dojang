@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeCheckup, buildIcs, normalizeProfile, profileKey } from '../src/engine.js';
+import { createAiContext, attachAi } from '../src/ai-alerts.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -165,6 +166,31 @@ if (snap.apiConnected) {
   }
 }
 
+// ---------- 1차 심사 개선판: AI 48답 경고를 도장 행에 결합 ----------
+const aiCtx = createAiContext(snap, auditData);
+{
+  ok('AI 결합: 컨텍스트 활성(API 연결·48답 검수)', aiCtx.enabled === true && aiCtx.total === 48);
+  const r99 = attachAi(computeCheckup(rules, { birthYear: 1999, sex: 'f', aid: 'h' }), aiCtx);
+  ok('AI 결합 1999 여: AI 주의 3건(규칙 2 + 상태 1)', r99.ai.count === 3 && r99.ai.statusAlerts.length === 1, String(r99.ai.count));
+  const cerv = r99.items.find((x) => x.item.slug === '국가-자궁경부암검진');
+  ok('AI 결합 1999 여: 자궁경부암 행 경고 문구·질문 링크', Boolean(cerv?.ai?.short.includes('자궁경부암 검진')) && cerv.ai.links.some((l) => l.kind === 'question' && l.href.includes('/q/health-checkup-best-cancer-checkup')));
+  ok('AI 결합 1999 여: 전화 문장에 AI 누락 확인 질문 추가', r99.askText.includes('자궁경부암 세포검사가 무료로 포함되는지'));
+  const dep = r99.items.find((x) => x.item.slug === '국가-우울증검사');
+  ok('AI 결합 1999 여: 사전 밖 행에도 GenRank 2026-52주 링크', dep?.ai?.links?.[0]?.kind === 'week' && dep.ai.links[0].href.includes('/w/2026-52/'));
+  const r77 = attachAi(computeCheckup(rules, { birthYear: 1977, sex: 'm', aid: 'h' }), aiCtx);
+  const chestRow = r77.items.find((x) => x.item.slug === '국가-흉부방사선검사');
+  ok('AI 결합 1977 남: 흉부 X선 50세 기준 누락 2답 경고 + Q2 링크', Boolean(chestRow?.ai?.short.includes('2답이 50세 기준 누락')) && chestRow.ai.links[0].href.includes('/q/screening-centers-corporate-employee-checkups-ko'));
+  const colonRow = r77.items.find((x) => x.item.slug === '국가-대장암검진');
+  ok('AI 결합 1977 남: 대장내시경 16답 vs 무료 분변잠혈 0답 경고', Boolean(colonRow?.ai?.short.includes('16답')) && colonRow.ai.short.includes('0답') && colonRow.ai.links.length === 5);
+  ok('AI 결합 1977 남: 전화 문장에 분변잠혈 확인 질문', r77.askText.includes('1차 무료 분변잠혈검사부터 받고'));
+  const r87 = attachAi(computeCheckup(rules, { birthYear: 1987, sex: 'f', aid: 'h' }), aiCtx);
+  const wiRow = r87.items.find((x) => x.item.slug === '국가-위암검진');
+  ok('AI 결합 1987 여: 위암 행 수면내시경 15답 중 6답 비용 누락 경고', Boolean(wiRow?.ai?.short.includes('15답 중 6답')) && r87.askText.includes('수면(진정) 비용이 얼마인지'));
+  const r98 = attachAi(computeCheckup(rules, { birthYear: 1998, sex: 'f', aid: 'h' }), aiCtx);
+  ok('AI 결합 1998 여: 비대상 재방문 훅(2028·대장암 45세 개편)', r98.ai.revisit.heading.includes('2028') && r98.ai.revisit.lines.join(' ').includes('대장암') && r98.ai.revisit.lines.join(' ').includes('45세'));
+  ok('AI 결합 대상자 재방문 훅: 2027-11-15 마감·월요일 07:00 KST', r99.ai.revisit.heading.includes('2027년 11월 15일') && r99.ai.revisit.lines.join(' ').includes('월요일 07:00'));
+}
+
 // ---------- 빌드 결과 ----------
 if (!fs.existsSync(DIST)) {
   ok('dist 존재 (npm run build 먼저)', false);
@@ -236,6 +262,99 @@ if (snap.apiConnected) {
 ok('홈: 흉부 X선 50세 이상 안내', home.includes('흉부 X선 검사는 2027년부터 50세 이상만'));
 ok('홈: 로딩·오류 문구(느림·실패) 스크립트에 존재', fs.readFileSync(path.join(DIST, 'assets/app.js'), 'utf8').includes('3초 넘게') && fs.readFileSync(path.join(DIST, 'assets/app.js'), 'utf8').includes('불러오지 못했어요'));
 ok('홈: rel 링크 오류 없음(주요 대상 파일 존재)', ['test/국가-자궁경부암검진/index.html', 'ai/health-checkup-best-general/index.html', 'center/국민건강보험공단/index.html', 'sheet/1999-f-h/index.html', `week/${snap.week}/index.html`, 'about/index.html', 'limits/index.html'].every((p) => fs.existsSync(path.join(DIST, p))));
+
+// ---------- 1차 심사 개선판: 개별 데이터 옆 GenRank.com 링크 ----------
+{
+  const grM = JSON.parse(fs.readFileSync(path.join(DIST, 'genrank-links.json'), 'utf8'));
+  const allowed = new Set([
+    snap.category.url,
+    snap.category.weekUrl,
+    ...snap.questions.map((q) => q.url),
+    ...snap.category.ranking.map((c) => c.entityUrl),
+  ]);
+  ok('GenRank 링크 목록: 52개 이상·질문 8·측정 주 1·카테고리 1·기관 30 이상', grM.total >= 50 && grM.byKind.question === 8 && grM.byKind.week === 1 && grM.byKind.category === 1 && grM.byKind.entity >= 30, JSON.stringify(grM.byKind));
+  ok('GenRank 링크: 모두 API v2·공개 스냅샷에 있는 주소', grM.links.every((l) => allowed.has(l.url)));
+  const linkCheck = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/genrank-link-check.json'), 'utf8'));
+  const okSet = new Set(linkCheck.links.filter((l) => l.ok).map((l) => l.url));
+  ok('GenRank 링크 HTTP 검증 기록: 실패 0 · 전부 ok', linkCheck.failed === 0 && linkCheck.ok === linkCheck.total && linkCheck.total >= grM.total, `${linkCheck.ok}/${linkCheck.total}`);
+  ok('GenRank 링크 HTTP 검증: 질문 8·카테고리·측정 주·상위 30 기관 모두 ok', [...snap.questions.map((q) => q.url), snap.category.url, snap.category.weekUrl, ...snap.category.ranking.slice(0, 30).map((c) => c.entityUrl)].every((u) => okSet.has(u)));
+  const stampRows = home.match(/<li class="stamp-row"[\s\S]*?<\/li>/g) || [];
+  ok('홈: 검진표 행마다 GenRank.com 링크', stampRows.length === 4 && stampRows.every((r) => /data-genrank-link="(question|week)"/.test(r) && r.includes('https://www.genrank.com/ko-kr/')), String(stampRows.length));
+  ok('홈: 첫 행 AI 경고(국가검진 경로 누락) + GenRank 질문 링크', /row-ai[\s\S]*?국가검진·공단 경로를 말하지 않음[\s\S]*?data-genrank-link="question"/.test(stampRows[0] || ''));
+  ok('홈: 자궁경부암 행 0답 경고 + GenRank 질문 링크', (stampRows[3] || '').includes('자궁경부암 검진') && (stampRows[3] || '').includes('data-genrank-link="question"'));
+  const tmRows = home.match(/<tr data-test="[^"]+">[\s\S]*?<\/tr>/g) || [];
+  ok('홈: AI 대조표 14행마다 GenRank.com 질문 링크', tmRows.length === 14 && tmRows.every((r) => r.includes('data-genrank-link="question"') && r.includes('https://www.genrank.com/ko-kr/q/')), String(tmRows.length));
+  const auditRows = home.match(/<li class="audit-row[\s\S]*?<\/li>/g) || [];
+  ok('홈: 원문 검수표 48행마다 GenRank.com 질문 링크', auditRows.length === 48 && auditRows.every((r) => r.includes('data-genrank-link="question"') && r.includes('https://www.genrank.com/ko-kr/q/')), String(auditRows.length));
+  const rankBlock = home.match(/<tbody>([\s\S]*?)<\/tbody>/);
+  const rankTrs = rankBlock ? rankBlock[1].match(/<tr[\s\S]*?<\/tr>/g) || [] : [];
+  ok('홈: 기관 순위 11행마다 GenRank.com 기관 페이지 링크', rankTrs.length === 11 && rankTrs.every((r) => r.includes('data-genrank-link="entity"') && r.includes('https://www.genrank.com/ko-kr/e/')), String(rankTrs.length));
+  const qRows = home.match(/<li class="q-row"[\s\S]*?<\/li>/g) || [];
+  ok('홈: 질문 카드 8개마다 GenRank.com 질문 링크', qRows.length === 8 && qRows.every((r) => r.includes('data-genrank-link="question"') && r.includes('https://www.genrank.com/ko-kr/q/')));
+  const colonTest = fs.readFileSync(path.join(DIST, 'test/국가-대장암검진/index.html'), 'utf8');
+  ok('검사 페이지: AI 48답 경고 + GenRank 질문 링크', colonTest.includes('AI가 대장내시경을 16답 말할 때 무료 1차 분변잠혈검사는 0답') && colonTest.includes('data-genrank-link="question"'));
+  const sheet87 = fs.readFileSync(path.join(DIST, 'sheet/1987-f-h/index.html'), 'utf8');
+  ok('검진표 페이지(1987 여): 위암 행 수면내시경 경고·GenRank 링크', sheet87.includes('수면내시경 15답 중 6답') && sheet87.includes('data-genrank-link="question"'));
+  const qPage = fs.readFileSync(path.join(DIST, 'ai/health-checkup-best-general/index.html'), 'utf8');
+  const qTop = qPage.match(/<tbody>([\s\S]*?)<\/tbody>/);
+  const qTrs = qTop ? qTop[1].match(/<tr[\s\S]*?<\/tr>/g) || [] : [];
+  ok('질문 페이지: 상위 10곳 행마다 GenRank.com 링크', qTrs.length === 10 && qTrs.every((r) => /data-genrank-link="(entity|question)"/.test(r)), String(qTrs.length));
+  const weekHtml2 = fs.readFileSync(path.join(DIST, `week/${snap.week}/index.html`), 'utf8');
+  ok('주차 페이지: 상위 20곳 행마다 GenRank.com 기관 링크', (weekHtml2.match(/data-genrank-link="entity"/g) || []).length >= 20);
+  const centerHtml = fs.readFileSync(path.join(DIST, 'center/국민건강보험공단/index.html'), 'utf8');
+  ok('기관 페이지: GenRank.com 기관 페이지 링크', centerHtml.includes('data-genrank-link="entity"') && centerHtml.includes(snap.category.ranking.find((c) => c.name === '국민건강보험공단').entityUrl));
+  ok('GenRank 링크 href에 인코딩 안 된 한글 없음', !/href="https:\/\/www\.genrank\.com\/[^"]*[가-힣]/.test(home + qPage + centerHtml + weekHtml2 + colonTest));
+}
+
+// ---------- 1차 심사 개선판: 페이지별 메타 고유성 ----------
+{
+  const metaMaps = { title: new Map(), desc: new Map(), ogTitle: new Map(), ogImage: new Map(), canonical: new Map() };
+  const metaIssues = [];
+  const subpageKinds = { sheet: 0, test: 0, ai: 0, center: 0, week: 0 };
+  for (const f of htmlFiles) {
+    const rel = path.relative(DIST, f).split(path.sep).join('/');
+    if (rel === '404.html') continue;
+    const html = fs.readFileSync(f, 'utf8');
+    const get = (re) => (html.match(re) || [])[1] || '';
+    const t = get(/<title>([^<]+)<\/title>/);
+    const d = get(/<meta name="description" content="([^"]+)">/);
+    const ot = get(/<meta property="og:title" content="([^"]+)">/);
+    const oi = get(/<meta property="og:image" content="([^"]+)">/);
+    const c = get(/<link rel="canonical" href="([^"]+)">/);
+    if (!t || !d || !ot || !oi || !c) metaIssues.push(`${rel}:missing`);
+    for (const [k, v] of [['title', t], ['desc', d], ['ogTitle', ot], ['ogImage', oi], ['canonical', c]]) {
+      if (!v) continue;
+      if (metaMaps[k].has(v)) metaIssues.push(`${rel}:dup-${k}`);
+      else metaMaps[k].set(v, rel);
+    }
+    if (oi) {
+      const oiRel = oi.replace(basePrefix, '');
+      if (!fs.existsSync(path.join(DIST, decodeURIComponent(oiRel)))) metaIssues.push(`${rel}:no-og-file`);
+    }
+    for (const k of Object.keys(subpageKinds)) if (rel.startsWith(k + '/')) subpageKinds[k] += 1;
+  }
+  ok('모든 하위 페이지: title·description·og:title·og:image·canonical 고유 + og 파일 존재', metaIssues.length === 0, metaIssues.slice(0, 3).join(','));
+  ok('하위 페이지 수: 검진표 252·검사 26·질문 8·기관 30·주차 1', subpageKinds.sheet === 252 && subpageKinds.test === 26 && subpageKinds.ai === 8 && subpageKinds.center === 30 && subpageKinds.week === 1, JSON.stringify(subpageKinds));
+}
+
+// ---------- 1차 심사 개선판: 안정성(상태 UI·API 문서) ----------
+{
+  const appSrc = fs.readFileSync(path.join(DIST, 'assets/app.js'), 'utf8');
+  ok('상태 UI: 3초 지연·실패·빈 결과 문구가 클라이언트 코드에 존재', ['3초 넘게', '불러오지 못했어요', '아직 받은 AI 자료가 비어 있어요', 'res.json()'].every((s) => appSrc.includes(s)));
+  ok('상태 UI: 빈 결과·오류 DOM이 role=status/alert로 존재', /id="ai-empty"[^>]*role="status"/.test(home) && /id="ai-error"[^>]*role="alert"/.test(home) && home.includes('id="retry-ai"'));
+  ok('상태 UI: 지연 안내는 role=status(aria-live) 영역', /id="reload-status"[^>]*role="status"/.test(home) && home.includes('aria-live="polite"'));
+  ok('상태 UI: 빈 결과·오류 기본 숨김(hidden)', /id="ai-error"[^>]*hidden/.test(home) && /id="ai-empty"[^>]*hidden/.test(home));
+  ok('HTML: noscript에 데이터 오류 폴백 안내', /<noscript>[\s\S]*?불러오지 못해도[\s\S]*?<\/noscript>/.test(home));
+  ok('홈: 매주 월요일 07:00 KST 자동 갱신·cron 표기', home.includes('매주 월요일 07:00 KST') && home.includes('0 22 * * 0'));
+  const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const readmePaths = ['/categories/{key}/questions', '/questions/results', '/models', '/methodology', '/categories/{key}/rankings', '/categories/{key}/matrix', '/history', 'GET /api/v2/runs'];
+  ok('README: fetch_genrank.mjs 호출 API 경로 8개 + /history 대조를 GET·전체 경로로 표기', readmePaths.every((p) => readme.includes(p)) && readme.includes('/api/v2/categories/{key}?language=ko') && readme.includes('| GET |'));
+  ok('README: 현재 상태(공개 저장소·Pages 배포·YouTube·참가번호 0622) 갱신', readme.includes('wHTH2LdVxVk') && readme.includes('0622') && readme.includes('GitHub Pages 배포') && !readme.includes('공모전 제출은 **하지 않았습니다**'));
+  ok('README: sitemap 주소 수 = 실제와 일치', readme.includes(`${locs.length}개 주소`), String(locs.length));
+  const aboutHtml = fs.readFileSync(path.join(DIST, 'about/index.html'), 'utf8');
+  ok('소개 페이지: cron·API 경로 표기', aboutHtml.includes('0 22 * * 0') && ['/api/v2/runs', '/questions/results', '/rankings', '/matrix', '/models', '/methodology'].every((p) => aboutHtml.includes(p)));
+}
+
 ok('robots.txt: 전체 허용 + sitemap', fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8').includes('Allow: /') && fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8').includes('Sitemap:'));
 for (const [name, file] of [['홈', 'index.html'], ['검사', 'test/국가-위암검진/index.html'], ['질문', 'ai/health-checkup-best-endoscopy/index.html'], ['센터', 'center/국민건강보험공단/index.html'], ['검진표', 'sheet/1999-f-h/index.html']]) {
   const html = fs.readFileSync(path.join(DIST, file), 'utf8');

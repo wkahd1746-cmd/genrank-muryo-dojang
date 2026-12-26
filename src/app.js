@@ -10,9 +10,22 @@ import {
   buildIcs,
 } from './engine.js';
 import { renderResult, STAMP_TEXT, esc } from './render.js';
+import { createAiContext, attachAi } from './ai-alerts.js';
 
-const rules = JSON.parse(document.getElementById('rules-data').textContent);
-const snapshot = JSON.parse(document.getElementById('snapshot-data').textContent);
+function readJson(id, fallback = null) {
+  const el = document.getElementById(id);
+  if (!el) return fallback;
+  try {
+    return JSON.parse(el.textContent);
+  } catch (_) {
+    return fallback;
+  }
+}
+
+const rules = readJson('rules-data');
+const snapshot = readJson('snapshot-data');
+const answerAudit = readJson('audit-data');
+const aiCtx = snapshot ? createAiContext(snapshot, answerAudit) : null;
 
 const DEFAULT_PROFILE = { birthYear: 1999, sex: 'f', aid: 'h', low50: 'unknown', liverHighRisk: false, lungHighRisk: false };
 const FONT_SERIF = '"Gowun Batang", "Noto Serif CJK KR", "Batang", serif';
@@ -21,7 +34,7 @@ const FONT_MONO = '"IBM Plex Mono", ui-monospace, monospace';
 const PAGE_URL = location.href.split('?')[0].split('#')[0];
 
 let profile = normalizeProfile({ ...DEFAULT_PROFILE, ...profileFromQuery(location.search) });
-let current = computeCheckup(rules, profile);
+let current = attachAi(computeCheckup(rules, profile), aiCtx);
 let toastTimer = null;
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -47,7 +60,7 @@ function syncControls() {
 }
 
 function render({ animate = true, focusSel = null } = {}) {
-  current = computeCheckup(rules, profile);
+  current = attachAi(computeCheckup(rules, profile), aiCtx);
   if (resultBox) resultBox.innerHTML = renderResult(current, { prefix: '', interactive: true, animate });
   if (askPreview) askPreview.textContent = current.askText;
   document.title = `${profile.birthYear}년생 ${current.sexText} 2027 국가검진 무료 도장 ${current.counts.free}개 — 무료 도장`;
@@ -386,17 +399,28 @@ document.addEventListener('click', async (e) => {
   }
 });
 
-// ----- AI 자료 다시 불러오기 -----
+// ----- AI 자료 다시 불러오기 (정상·3초 지연·빈 결과·실패) -----
 const reloadBtn = $('#reload-ai');
 const reloadStatus = $('#reload-status');
-if (reloadBtn) {
+const aiErrorBox = $('#ai-error');
+const aiEmptyBox = $('#ai-empty');
+const snapshotWeek = (snapshot && snapshot.week) || '2026-52';
+
+if (reloadBtn && reloadStatus) {
   let slowTimer = null;
-  reloadBtn.addEventListener('click', async () => {
-    reloadStatus.textContent = 'GenRank.com 공개 자료를 다시 확인하는 중이에요…';
-    reloadStatus.className = 'reload-status';
+  let busy = false;
+  const runCheck = async () => {
+    if (busy) return;
+    busy = true;
     reloadBtn.disabled = true;
+    if (aiErrorBox) aiErrorBox.hidden = true;
+    if (aiEmptyBox) aiEmptyBox.hidden = true;
+    reloadStatus.textContent = 'GenRank.com 공개 자료를 다시 확인하는 중이에요…';
+    reloadStatus.className = 'reload-status is-loading';
+    reloadStatus.setAttribute('aria-busy', 'true');
     slowTimer = setTimeout(() => {
       reloadStatus.textContent = '응답이 3초 넘게 오고 있어요. 기다리면 이어서 불러옵니다…';
+      reloadStatus.className = 'reload-status is-slow';
     }, 3000);
     const ctrl = new AbortController();
     const hardTimer = setTimeout(() => ctrl.abort(), 12000);
@@ -404,25 +428,42 @@ if (reloadBtn) {
       const res = await fetch(`data/snapshot.json?ts=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (!data || !data.week) throw new Error('empty');
-      if (data.week === snapshot.week) {
+      if (!data || typeof data !== 'object' || !data.week || !Array.isArray(data.questions) || !data.questions.length) {
+        if (aiEmptyBox) aiEmptyBox.hidden = false;
+        reloadStatus.textContent = `아직 받은 AI 자료가 비어 있어요. 숫자를 지어내지 않고, 지금 화면의 ${snapshotWeek}주 자료를 그대로 보여 드립니다. 다음 주 월요일 07:00 KST에 다시 받습니다.`;
+        reloadStatus.className = 'reload-status is-empty';
+        return;
+      }
+      if (!snapshot || data.week === snapshot.week) {
         reloadStatus.textContent = `확인했어요. 지금이 최신 측정 주(${data.week} · ${data.edition} 에디션 · 방법론 ${data.methodology})예요.`;
-        reloadStatus.className = 'reload-status is-ok';
       } else {
         reloadStatus.textContent = `새 측정 주(${data.week} · ${data.edition} 에디션)가 나왔어요. 새로 고침하면 반영됩니다.`;
-        reloadStatus.className = 'reload-status is-ok';
       }
+      reloadStatus.className = 'reload-status is-ok';
     } catch (err) {
-      reloadStatus.textContent = 'AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 2026-52주 자료는 그대로 볼 수 있어요.';
+      if (aiErrorBox) aiErrorBox.hidden = false;
+      reloadStatus.textContent = `AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 ${snapshotWeek}주 자료는 그대로 볼 수 있어요.`;
       reloadStatus.className = 'reload-status is-error';
     } finally {
       clearTimeout(slowTimer);
       clearTimeout(hardTimer);
       reloadBtn.disabled = false;
+      reloadStatus.removeAttribute('aria-busy');
+      busy = false;
     }
-  });
+  };
+  reloadBtn.addEventListener('click', runCheck);
+  const retryBtn = $('#retry-ai');
+  if (retryBtn) retryBtn.addEventListener('click', runCheck);
+
+  // 스냅샷 데이터를 읽지 못했으면 첫 화면부터 오류 상태를 보여 줍니다.
+  if (!snapshot || !rules) {
+    if (aiErrorBox) aiErrorBox.hidden = false;
+    reloadStatus.textContent = `AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 ${snapshotWeek}주 자료는 그대로 볼 수 있어요.`;
+    reloadStatus.className = 'reload-status is-error';
+  }
 }
 
 // ----- 시작 -----
 syncControls();
-render({ animate: true });
+if (rules) render({ animate: true });

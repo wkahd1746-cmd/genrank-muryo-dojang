@@ -1,25 +1,30 @@
-# 무료 도장 — AI가 추천한 검진 중, 국가가 돈을 안 받는 검사만 (2027)
+# 무료 도장 — 검진센터 전화 전 30초, AI가 놓친 무료 항목·비급여 함정 방어 수검표 (2027)
 
-**한 줄**: 출생연도·성별·보험만 넣으면 2027년 국가건강검진에서 국가가 본인부담 없이 해 주는 검사에만 빨간 **무료 도장**이 찍히고, 그 옆에 GenRank.com의 **AI 6곳 건강검진센터 순위**(2026-52주)를 나란히 놓습니다. 검진센터에 전화하기 직전 밤, “종합검진 50만 원”이라는 말에 지갑이 걱정되는 사람이 여는 화면입니다.
+**한 줄**: 출생연도·성별·보험만 넣으면 2027년 국가건강검진에서 국가가 본인부담 없이 해 주는 검사에만 빨간 **무료 도장**이 찍히고, **도장 한 줄마다** GenRank.com API v2의 원문 48답에서 뽑은 **AI 경고("AI가 대장내시경을 16답 말할 때 무료 1차 분변잠혈검사는 0답")와 그 답이 나온 GenRank.com 질문 페이지 링크**가 붙습니다. 검진센터에 전화하기 직전 밤, “종합검진 50만 원”이라는 말에 지갑이 걱정되는 사람이 전화 전 30초 안에 무료 항목과 비급여 함정을 방어하는 수검표입니다.
 
 - **측정 주**: 2026-52 · 2026-12-20 에디션 · 방법론 v7.2
-- **출처: GenRank.com** (화면 머리글·바닥글·데이터 옆에 표시)
+- **출처: GenRank.com** (화면 머리글·바닥글·데이터 행 옆에 표시)
 - **국가검진 기준**: 국민건강보험공단·보건복지부·질병관리청 공개 자료, 2026-12-24 확인, 2027년 안내문 발송 전 기준
-- **현재 단계**: GenRank.com API v2 연결 완료(2026-12-24 수집·원문 48답 전수 검수). GitHub 저장소 생성·push·Pages 배포·시연 영상·공모전 제출은 **하지 않았습니다**(단희님 확인 뒤 진행).
+- **현재 단계**: **1차 AI 심사 `51.5 / 80` (예선 통과, 공개됨) 피드백 반영 개선판 완성**. GitHub 공개 저장소 `github.com/wkahd1746-cmd/genrank-muryo-dojang`, **GitHub Pages 배포 완료**(`https://wkahd1746-cmd.github.io/genrank-muryo-dojang/`), 시연 영상 YouTube 공개(`https://youtube.com/shorts/wHTH2LdVxVk`), GenRank 개발 트랙 **참가번호 0622**. 재제출(`수정해서 다시 제출`)은 단희님 확인 뒤 진행합니다.
 
-| 첫 화면 (390px) | 데스크톱 (1440px) |
+| 첫 화면 (390×844) — 입력 → `무료 도장 4개 · AI 주의 3건` → 즉시 행동 3개 → 첫 도장 | 내 검진표 도장 옆 AI 48답 경고 (1987 여, 390px) |
 |---|---|
-| ![첫 화면](docs/screenshots/home-mobile-390.png) | ![데스크톱](docs/screenshots/home-desktop-1440.png) |
+| ![첫 화면](docs/screenshots/home-mobile-390.png) | ![AI 경고 결합](docs/screenshots/ai-alert-mobile-390.png) |
 
-그 밖의 화면: [검진표 부분](docs/screenshots/sheet-mobile-390.png) · [AI 섹션](docs/screenshots/ai-section-mobile-390.png) · [검사 대조표](docs/screenshots/testmentions-mobile-390.png) · [원문 답변 검수 요약](docs/screenshots/audit-mobile-390.png) · [검수표 펼침](docs/screenshots/audit-table-mobile-390.png) · [데스크톱 검수](docs/screenshots/audit-desktop-1440.png) · [PNG 저장 결과](docs/screenshots/sheet-export-png.png) · [검사 상세](docs/screenshots/page-test-cervical.png) · [질문 상세](docs/screenshots/page-ai-question.png) · [공단 페이지](docs/screenshots/page-center-nhis.png) · [사람별 검진표](docs/screenshots/page-sheet-1999-f-h.png)
+| 검진표 부분 (390px) | 데스크톱 (1440×900) |
+|---|---|
+| ![검진표](docs/screenshots/sheet-mobile-390.png) | ![데스크톱](docs/screenshots/home-desktop-1440.png) |
+
+그 밖의 화면: [AI 섹션 요약](docs/screenshots/ai-section-mobile-390.png) · [검사 대조표](docs/screenshots/testmentions-mobile-390.png) · [원문 답변 검수 요약](docs/screenshots/audit-mobile-390.png) · [검수표 펼침](docs/screenshots/audit-table-mobile-390.png) · [데스크톱 검수](docs/screenshots/audit-desktop-1440.png) · [PNG 저장 결과](docs/screenshots/sheet-export-png.png) · [검사 상세](docs/screenshots/page-test-cervical.png) · [질문 상세](docs/screenshots/page-ai-question.png) · [공단 페이지](docs/screenshots/page-center-nhis.png) · [사람별 검진표](docs/screenshots/page-sheet-1999-f-h.png)
+
 
 ---
 
 ## 1. 누가, 언제 쓰나
 
 - **사람**: 2027년에 국가검진 대상인 20~30대(의료급여수급권자 포함), 부모님 검진을 챙기는 자녀.
-- **순간**: AI에게 “건강검진 뭐 받아야 해?”라고 물었더니 종합검진·정밀검진·수면내시경을 줄줄이 말했는데, 이게 다 내 돈인지 국가가 해 주는 건 뭔지 모르겠는 **검진센터 예약 전화 직전 밤**.
-- **첫 화면에서 바로**: 출생연도 4자리 + 성별 + 보험(건강보험/의료급여) 3번 누르면 스크롤 없이 대상 여부와 첫 번째 도장이 보입니다(390×844·320×844 실측, [docs/phone-check.md](docs/phone-check.md)).
+- **순간**: AI에게 “건강검진 뭐 받아야 해?”라고 물었더니 종합검진·정밀검진·수면내시경을 줄줄이 말했는데, 이게 다 내 돈인지 국가가 해 주는 건 뭔지 모르겠는 **검진센터 예약 전화 직전 30초**.
+- **첫 화면에서 바로**: 출생연도 4자리 + 성별 + 보험(건강보험/의료급여) 3탭 → 바로 **`무료 도장 N개 · AI 주의 M건`** 한 줄 요약 → **즉시 행동 버튼 3개(전화 문장 복사 · 검진표 PNG · 캘린더 .ics)** → 내 검진표 도장(옆에 AI 48답 경고 1줄 + GenRank.com 원문 링크). 390×844·320×844 실측에서 첫 도장이 바닥 막대 위에 보입니다([docs/phone-check.md](docs/phone-check.md)).
 
 ## 2. 무엇을 하나
 
@@ -28,10 +33,18 @@
    - **무료\*** (빨간 점선 원): 건보료 하위 50%·의료급여면 무료, 상위 50%면 10% — 위암·유방암·간암·폐암. 아래에서 ‘하위 50% 이하/상위 50%’를 고르면 도장이 바뀝니다.
    - **10%** (남색 원): 상위 50%로 골랐을 때의 검사비 10% 부담.
    - **확인** (회색 점선 원): 고위험군 여부(간암·폐암)나 공단 지정 연도(우울증 35세 이후 구간 1회 등)라서 조회가 필요한 항목.
-2. **AI 6곳이 “건강검진센터”를 물으면** — GenRank.com 건강검진센터 카테고리 2026-52주 공개 값. 상위 10곳은 대학병원·민간 검진센터, **국민건강보험공단은 11위(40.3점, 1위 한국의학연구소 233.1점의 17%)**, 공단을 언급한 AI 답변은 **10/192답(5.2%)**. 질문 8개별 상위 10곳과 AI별 답변에 나온 이름을 볼 수 있습니다.
-3. **AI가 말한 검사 vs 국가 무료 항목 + 원문 48답 전수 검수** — GenRank.com API v2 `/questions/results`로 받은 질문 8개×AI 6곳 원문 48답에서 검사 이름을 세어 2027 국가검진과 대조합니다(사전 31종 v2). 48답 전수를 하나씩 검수한 표와 검증된 어긋남·빠진 내용을 함께 보여 줍니다: 흉부 X선을 50세 기준 없이 기본 국가검진이라 말한 답 **2/48**, 2026년(짝수년도) 기준으로 출생연도를 안내한 답 **2/48**, 수면내시경을 말하면서 비용이 별도·비급여라는 점을 빠뜨린 답 **6/15**(‘수면 내시경’ 질문은 2/6), 대장내시경을 말한 **16답** 중 분변잠혈검사를 말한 답 **0답**, 공공 검진기관 이름을 부른 답 **8/48(16.7%)**. 원문에 없는 것은 모두 0으로 셉니다.
-4. **이어서 할 일을 화면에서** — 바닥 막대에서 ① 공단 검진기관 찾기 ② 전화할 문장 복사 ③ 검진표 PNG 저장 ④ `.ics` 캘린더 내려받기.
-5. **다시 찾아올 이유** — 올해 차례가 아닌 사람(예: 1998년생)에게는 “다음 차례 2028년”을 알려 주고 그 해 일정을 `.ics`로 저장합니다.
+2. **도장 옆 AI 48답 경고 (개선판 핵심)** — `src/ai-alerts.js`가 GenRank.com API v2 원문 48답 검수표와 검사 집계를 검사 행마다 이어, **경고 1줄 + 근거 숫자 + `GenRank.com Q번호 원문 ↗ · 2026-52주` 링크**를 붙입니다.
+   - 대장암 검진 → *“AI가 대장내시경을 16답 말할 때 무료 1차 분변잠혈검사는 0답”* (GenRank.com Q2·Q3·Q4·Q5·Q6 — 각각 링크)
+   - 위암 검진 → *“AI가 위내시경을 19답 말함 · 수면내시경 15답 중 6답이 비용 별도 누락”* (Q1·Q5·Q6)
+   - 흉부 X선(50세 이상) → *“AI 48답 중 2답이 50세 기준 누락 · 50세 이상 변경 안내 0답”* (Q2)
+   - 자궁경부암 검진 → *“AI 48답에서 '자궁경부암 검진' 0답 · 자궁경부 언급 2답뿐”* (Q6)
+   - 결과 맨 위 상태 줄 → *“AI 48답 중 2답이 2026년(짝수년도) 기준 안내 · 2027년 기준 0답”* (Q2·Q3)
+   - 사전 31종 밖 검사는 *“사전 대조 항목 아님”* + 2026-52 주차 원문 링크. 숫자는 전부 `data/genrank-live-snapshot.json`·`data/genrank-answer-audit.json`에서만 계산하며 문구에 숫자를 직접 박지 않습니다.
+3. **전화 문장에 AI 누락 확인 질문 자동 추가** — 해당 나이·성별에 걸린 경고가 있으면 복사되는 전화 문장 끝에 질문이 붙습니다. 예: 1977 남 → *“…1차 무료 분변잠혈검사부터 받고 양성일 때 대장내시경으로 이어지는지 알려 주세요.”* / 1987 여 → *“…수면(진정) 비용이 얼마인지 알려 주세요.”*
+4. **AI 6곳이 “건강검진센터”를 물으면** — GenRank.com 건강검진센터 카테고리 2026-52주 공개 값. 상위 10곳은 대학병원·민간 검진센터, **국민건강보험공단은 11위(40.3점, 1위 한국의학연구소 233.1점의 17%)**, 공단을 언급한 AI 답변은 **10/192답(5.2%)**. 질문 8개별 상위 10곳과 AI별 답변에 나온 이름을 `<details>` 아코디언으로 접어 둡니다.
+5. **AI가 말한 검사 vs 국가 무료 항목 + 원문 48답 전수 검수** — GenRank.com API v2 `/questions/results`로 받은 질문 8개×AI 6곳 원문 48답에서 검사 이름을 세어 2027 국가검진과 대조합니다(사전 31종 v2). 법인별 표·검수표 48행·질문 카드 **각 행 옆에 그 데이터가 나온 GenRank.com 세부 페이지 링크**가 있습니다: 흉부 X선 50세 기준 없이 안내 **2/48**, 2026년(짝수년도) 기준 출생연도 안내 **2/48**, 수면내시경 비용 별도 누락 **6/15**, 대장내시경 16답 중 분변잠혈 0답, 공공 검진기관 이름 부른 답 **8/48(16.7%)**.
+6. **이어서 할 일을 화면에서** — 검진표 위 즉시 행동 버튼 3개와 바닥 막대에서 ① 공단 검진기관 찾기 ② 전화할 문장 복사 ③ 검진표 PNG 저장 ④ `.ics` 캘린더 내려받기.
+7. **다시 찾아올 이유** — 대상자에게는 “2027년 11월 15일 마감 전 다시 확인 + GenRank AI 48답·순위 매주 월요일 07:00 KST 자동 갱신”, 비대상자(예: 1998년생)에게는 “2028년 첫 검진 `.ics` + 2028년 대장암 45세 개편(제5차 암관리종합계획, 2028년 시행 목표) 추적”을 결과 아래에 띄웁니다.
 
 ## 3. 실행 방법
 
@@ -44,7 +57,7 @@ node scripts/build.mjs            # 또는 npm run build
 # 2) 로컬 서버
 node scripts/serve.mjs 4173       # http://127.0.0.1:4173/  (또는 npm run serve)
 
-# 3) 검증 (122개 항목: 규칙·엔진·스냅샷·API 연결·원문 검수·모든 HTML 메타·링크·키 노출)
+# 3) 검증 (162개 항목: 규칙·엔진·AI 경고 결합·스냅샷·API 연결·원문 검수·GenRank 링크·페이지별 메타 고유성·상태 UI·키 노출)
 node tests/verify.mjs             # 또는 npm test
 
 # 4) 주간 API 수집 (키가 있을 때만. 하루·월 한도 8 + 요청 7안팎)
@@ -75,8 +88,9 @@ genrank-free-stamp/
 │  └─ fetch-failed.json            # (수집 실패 시 워크플로가 만듦) 지난 자료 안내 배너
 ├─ src/
 │  ├─ engine.js                    # 순수 계산 엔진(브라우저·빌드 공용)
+│  ├─ ai-alerts.js                 # GenRank API v2 48답 검수 → 도장 행별 AI 경고·전화 질문·재방문 훅
 │  ├─ render.js                    # 검진표 결과 HTML 렌더러(SSR·클라이언트 공용)
-│  ├─ app.js                       # 도장 애니메이션·복사·PNG(Canvas)·.ics·다시 불러오기
+│  ├─ app.js                       # 도장 애니메이션·복사·PNG(Canvas)·.ics·상태 UI
 │  └─ styles.css                   # 검진표·고무도장 디자인
 ├─ scripts/
 │  ├─ build.mjs                    # 정적 빌드(홈·검사 26·질문 8·센터 30·검진표 252·주차·소개)
@@ -84,12 +98,12 @@ genrank-free-stamp/
 │  ├─ audit_answers.mjs            # 원문 48답 전수 검수(규칙·사전 대조) → genrank-answer-audit.json
 │  ├─ make_og.py                   # 1200×630 공유 그림 생성(선택)
 │  └─ serve.mjs                    # 로컬 정적 서버
-├─ tests/verify.mjs                # 122개 검증
+├─ tests/verify.mjs                # 162개 검증
 ├─ public/ (favicon.svg, og/*.png)
-├─ .github/workflows/update-genrank.yml  # 월요일 07:00 KST 수집 + Pages 배포
-├─ docs/ (phone-check.md, screenshots/)
+├─ .github/workflows/update-genrank.yml  # 월요일 07:00 KST(cron 0 22 * * 0 UTC) 수집 + Pages 배포
+├─ docs/ (phone-check.md, genrank-link-check.json, screenshots/)
 ├─ README.md · DEMO_SCRIPT.md
-└─ dist/ (빌드 결과)
+└─ dist/ (빌드 결과: HTML 321 · sitemap 320 · genrank-links.json)
 ```
 
 ## 4. 데이터와 계산
@@ -135,27 +149,66 @@ genrank-free-stamp/
 | 간암·폐암 고위험군 체크 | `확인` → 무료/10% 도장으로 전환 |
 | 우울증 35세 이후 / 생애전환기 우울증 | `확인`(구간 1회, 공단 지정 연도) |
 
+### 4.4 도장 행별 AI 경고 계산 (`src/ai-alerts.js`)
+
+`createAiContext(snapshot, audit)`가 아래 숫자를 데이터에서만 계산하고, `attachAi(result, ctx)`가 검사 행(`item.slug`)과 상태 줄에 경고·링크·전화 질문을 붙입니다.
+
+| 검사/상태 (`rule.slug`) | 경고 문장(실제 계산값) | 근거 데이터 | 링크(GenRank.com) |
+|---|---|---|---|
+| `국가-일반검진-공통` · `의료급여-생애전환기-공통` | AI 48답 중 24답이 국가검진·공단 경로를 말하지 않음 | `issues[no-national]` · `lookup-route` 5답 | Q7 + 2026-52 주차 |
+| `국가-흉부방사선검사` | AI 48답 중 2답이 50세 기준 누락 · 50세 이상 변경 안내 0답 | `issues[chest-xray-2027]` · `flags[chest-age50]`=0 | Q2 (`/q/screening-centers-corporate-employee-checkups-ko`) |
+| `국가-대장암검진` | AI가 대장내시경을 16답 말할 때 무료 1차 분변잠혈검사는 0답 | `testMentions.rows[대장내시경]=16` · `zeroTests[분변잠혈검사]` | Q2·Q3·Q4·Q5·Q6 (`flags[colonoscopy]`) |
+| `국가-자궁경부암검진` | AI 48답에서 '자궁경부암 검진' 0답 · 자궁경부 언급 2답뿐 | `zeroTests` · `flags[cervical]=2` | Q6 |
+| `국가-위암검진` | AI가 위내시경을 19답 말함 · 수면내시경 15답 중 6답이 비용 별도 누락 | `rows[위내시경]=19` · `issues[sleep-cost]` 6/15 | Q1·Q5·Q6 (`flags[sleep-no-cost]`) |
+| `국가-유방암검진` | 유방촬영술 1답·유방초음파 1답 · '유방암 검진' 0답 | `rows[유방촬영·유방초음파]` · `zeroTests` | Q6 |
+| `국가-간암검진` / `국가-폐암검진` | 간초음파 1답 · '간암 검진' 0답 / 저선량 흉부 CT 2답 · '폐암 검진' 0답 | `rows[간초음파·저선량CT]` · `zeroTests` | Q2 / Q6 |
+| `국가-골밀도검사` · `국가-B형간염검사` · `국가-C형간염검사` | '골밀도 검사' 0답 등 | `zeroTests` | 2026-52 주차 |
+| `국가-폐기능검사` | 폐기능 검사를 말한 답은 1답 | `rows[폐기능]=1` | Q4 |
+| 상태 줄 (모든 프로필, 만 20세 이상) | AI 48답 중 2답이 2026년(짝수년도) 기준 안내 · 2027년 기준 0답 | `issues[parity-2026]` · `flags[parity-2027]`=0 | Q2·Q3 |
+| 사전 31종 밖 검사 행 | 사전 대조 항목 아님 | `dictionary.json` 밖 | 2026-52 주차 |
+
+- `AI 주의 M건` = 결과에 붙은 규칙 경고 수 + 상태 경고 1건 (예: 1999 여 → 공통·자궁경부암 + 상태 = 3건, 1987 여 → 7건).
+- 전화 문장: 행 경고의 `ask`를 결과 `askText` 끝에 붙입니다(예: 대장암 → 분변잠혈 1차 확인 / 위암 → 수면 비용 확인 / 자궁경부암 → 무료 세포검사 확인).
+- 재방문 훅(`ai.revisit`): 대상 → `2027년 11월 15일 마감 전 다시 확인` + 월요일 07:00 KST 갱신 / 비대상 → `다음 차례 2028년` + 2028 대장암 45세 개편(시행 목표).
+
 ## 5. GenRank.com API v2 연동
 
-### 5.1 쓴·쓸 API 경로
+### 5.1 `scripts/fetch_genrank.mjs`가 실제 호출하는 API (전수)
 
-| 경로 | 어디에 쓰나 | 지금 상태 |
+기준 URL `https://www.genrank.com/api/v2` · 인증 `Authorization: Bearer $GENRANK_API_KEY` · **모든 요청 `GET`**. `grep -n "api(" scripts/fetch_genrank.mjs`로 확인한 호출은 아래 8개입니다.
+
+```http
+GET /api/v2/runs?language=ko
+GET /api/v2/categories/services-health-checkup/questions?language=ko&limit=200
+GET /api/v2/questions/results?language=ko&slugs={질문 8개 slug를 쉼표로}
+GET /api/v2/models?language=ko
+GET /api/v2/methodology?language=ko
+GET /api/v2/categories/services-health-checkup?language=ko
+GET /api/v2/categories/services-health-checkup/rankings?language=ko&week=2026-12-20
+GET /api/v2/categories/services-health-checkup/matrix?language=ko&limit=15
+```
+
+| 메서드 | 전체 경로 | 어디에 쓰나 | 지금 상태 |
+|---|---|---|---|
+| GET | `/api/v2/runs?language=ko` | 최신 완료 주(`week_start`→주 라벨·에디션·방법론) | ✅ 2026-52 확인 |
+| GET | `/api/v2/categories/{key}/questions?language=ko&limit=200` | 활성 질문 8개의 slug·text·intent·score | ✅ 11개 중 퇴역 3개 제외 |
+| GET | `/api/v2/questions/results?language=ko&slugs={8개}` | 질문 8개 × AI 6곳 원문 `response_text`·엔티티·인용 → 검사 이름 집계 (질문 8개 = 하루·월 한도 8) | ✅ 48답 수신 |
+| GET | `/api/v2/models?language=ko` | 측정 패널 6곳·가중치 | ✅ |
+| GET | `/api/v2/methodology?language=ko` | 방법론 버전(v7.2, 다음 v7.3은 2026-12-27부터) | ✅ |
+| GET | `/api/v2/categories/{key}?language=ko` | 카테고리 질문 8·브랜드 278·지역 질문 51·측정 주차 수 | ✅ |
+| GET | `/api/v2/categories/{key}/rankings?language=ko&week=2026-12-20` | 카테고리 순위 50곳(공단 11위 등) | ✅ |
+| GET | `/api/v2/categories/{key}/matrix?language=ko&limit=15` | AI별 4주 언급 표(2026-49~52) | ✅ |
+
+스크립트는 호출하지 않고 2026-12-24에 한 번만 대조한 경로:
+
+| 메서드 | 전체 경로 | 대조 내용 |
 |---|---|---|
-| `GET /runs?language=ko` | 최신 완료 주(`week_start`→주 라벨·에디션) 확인 | ✅ `scripts/fetch_genrank.mjs` (2026-52 확인) |
-| `GET /categories/services-health-checkup/questions?language=ko` | 활성 질문 8개의 slug·text·intent·score | ✅ (11개 중 퇴역 3개 제외) |
-| `GET /questions/results?slugs={8개}&language=ko` | 질문 8개 × AI 6곳 **원문 `response_text`**·엔티티·인용 → 검사 이름 집계 (질문 8개 = 하루·월 한도 8) | ✅ 48답 수신 |
-| `GET /categories/services-health-checkup/rankings?language=ko&week=2026-12-20` | 카테고리 순위 50곳(공단 11위 등) | ✅ |
-| `GET /categories/services-health-checkup` | 카테고리 질문 8·브랜드 278·지역 질문 51·측정 주차 수 | ✅ |
-| `GET /categories/services-health-checkup/matrix?limit=15` | AI별 4주 언급 표(2026-49~52) | ✅ /matrix |
-| `GET /models?language=ko` | 측정 패널 6곳·가중치 | ✅ |
-| `GET /methodology?language=ko` | 방법론 버전 표기(v7.2, 다음 v7.3은 2026-12-27부터) | ✅ |
-| `GET /categories/services-health-checkup/history?weeks=9&top=15&entity=국민건강보험공단` | 9주 순위 추이 대조(공개 값 유지) | ✅ 대조용(14개 기관 일치) |
-| `GET /questions/{slug}/results` | 질문 상세 페이지에 원문 한 줄 인용을 더할 때(2차) | 미사용 |
-| `GET /entities/{id}/overview` | 기관 메타·추이(2차) | 미사용(공개 페이지 링크만 연결) |
-| `GET /regions?language=ko` → 지역 질문 51개 | “내 시군구에서 AI가 부른 검진센터” 한 줄(2차, 선택) | 미사용 |
+| GET | `/api/v2/categories/services-health-checkup/history?weeks=9&top=15&entity=국민건강보험공단&language=ko` | 9주 순위 추이 14개 기관 일치 확인 |
 
-- **한도 계산(개발 트랙 키: 분 30 / 일 1,000 / 월 10,000)**: 현재 수집 1회 = 요청 8회(`/runs`, `/questions`, `/questions/results`, `/models`, `/methodology`, `/categories/{key}`, `/rankings`, `/matrix`) + `/questions/results`가 질문 8개만큼 차감 = **하루 16 안팎**. 주 1회 × 4~5주면 월 80 이하(월 10,000의 1% 미만). 2026-12-24 수집 뒤 남은 한도: 일·월 모두 넉넉함(수집 직전 일 983 / 월 9,983).
-- **실행 시각**: 매주 **월요일 07:00 KST**(`cron: '0 22 * * 0'` UTC). 일요일(KST)은 주간 측정일이라 개발 키도 분·일 한도가 기본(10/분·100/일)으로 내려가므로 피했습니다.
+2차 아이디어로만 남긴 미사용 경로: `GET /api/v2/questions/{slug}/results`, `GET /api/v2/entities/{id}/overview`, `GET /api/v2/regions?language=ko`.
+
+- **주간 자동 갱신**: `.github/workflows/update-genrank.yml`의 `on.schedule.cron: '0 22 * * 0'`(UTC) = **매주 월요일 07:00 KST**. 수동 실행은 `workflow_dispatch`, `main` 푸시 시에는 빌드·배포만 합니다. 수집 뒤 `data/` 자동 커밋(`chore: snap [skip ci]`) → `node scripts/build.mjs && node tests/verify.mjs` → GitHub Pages 배포.
+- **한도 계산(개발 트랙 키: 분 30 / 일 1,000 / 월 10,000)**: 수집 1회 = 요청 8회 + `/questions/results`가 질문 8개만큼 차감 = **하루 16 안팎**. 주 1회 × 4~5주면 월 80 이하(월 10,000의 1% 미만).
 - **키는 어디에**: 로컬은 환경변수 `GENRANK_API_KEY`, Actions는 `secrets.GENRANK_API_KEY`뿐입니다. 코드·저장소·화면·번들·로그에 `grk_`를 쓰지 않으며, `tests/verify.mjs`가 모든 HTML·스크립트·JSON에서 키 패턴을 검사합니다. `.env`는 `.gitignore`.
 - **CORS 없음**: 브라우저에서 API를 직접 부르지 않고 **빌드 타임에만** 호출합니다. 그래서 정적 사이트에서도 키가 노출되지 않습니다.
 
@@ -171,19 +224,31 @@ genrank-free-stamp/
 
 > **2026-12-24 연결 때 확인한 API 사실**: `/questions/results`는 `week` 파라미터를 받지 않습니다(최신 완료 주). `/rankings`의 `week`는 주 라벨(`2026-52`)이 아니라 **주 시작 일요일(`2026-12-20`)**이어야 합니다(아니면 400 `VALIDATION_ERROR`). 모델 id는 `serpapi/naver-ai-overview`처럼 `naver`+`overview`가 들어가므로 이름 문자열만으로 `google_overview`와 구분해야 합니다(스크립트 `modelAlias`). `/matrix`의 `model_id`에는 사람이 읽을 이름이 없어 id로 매핑합니다.
 
-### 5.3 오류·빈 결과·지난 자료 처리
+### 5.3 오류·빈 결과·지연·지난 자료 처리
 
-| 상황 | 화면에서 |
+| 상황 | 화면에서 (DOM) |
 |---|---|
-| 3초 넘게 응답 없음 | “응답이 3초 넘게 오고 있어요. 기다리면 이어서 불러옵니다…” |
-| `data/snapshot.json` 요청 실패(HTTP 4xx/5xx·끊김) | “AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 2026-52주 자료는 그대로 볼 수 있어요.” |
+| 누르고 3초 넘게 응답 없음 | `#reload-status`(`role="status"` `aria-live="polite"`) “응답이 3초 넘게 오고 있어요. 기다리면 이어서 불러옵니다…” |
+| `data/snapshot.json` 요청 실패(HTTP 4xx/5xx·끊김·12초 타임아웃) | `#ai-error`(`role="alert"`) 표시 + `#retry-ai` 재시도 버튼. 상태줄 “AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 2026-52주 자료는 그대로 볼 수 있어요.” |
+| 응답은 왔지만 비어 있음(`week`·`questions` 없음) | `#ai-empty`(`role="status"`) “아직 받은 AI 자료가 비어 있어요. 숫자를 지어내지 않고, 지금 화면의 2026-52주 자료를 그대로 보여 드립니다…” |
+| 정상 | `#reload-status` “확인했어요. 지금이 최신 측정 주(2026-52 · …)예요.” |
 | 원문 답변에서 검사 이름 0개 | 표 대신 “원문 답변에서 검사 이름을 찾지 못했습니다” (스크립트 `summary`) |
-| 주간 수집 실패 (Actions) | 마지막 성공 스냅샷으로 배포 + 첫 화면 AI 섹션에 “이번 주 GenRank.com 측정을 아직 받지 못했어요. 마지막으로 받은 … 자료를 보여 드리고 있습니다.” 배너 (`data/fetch-failed.json`) |
+| 주간 수집 실패 (Actions) | 마지막 성공 스냅샷으로 배포 + 첫 화면 AI 섹션에 “이번 주 GenRank.com 측정을 아직 받지 못했어요…” 배너 (`data/fetch-failed.json`) |
+| 스크립트 꺼짐·자료 읽기 실패 | `<noscript>` 문구 “스크립트를 켜지 않거나 AI 자료를 불러오지 못해도 이 정적 검진표는 그대로 볼 수 있어요.” + SSR 검진표·AI 경고가 그대로 보임 |
 | API 키 연결 전 (공개 스냅샷만 있을 때) | “API 연결 전 — 아직 비어 있는 칸” 안내, 숫자 지어내지 않음 (지금은 live 스냅샷이라 해당 없음) |
+
+- 상태 UI는 `?state=` 같은 미리보기 쿼리 없이 **실제 fetch의 지연·실패·빈 응답**에만 반응합니다. Playwright에서 `data/snapshot.json` 요청을 3.5초 지연 / 중단 / `{}` 응답으로 가로채 세 상태가 뜨는 것을 확인했습니다(아래 5.4·phone-check.md).
+- `ai-live` 박스는 API 연결 여부와 관계없이 첫 화면에 항상 있고 “GenRank AI 자료 다시 확인” 버튼을 제공합니다.
+
+### 5.4 GenRank.com 세부 페이지 링크 검증
+
+- `dist/` 안 모든 GenRank.com 링크 **52개**(질문 8 · 카테고리 1 · 측정 주 1 · 기관 42)를 2026-12-26 `web_fetch`로 하나씩 열어 확인: **52/52 본문 수신, 404·깨진 링크 0건** — 결과 기록 `docs/genrank-link-check.json`. 빈 응답 판별이 통하는지 없는 slug(`/q/this-slug-definitely-does-not-exist-xyz`)는 `page_not_found 404`를 돌려주는 것을 먼저 확인했습니다.
+- GenRank.com 앞단 Vercel 보안 검문소 때문에 데이터센터 `curl`은 403/429를 받습니다(공식 API `/api/v2/*`와 `robots.txt`는 통과). 그래서 링크 검증은 crawler(`web_fetch`)로 했고, 빌드마다 `dist/genrank-links.json`으로 링크 목록을 다시 뽑습니다.
+- 모든 링크 `<a>`에는 `data-genrank-link="question|week|entity|category"` 속성이 붙고, `tests/verify.mjs`가 **검진표 행 · AI 대조표 14행 · 원문 검수표 48행 · 기관 순위 11행 · 질문 카드 8개 · 검사 페이지 · 검진표 페이지 · 기관 페이지 · 주차 페이지**마다 링크가 붙었는지, 링크가 모두 API 응답의 주소인지 검사합니다.
 
 ## 6. 주소 구조와 검색 노출
 
-모든 페이지는 **빌드 타임 정적 HTML**이고, 첫 HTML에 본문·수치·GenRank 링크가 들어 있습니다. `noindex` 없음, `robots.txt` 전체 허용, `sitemap.xml` 320개 주소.
+모든 페이지는 **빌드 타임 정적 HTML**이고, 첫 HTML에 본문·수치·GenRank 링크가 들어 있습니다. `noindex` 없음, `robots.txt` 전체 허용, HTML 321개(404 포함), `sitemap.xml` **320개 주소**. 정적 라우트: `/` 1 + `/about/`·`/limits/` 2 + `/week/` 1 + `/test/` 26 + `/ai/` 8 + `/center/` 30 + `/sheet/` 252 = 320.
 
 | 주소 | 내용 | 예 |
 |---|---|---|
@@ -195,8 +260,8 @@ genrank-free-stamp/
 | `/week/2026-52/` | 그 주 스냅샷(순위 20·공단 언급·질문·인용 출처) | 측정 주마다 영구 주소 |
 | `/about/` · `/limits/` | 계산 방법·출처 16곳 / 한계·확인 순서 | |
 
-- **페이지마다** `<title>`, `<meta name="description">`, `og:image`(1200×630 PNG, 318장), `og:url`, canonical, Twitter 카드, JSON-LD(`WebApplication`·`WebPage`·`MedicalTest`).
-- **데이터 옆에** 측정 주·에디션·방법론과 GenRank.com 원문 링크(질문·카테고리·기관)를 붙였습니다.
+- **페이지마다** `<title>`, `<meta name="description">`, `og:title`, `og:image`(1200×630 PNG), `og:url`, canonical, Twitter 카드, JSON-LD(`WebApplication`·`WebPage`·`MedicalTest`). **하위 320개 페이지 전부 5종 메타가 서로 겹치지 않고** og:image 파일도 실재합니다 — `tests/verify.mjs`가 고유성을 검사합니다. 주차·한계 페이지의 고유 공유 그림(`og/week-{주}.png`·`og/limits.png`)은 빌드 때 생성합니다.
+- **데이터 옆에** 측정 주·에디션·방법론과 GenRank.com 원문 링크(질문·카테고리·기관·측정 주)를 붙였습니다. 링크 목록은 [`genrank-links.json`](dist/genrank-links.json)에 주소·종류·사용 페이지 수와 함께 매 빌드마다 다시 생성됩니다.
 - 내부 링크는 상대 경로라 GitHub Pages 하위 경로(`/genrank-muryo-dojang/`)에서도 그대로 동작합니다. canonical·og:image만 `SITE_URL` 절대 주소입니다.
 
 ## 7. 디자인 — “보건소 검진표 한 장 + 고무도장”
@@ -206,7 +271,8 @@ genrank-free-stamp/
 - **쓰지 않은 것**: 보라·파랑 그라데이션, 이모지 아이콘, 빛나는 유리 상자, 똑같은 카드 격자, 한쪽 색 띠 카드, 대시보드형 순위 차트. AI 순위는 **증거 표**로만 작게 두고, 화면의 주인공은 내 검진표 한 장입니다.
 - **도장 애니메이션**: 95ms 간격으로 scale 1.75→0.93→1, 살짝 기울어짐. `prefers-reduced-motion`이면 바로 표시.
 - **문구**: “AI 기반·한눈에·스마트한·인사이트” 같은 빈말을 쓰지 않았습니다. “이 검사는 20세 이상 여성이면 2년에 한 번, 국가가 돈을 안 받습니다.”처럼 대상·주기·비용을 문장으로 씁니다.
-- **휴대폰 실측**: [docs/phone-check.md](docs/phone-check.md) — 320~1440px 8개 폭에서 가로 넘침 0px, 320~430px에서 본문 16px, 누르는 칸 44px, 390×844에서 첫 도장이 바닥 막대 위에 보입니다. 대비 6.2:1 이상.
+- **휴대폰 흐름 압축**: 390×844 첫 화면 = 헤더(50px) → 제목·한 줄 포지셔닝 → 출생연도·성별·보험 → `무료 도장 4개 · AI 주의 3건` 한 줄 → 상태 AI 경고 1줄 → **즉시 행동 버튼 3개(44px)**: 전화 문장 복사 · 검진표 PNG · 캘린더 .ics → 첫 도장(옆에 AI 48답 경고 + GenRank.com 링크). 긴 해설은 `<details>`(“확인할 점 N가지”), AI 섹션의 순위표·검사 대조표·48답 검수표·질문 카드·무료 항목 사전은 기본 접힘 아코디언으로 내려 모바일 스크롤을 줄였습니다.
+- **휴대폰 실측**: [docs/phone-check.md](docs/phone-check.md) — 320~1440px 8개 폭에서 가로 넘침 0px, 390×844에서 첫 도장이 바닥 막대 위에 보입니다. 누르는 칸 44px, 본문 16px, 대비 6.2:1 이상.
 
 ## 8. 심사 항목별 — 볼 화면과 코드
 
@@ -214,18 +280,29 @@ genrank-free-stamp/
 
 | 항목 | 볼 화면 | 코드·근거 |
 |---|---|---|
-| ① 독창성 | `/` 첫 화면의 “무료 도장”과 도장 애니메이션, 사람마다 다른 결과(생년·성별·보험) | `src/engine.js` `computeCheckup`, `src/render.js` `renderResult`; 154편 중 건강검진·국가검진·무료 검진·검진표·도장 작품 0편(기획 문서 대조) |
-| ② 데이터의 새 쓰임 | AI 섹션: 공단 11위·17%·10/192답, 유료 정밀검진 질문 4/8 · 원문 48답 검사 대조표(위내시경 19·대장내시경 16·뇌 MRI 15·수면내시경 14답, 분변잠혈 0답) · 전수 검수(어긋남 4답·빠짐 사례 7종) | `data/genrank-live-snapshot.json`(API v2, `apiConnected:true`), `data/genrank-answer-audit.json`, `scripts/fetch_genrank.mjs`, `scripts/audit_answers.mjs`, `data/dictionary.json`(v2) |
-| ③ 사용자와 문제 | “검진센터에 전화하기 전 밤” 첫 화면 한 줄, 3번 누르면 첫 도장, 다음 차례 `.ics` | `scripts/build.mjs` `homeBody`, `src/engine.js` `icsEvents` |
-| ④ 핵심 기능 | 1999 여 → 무료 4개 / 1987 여 → 6·2·2 / 상위 50%→10% 도장 / 1998 여→2028 안내 / 복사·PNG·.ics | `src/engine.js`, `src/app.js`(`makePngBlob`, `downloadIcs`, `copyText`), `tests/verify.mjs` |
-| ⑤ 디자인과 만듦새 | 수검표·도장 한 가지 은유, 모바일 390/320 화면 | `src/styles.css`, `docs/phone-check.md`, `docs/screenshots/` |
-| ⑥ 검색 노출 | `/sheet/…` 252 · `/test/…` 26 · `/ai/…` 8 · `/center/…` 30 · `/week/…` | `scripts/build.mjs`(SSG, 메타·JSON-LD·sitemap·canonical), `public/og/*.png` |
-| ⑦ GenRank.com 연결 | 데이터마다 측정 주 2026-52·에디션·v7.2와 질문/카테고리/기관 원문 링크, “출처: GenRank.com” · API v2 8개 경로로 수집 | `scripts/build.mjs`(`homeBody`, `questionPage`, `centerPage`), `scripts/fetch_genrank.mjs`(주간 갱신·캐시), `scripts/audit_answers.mjs`, `data/genrank-cache/2026-52.json` |
-| ⑧ 안정성 | 4종 오류 문구, “AI 자료 다시 불러오기”, 키 노출 0 · API 수집 `warnings` 0 | `src/app.js`(reload), `tests/verify.mjs`(키 정규식 포함 122개 검증), `.github/workflows/update-genrank.yml` |
-| ⑨ 확산: 써 본 사람 | GitHub 공개 저장소(예정) | 배포·공개는 단희님 확인 뒤. 스타·포크 조작 없음 |
-| ⑩ 확산: 알린 글·영상 | YouTube 시연 영상 + 소개 글 ≤3 | `DEMO_SCRIPT.md`; 소개 글 후보: 네이버 블로그 `hohee1746` · X `@hohee3545` · 인스타 `@da_spring34` |
+| ① 독창성 | “검진센터 전화 전 30초 방어 수검표” 첫 화면, 도장 옆 AI 48답 경고·GenRank.com 링크, 사람마다 다른 결과 | `src/ai-alerts.js`, `src/engine.js` `computeCheckup`, `src/render.js` `renderResult`; 154편 중 건강검진·국가검진·무료 검진·검진표·도장 작품 0편(기획 문서 대조) |
+| ② 데이터의 새 쓰임 | 도장 행마다 API 48답 경고(대장내시경 16답↔분변잠혈 0답, 수면내시경 15답 중 6답 비용 누락, 흉부 X선 50세 누락 2답, 2026년 기준 안내 2답) + 전화 문장 자동 추가 · AI 섹션: 공단 11위·17%·10/192답, 검사 대조표·전수 검수 7종 | `src/ai-alerts.js`, `data/genrank-live-snapshot.json`(API v2, `apiConnected:true`), `data/genrank-answer-audit.json`, `scripts/fetch_genrank.mjs`, `scripts/audit_answers.mjs`, `data/dictionary.json`(v2) |
+| ③ 사용자와 문제 | “검진센터 전화 전 30초” 첫 화면, 입력 → `무료 N개 · AI 주의 M건` → 즉시 행동 3개 → 첫 도장, 다시 찾아올 이유(대상 2027-11-15 마감·월 07:00 갱신 / 비대상 2028 대장암 45세 개편) | `scripts/build.mjs` `homeBody`, `src/ai-alerts.js` `revisitFor`, `src/engine.js` `icsEvents` |
+| ④ 핵심 기능 | 1999 여 → 무료 4개·AI 주의 3건 / 1987 여 → 6·2·2·AI 7건 / 상위 50%→10% 도장 / 1998 여→2028 안내 / 복사·PNG·.ics | `src/engine.js`, `src/ai-alerts.js`, `src/app.js`(`makePngBlob`, `downloadIcs`, `copyText`), `tests/verify.mjs` |
+| ⑤ 디자인과 만듦새 | 수검표·도장 한 가지 은유, 모바일 390/320 압축 흐름·아코디언, 스크린샷 4샷 + 9샷 | `src/styles.css`, `docs/phone-check.md`, `docs/screenshots/` |
+| ⑥ 검색 노출 | `/sheet/…` 252 · `/test/…` 26 · `/ai/…` 8 · `/center/…` 30 · `/week/…` 1, 하위 320페이지 5종 메타 전부 고유 | `scripts/build.mjs`(SSG, 메타·JSON-LD·sitemap·canonical, 페이지별 고유 og), `public/og/*.png`, `tests/verify.mjs` |
+| ⑦ GenRank.com 연결 | 52개 링크 검증 52/52 · 행마다 `GenRank.com Q번호 원문 ↗ · 2026-52주` · 측정 주·에디션·v7.2 · 카테고리·기관·주차 링크 · API v2 8개 경로 | `src/ai-alerts.js`, `src/render.js` `renderGenrankLinks`, `scripts/build.mjs`(`homeBody`, `questionPage`, `centerPage`, `weekPage`), `docs/genrank-link-check.json`, `dist/genrank-links.json` |
+| ⑧ 안정성 | 3초 지연·실패(role=alert+재시도)·빈 결과(role=status) 상태 UI, `<noscript>` 폴백, 4종 오류 문구, 키 노출 0, API 수집 `warnings` 0 | `src/app.js`(reload·상태 전환), `scripts/build.mjs`(`ai-live`, `ai-error`, `ai-empty`), `tests/verify.mjs`(키 정규식 포함 162개 검증), `.github/workflows/update-genrank.yml` |
+| ⑨ 확산: 써 본 사람 | GitHub 공개 저장소 `wkahd1746-cmd/genrank-muryo-dojang` · GitHub Pages 배포 | 스타·포크 조작 없음 |
+| ⑩ 확산: 알린 글·영상 | YouTube 시연 영상 `wHTH2LdVxVk` + 소개 글 ≤3 | `DEMO_SCRIPT.md`; 소개 글 후보: 네이버 블로그 `hohee1746` · X `@hohee3545` · 인스타 `@da_spring34` |
 
-## 9. 검수·한계 (자세한 것은 `/limits/`)
+## 9. 1차 AI 심사(51.5 / 80) 지적 → 개선 대응
+
+| 1차 심사 지적 (항목 점수) | 개선 내용 | 확인하는 곳 |
+|---|---|---|
+| **GenRank.com 연결 6.4** — “확인된 유효 링크 0개” · “개별 데이터 옆 링크 없음” | 모든 GenRank.com 링크 52개를 실측 검증(52/52). 검진표 행·AI 대조표·원문 검수표·기관 순위·질문 카드 **행마다** `data-genrank-link` 링크와 측정 주 표기 추가. 링크 목록 `genrank-links.json`, 검증 기록 `docs/genrank-link-check.json`. 주간 cron(`0 22 * * 0` UTC = 월 07:00 KST)을 README·`/about/`에 명시 | 홈 첫 행, `#acc-rank`, `#acc-tests`, `#acc-q`, `/about/` |
+| **데이터의 새 쓰임 5.2 · 독창성 3.3** — “무료 도장은 규칙 계산, API는 순위에만” · “대조 결과가 약함” | `src/ai-alerts.js`가 API v2 48답 검수·집계를 **검진표 행마다 경고 배지·근거 숫자·GenRank 질문 링크**로 결합. 전화 문장에 AI 누락 항목 확인 질문 자동 추가. “검진센터 전화 전 30초 방어 수검표”로 포지셔닝(첫 화면·title·OG) | `src/ai-alerts.js`, `src/render.js`, `scripts/build.mjs` `homeBody` |
+| **사용자와 문제 5.8** — “입력 뒤 설명·순위가 길게 이어짐” | 390×844 첫 화면: 입력 → `무료 N개 · AI 주의 M건` → 즉시 행동 3개 → 첫 도장. 긴 해설·순위표·검수표·질문 카드·사전은 아코디언. 재방문 훅(대상: 2027-11-15 마감·매주 월 07:00 갱신 / 비대상: 2028 알림·대장암 45세 개편) | `docs/screenshots/home-mobile-390.png`, `ai-alert-mobile-390.png` |
+| **디자인과 만듦새 5.3** — “휴대전화 화면 자료 없음” | 종이 수검표·고무도장 유지 + 모바일 간격·타이포·버튼 44px 다듬기. Playwright 실측·스크린샷 갱신(390×844·320×844·1440×900, 가로 넘침 0px·콘솔 오류 0건) | `docs/screenshots/`, `docs/phone-check.md` |
+| **안정성 7.0** — “API 경로 목록 미확인” · “빈 결과·지연·오류 화면 없음” | 호출 API 8개 + `/history` 전수 목록(메서드·전체 경로). `#reload-status`(3초 지연)·`#ai-error`(`role="alert"`·재시도)·`#ai-empty`(`role="status"`) 실제 DOM + `<noscript>` 폴백. 실제 fetch 지연·실패·빈 응답으로 Playwright 검증 | `README §5.1·§5.3`, `src/app.js`, `/about/`, `/limits/` |
+| **검색 노출 9.0** — “페이지별 설정·별도 주소 확인 안 됨” | 하위 320개 페이지 전부 고유 `title`·`description`·`og:title`·`og:image`·`canonical` + og 파일 실재를 검증. 정적 라우트와 sitemap 320개 주소를 README에 정리 | `tests/verify.mjs` 메타 고유성 검사, `README §6` |
+
+## 10. 검수·한계 (자세한 것은 `/limits/`)
 
 - 2027년 안내문 발송 전이라 **2026년 공개 기준 + 2027년 시행 개편**으로 계산했습니다.
 - **직업 구분(비사무직 매년 / 고위험 직종 흉부 X선)**을 묻지 않아 도장에 반영하지 않았습니다.
@@ -237,29 +314,28 @@ genrank-free-stamp/
 - **검수에서 확인된 한계**: (1) 흉부 X선을 50세 기준 없이 기본 국가검진이라 말한 답 2/48(Q2 직장인) — 2027년 50세 이상 변경을 말한 답은 0/48. (2) 2026년(짝수년도) 기준으로 출생연도를 안내한 답 2/48 — 2027년 홀수년도 안내 0/48. (3) 수면내시경을 말한 15답 중 6답(‘수면 내시경’ 질문은 4/6)은 비용 별도·비급여를 말하지 않음. (4) 대장내시경을 말한 16답 중 분변잠혈검사(1차 무료)를 말한 답 0/48. (5) 기관 이름 263회 중 공공은 9회(3.4%), 공공 이름을 부른 답 8/48. (6) 국가검진·공단·출생연도를 한 번도 말하지 않은 답 24/48. (7) 기관 없이 지역만 되물은 답 4/48.
 - **질문별 상위 10곳의 점수·95% CI와 9주 순위 추이, 인용 출처 상위 10곳**은 API v2에 같은 필드가 없어 공개 페이지 값을 유지했습니다. 순위 50곳·질문 8개·패널 가중치·4주 언급 표·원문 답변은 API 값입니다.
 
-## 10. AI 도구 공개
+## 11. AI 도구 공개
 
 - **기획·결정·검수·제출**: 참가자 본인(단희님).
 - **코드 초안·데이터 정리·문구 초안**: AI 어시스턴트 **도비**(Pickle의 개인 AI 어시스턴트). 공모전 제출 설명과 시연 영상 설명란에는 같은 내용을 적습니다.
 - **데이터**: GenRank.com 공개 페이지(및 연결 시 API v2), 국민건강보험공단·보건복지부·질병관리청·국립암센터·대한민국 정책브리핑 공개 자료, Google Fonts(OFL). 코드·규칙·출처는 전부 이 저장소에 공개합니다.
 - 외부 데이터 수집: 1차는 `web_fetch`로 공개 페이지만 읽었고(사이트 약관·robots 허용 범위), API 연결 뒤에는 공식 API v2만 사용합니다. 지수 전체 재배포 없음.
 
-## 11. 배포·제출 전 할 일
+## 12. 배포·제출 전 할 일
 
 - [x] **GenRank 공모전 등록** — 참가 번호 `0622`, 휴대전화 문자 인증 완료, 개발 트랙 API 키 발급(분 30/일 1,000/월 10,000) → 비밀 금고 `GENRANK_API_KEY`.
 - [x] **API v2 연결·원문 48답 전수 검수** — 2026-12-24 수집(`warnings` 0), `data/genrank-live-snapshot.json`·`data/genrank-answer-audit.json`·`data/genrank-cache/2026-52.json` 커밋.
-- [x] **검증** — 빌드(HTML 321개) + `node tests/verify.mjs` 122개 통과 + 키 노출 0 + Playwright 390/320/1440 가로 넘침 0·콘솔 오류 0.
-- [ ] **단희님 확인** — 이 README와 화면(로컬) 확인, 작품 이름·문구 확정.
-- [ ] **GitHub 저장소** — `github.com/wkahd1746-cmd/genrank-muryo-dojang` 공개로 만들고 이 폴더를 push. API 키는 올리지 않음.
-- [ ] **Pages 설정** — Settings → Pages → Source: **GitHub Actions**. (또는 `workflow_dispatch`로 첫 실행)
-- [ ] **Secret** — Settings → Secrets and variables → Actions → `GENRANK_API_KEY`. (선택: Variables `SITE_URL`)
-- [ ] **주간 수집 1회 수동 실행** — `warnings` 0, 첫 화면 “AI가 말한 검사”·순위 표 확인.
-- [ ] **시연 영상** — [DEMO_SCRIPT.md](DEMO_SCRIPT.md)대로 80~100초 녹화·편집 → YouTube 공개. 설명란에 `출처: GenRank.com`, 질문 링크.
-- [ ] **소개 글** 최대 3개(블로그·X·인스타) — GenRank.com과 API가 나오게. 스타·조회수 조작 금지.
-- [ ] **제출** — 배포 URL · 공개 저장소 **커밋 URL** · 시연 영상 URL · 작품 이름·설명(AI 도구·범위 포함) · 소개 글 주소. 제출 직전 **개발 트랙 통과 목록을 다시 읽어** 새 통과작과 겹침이 없는지 재대조(기획 문서 5.4 테마 목록 기준).
+- [x] **GitHub 공개 저장소** — `github.com/wkahd1746-cmd/genrank-muryo-dojang` 공개, `main` 푸시 완료(API 키는 저장소에 없음).
+- [x] **GitHub Pages 배포** — Actions 배포 완료, 라이브 `https://wkahd1746-cmd.github.io/genrank-muryo-dojang/` HTTP 200.
+- [x] **시연 영상** — YouTube 공개 `https://youtube.com/shorts/wHTH2LdVxVk` (유지, 재업로드 없음).
+- [x] **1차 공모전 제출** — 참가번호 `0622` 제출 완료 → 1차 AI 심사 `51.5 / 80` 예선 통과, 공개됨.
+- [x] **검증** — 빌드(HTML 321개) + `node tests/verify.mjs` 162개 통과 + 키 노출 0 + GenRank 링크 52/52 HTTP 검증 + Playwright 390/320/1440 가로 넘침 0·콘솔 오류 0.
+- [x] **1차 심사 개선판** — 6개 감점 항목 반영(위 §9), 변경 내역 문서 `documents/GenRank_개발트랙/05_1차심사_개선판_변경내역.md`.
+- [ ] **단희님 확인 뒤 재제출** — GenRank 개발 트랙 “수정해서 다시 제출”(오늘 재심사 1회, 마감 2027-01-11 23:59). 제출 전 **개발 트랙 통과 목록을 다시 읽어** 새 통과작과 겹침이 없는지 재대조.
 - [ ] **주간 자동화** — 매주 월요일 07:00 KST Actions 실행 후 live 스냅샷·검수표·캐시 자동 커밋 확인.
+- [ ] **소개 글** 최대 3개(블로그·X·인스타) — GenRank.com과 API가 나오게. 스타·조회수 조작 금지.
 
-## 12. 출처
+## 13. 출처
 
 - GenRank.com: [건강검진센터 카테고리](https://www.genrank.com/ko-kr/c/services-health-checkup) · [2026-52 주차](https://www.genrank.com/ko-kr/w/2026-52/c/services-health-checkup) · 질문 8개(`/ko-kr/q/{slug}`) · [API v2 문서](https://www.genrank.com/api/v2/docs.md) · [공모전](https://www.genrank.com/ko-kr/contest)
 - 국가검진 검증 추가: [정책브리핑 제5차 암관리종합계획(2026-02-25) — 대장암 45세 내시경 2028년 목표](https://www.korea.kr/news/policyNewsView.do?newsId=148959950) (원문 답변의 해당 예고가 사실인지 대조)

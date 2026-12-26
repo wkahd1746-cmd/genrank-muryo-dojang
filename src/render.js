@@ -49,16 +49,76 @@ function rowHint(entry, result) {
   return '';
 }
 
+// GenRank.com 세부 페이지 링크(질문·측정 주) + 측정 주 표기
+export function renderGenrankLinks(alert, week) {
+  const links = (alert?.links || []).filter((l) => l && l.href);
+  if (!links.length) return '';
+  const one = (l) => `<a class="gr-ref" data-genrank-link="${esc(l.kind || 'question')}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label || 'GenRank.com')}${l.kind === 'week' ? '' : ' 원문'} <span aria-hidden="true">↗</span></a>`;
+  const allWeek = links.every((l) => l.kind === 'week');
+  let body;
+  if (links.length === 1) {
+    const l = links[0];
+    body = `<span class="gr-src">GenRank.com</span> ${one(l)}`;
+  } else {
+    body = `<span class="gr-src">GenRank.com</span> ${links.map(one).join('<span class="gr-sep" aria-hidden="true">·</span>')}`;
+  }
+  return `<span class="gr-links">${body}${allWeek ? '' : ` <span class="gr-week">${esc(week || '')}주</span>`}</span>`;
+}
+
+function renderRowAi(alert, week) {
+  if (!alert) return '';
+  const links = renderGenrankLinks(alert, week);
+  return `
+            <p class="row-ai" data-ai-alert="1" data-tone="${esc(alert.tone || 'warn')}">
+              <span class="ai-tag">${esc(alert.tag || 'AI 주의')}</span>
+              <span class="ai-short">${esc(alert.short)}</span>
+              ${links}
+            </p>`;
+}
+
+function quickActionsHtml() {
+  return `
+      <div class="quick-actions" role="group" aria-label="지금 바로 할 일">
+        <button class="qa-btn qa-solid" type="button" data-action="copy">전화 문장 복사</button>
+        <button class="qa-btn" type="button" data-action="png">검진표 PNG</button>
+        <button class="qa-btn" type="button" data-action="ics">캘린더 .ics</button>
+      </div>`;
+}
+
+function revisitHtml(revisit) {
+  if (!revisit) return '';
+  return `
+    <aside class="revisit" aria-label="다시 찾아올 때">
+      <p class="revisit-k">다시 찾아올 때</p>
+      <p class="revisit-h">${esc(revisit.heading)}</p>
+      <ul>${(revisit.lines || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+    </aside>`;
+}
+
 export function renderResult(result, opts = {}) {
   const prefix = opts.prefix || '';
   const interactive = opts.interactive !== false;
   const p = result.profile;
   const counts = result.counts;
+  const ai = result.ai || null;
+  const aiEnabled = Boolean(ai && ai.enabled);
+  const aiWeek = aiEnabled ? ai.week : '';
 
   const countBits = [`<strong>무료 도장 ${counts.free}개</strong>`];
   if (counts.conditional) countBits.push(`조건부 무료 ${counts.conditional}개`);
   if (counts.partial) countBits.push(`10% 부담 ${counts.partial}개`);
   if (counts.check) countBits.push(`확인 필요 ${counts.check}개`);
+  let countHtml = countBits.join(' <span class="dot">·</span> ');
+  if (aiEnabled) countHtml += ` <span class="dot">·</span> <span class="ai-total" data-ai-count="${ai.count}">AI 주의 ${ai.count}건</span>`;
+
+  const statusAlertsHtml = aiEnabled && Array.isArray(ai.statusAlerts)
+    ? ai.statusAlerts.map((a) => `
+      <p class="status-ai" data-ai-alert="1" data-tone="${esc(a.tone || 'warn')}" title="${esc(a.detail || a.short)}">
+        <span class="ai-tag">${esc(a.tag || 'AI 주의')}</span>
+        <span class="ai-short">${esc(a.short)}</span>
+        ${renderGenrankLinks(a, aiWeek)}
+      </p>`).join('')
+    : '';
 
   let listHtml = '';
   if (result.items.length === 0) {
@@ -86,13 +146,15 @@ export function renderResult(result, opts = {}) {
       const { item, status } = entry;
       const hint = rowHint(entry, result);
       const meta = `${item.ageRule} · ${item.sheetTest || item.test}`;
+      const alert = entry.ai || (aiEnabled ? ai.byRule?.[item.slug] : null);
+      const aiHtml = renderRowAi(alert, aiWeek);
       return `
-        <li class="stamp-row" data-status="${status}">
+        <li class="stamp-row" data-status="${status}" data-slug="${esc(item.slug)}">
           <span class="row-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
           <div class="row-main">
             <h3 class="row-name"><a href="${prefix}test/${encodeURIComponent(item.slug)}/">${esc(item.name)}</a></h3>
             <p class="row-meta">${esc(meta)}</p>
-            ${hint ? `<p class="row-hint">${esc(hint)}</p>` : ''}
+            ${hint ? `<p class="row-hint">${esc(hint)}</p>` : ''}${aiHtml}
           </div>
           <span class="stamp stamp--${status}${opts.animate ? ' is-anim' : ''}" style="--i:${i}" role="img" aria-label="${esc(STAMP_ARIA[status])}">${STAMP_TEXT[status]}</span>
         </li>`;
@@ -100,7 +162,7 @@ export function renderResult(result, opts = {}) {
   }
 
   const notes = result.notes.length
-    ? `<ul class="notes">${result.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
+    ? `<details class="more-notes"><summary>확인할 점 ${result.notes.length}가지 펼치기 <span>흉부 X선 50세 이상·본인부담 기준 등</span></summary><ul class="notes">${result.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>`
     : '';
 
   let tweaks = '';
@@ -147,10 +209,13 @@ export function renderResult(result, opts = {}) {
     <div class="result-top">
       <p class="result-profile">${esc(result.profileText)}</p>
       <p class="result-status">${esc(result.statusHeadline)}</p>
-      <p class="result-count">${countBits.join(' <span class="dot">·</span> ')}</p>
+      <p class="result-count">${countHtml}</p>
+      ${statusAlertsHtml}
     </div>
+    ${interactive ? quickActionsHtml() : ''}
     ${listHtml}
-    ${notes}
     ${tweaks}
+    ${notes}
+    ${revisitHtml(ai?.revisit)}
   `;
 }

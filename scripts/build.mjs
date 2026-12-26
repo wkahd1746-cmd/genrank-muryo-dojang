@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeCheckup, normalizeProfile, sexLabel, aidLabel, profileKey } from '../src/engine.js';
-import { renderResult, esc, STAMP_TEXT } from '../src/render.js';
+import { renderResult, renderGenrankLinks, esc, STAMP_TEXT } from '../src/render.js';
+import { createAiContext, attachAi } from '../src/ai-alerts.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -23,6 +24,12 @@ const snapshot = fs.existsSync(livePath) ? JSON.parse(fs.readFileSync(livePath, 
 const fetchFailed = fs.existsSync(path.join(ROOT, 'data/fetch-failed.json'));
 const auditPath = path.join(ROOT, 'data/genrank-answer-audit.json');
 const answerAudit = fs.existsSync(auditPath) ? JSON.parse(fs.readFileSync(auditPath, 'utf8')) : null;
+
+const aiCtx = createAiContext(snapshot, answerAudit);
+const withAi = (result) => attachAi(result, aiCtx);
+const qBySlug = new Map(snapshot.questions.map((q, i) => [q.slug, { ...q, no: i + 1 }]));
+const qUrlOf = (slug) => qBySlug.get(slug)?.url || '';
+const entityUrlByName = new Map(snapshot.category.ranking.map((c) => [c.name, c.entityUrl]));
 
 const SITE_NAME = '무료 도장';
 const SOURCE_LINE = '출처: GenRank.com';
@@ -201,7 +208,7 @@ function renderAuditHtml() {
     const pool = a.rows.filter((r) => r.flags.includes(defFlag));
     const withoutAsk = pool.filter((r) => !r.flags.includes('no-entity'));
     const ex = (withoutAsk.length ? withoutAsk : pool).slice(0, 2);
-    const exHtml = ex.map((r) => `<li><span class="audit-src">Q${r.q} · ${esc(r.modelLabel)}</span>${r.quote ? `<q>${esc(r.quote)}</q>` : ''}</li>`).join('');
+    const exHtml = ex.map((r) => `<li><span class="audit-src">Q${r.q} · ${esc(r.modelLabel)} <a class="gr-ref" data-genrank-link="question" href="${esc(qUrlOf(r.qslug))}" target="_blank" rel="noopener">GenRank.com Q${r.q} 원문 ↗</a></span>${r.quote ? `<q>${esc(r.quote)}</q>` : ''}</li>`).join('');
     return `<li class="audit-issue audit-issue--${esc(is.severity)}">
       <div class="audit-issue-head"><span class="audit-sev">${esc(is.severityLabel)}</span><strong>${esc(is.title)}</strong><span class="audit-count">${is.count} / ${is.of}답</span></div>
       <p>${esc(is.basis)}</p>
@@ -214,14 +221,15 @@ function renderAuditHtml() {
     const tests = r.tests.length ? esc(r.tests.slice(0, 4).join(', ')) + (r.tests.length > 4 ? ` 외 ${r.tests.length - 4}` : '') : '—';
     const flags = r.flags.length ? esc(r.flags.map((f) => flagLabel[f] || f).join(' · ')) : '—';
     const verdict = r.verdict === 'issue' ? '<span class="vchip vchip--issue">어긋남</span>' : r.verdict === 'note' ? '<span class="vchip vchip--note">참고</span>' : '<span class="vchip">통과</span>';
-    return `<li class="audit-row audit-row--${esc(r.verdict)}">
-      <div class="audit-row-head"><span class="audit-q">Q${r.q}</span><strong>${esc(r.modelLabel)}</strong><span class="audit-meta">${r.chars}자 · 기관 ${r.entities}곳</span>${verdict}</div>
-      <div class="audit-row-body"><span><b>검사</b>${tests}</span><span><b>표시</b>${flags}</span></div>
+    const q = qBySlug.get(r.qslug);
+    return `<li class="audit-row audit-row--${esc(r.verdict)}" data-q="${r.q}">
+      <div class="audit-row-head"><a class="audit-q" href="./ai/${r.qslug}/">Q${r.q}</a><strong>${esc(r.modelLabel)}</strong><span class="audit-meta">${r.chars}자 · 기관 ${r.entities}곳</span>${verdict}</div>
+      <div class="audit-row-body"><span><b>검사</b>${tests}</span><span><b>표시</b>${flags}</span><span class="audit-row-gr"><b>원문</b><a class="gr-ref" data-genrank-link="question" href="${esc(q ? q.url : snapshot.category.weekUrl)}" target="_blank" rel="noopener">GenRank.com Q${r.q} 원문 ↗</a><span class="gr-week">${esc(snapshot.week)}주</span></span></div>
     </li>`;
   }).join('');
   return `<div class="audit" id="audit">
     <h3>원문 답변 검수 — ${t.answers}답 전수 대조</h3>
-    <p class="audit-lead">GenRank.com API v2 <code>/questions/results</code>로 받은 ${esc(a.week)}주 원문 ${t.answers}답(질문 ${t.questions}개 × AI ${t.models}곳)을 2027 국가검진 규칙과 하나씩 대조했습니다. 글자 수 ${t.charsMin}~${t.charsMax}자(중간값 ${t.charsMedian}자), 기관 이름 ${t.entityMentions}회·서로 다른 이름 ${t.entityDistinct}곳. 판정 규칙은 <code>scripts/audit_answers.mjs</code>, 결과 전체는 <code>data/genrank-answer-audit.json</code>에 있습니다.</p>
+    <p class="audit-lead">GenRank.com API v2 <code>/questions/results</code>로 받은 ${esc(a.week)}주 원문 ${t.answers}답(질문 ${t.questions}개 × AI ${t.models}곳)을 2027 국가검진 규칙과 하나씩 대조했습니다. 글자 수 ${t.charsMin}~${t.charsMax}자(중간값 ${t.charsMedian}자), 기관 이름 ${t.entityMentions}회·서로 다른 이름 ${t.entityDistinct}곳. 판정 규칙은 <code>scripts/audit_answers.mjs</code>, 결과 전체는 <code>data/genrank-answer-audit.json</code>에 있습니다. 각 행의 <strong>GenRank.com Q번호 원문</strong>을 누르면 그 답이 나온 질문 페이지로 갑니다.</p>
     <div class="audit-checks">${checks}</div>
     <h4 class="audit-h">검증된 어긋남·빠진 내용</h4>
     <ol class="audit-issues">${issues}</ol>
@@ -236,9 +244,15 @@ function renderAuditHtml() {
 function renderTestMentionsHtml() {
   const tm = snapshot.testMentions;
   if (snapshot.apiConnected && tm && Array.isArray(tm.rows) && tm.rows.length) {
-    const rows = tm.rows.slice(0, 14).map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.kindLabel || r.kind || '')}</td><td class="num">${r.answers} / ${tm.totalAnswers}</td></tr>`).join('');
+    const rows = tm.rows.slice(0, 14).map((r) => {
+      const q = r.example?.question ? qBySlug.get(r.example.question) : null;
+      const gr = q
+        ? `<a class="gr-ref" data-genrank-link="question" href="${esc(q.url)}" target="_blank" rel="noopener" title="${esc(q.text)}">GenRank.com Q${q.no} ↗</a>`
+        : `<a class="gr-ref" data-genrank-link="week" href="${esc(snapshot.category.weekUrl)}" target="_blank" rel="noopener">GenRank.com ${esc(snapshot.week)}주차 ↗</a>`;
+      return `<tr data-test="${esc(r.id)}"><td>${esc(r.name)}</td><td>${esc(r.kindLabel || r.kind || '')}</td><td class="num">${r.answers} / ${tm.totalAnswers}</td><td class="gr-col">${gr}</td></tr>`;
+    }).join('');
     const more = tm.rows.length > 14 ? `<p class="table-note">위 14종 외 ${tm.rows.length - 14}종은 <code>data/genrank-live-snapshot.json</code>의 <code>testMentions.rows</code>에 있습니다.</p>` : '';
-    const zero = Array.isArray(tm.zeroTests) && tm.zeroTests.length ? `<p class="table-note">원문에서 한 번도 나오지 않은 사전 항목 ${tm.zeroTests.length}종: ${esc(tm.zeroTests.join(', '))}</p>` : '';
+    const zero = Array.isArray(tm.zeroTests) && tm.zeroTests.length ? `<p class="table-note">원문에서 한 번도 나오지 않은 사전 항목 ${tm.zeroTests.length}종: ${esc(tm.zeroTests.join(', '))} — <a class="gr-ref" data-genrank-link="week" href="${esc(snapshot.category.weekUrl)}" target="_blank" rel="noopener">GenRank.com ${esc(snapshot.week)}주차 원문 ↗</a></p>` : '';
     return `<div class="pending">
       <div class="pending-seal">API 연결됨</div>
       <div>
@@ -246,7 +260,7 @@ function renderTestMentionsHtml() {
         <h3>AI가 말한 검사 vs 국가 무료 항목</h3>
         <p>${esc(tm.summary || `질문 ${tm.questionCount}개 · 답변 ${tm.totalAnswers}개에서 검사 이름을 뽑았습니다.`)}</p>
         <table class="ledger mention-table testmention-table">
-          <thead><tr><th>검사 이름</th><th>국가검진 대조</th><th class="num">말한 답변</th></tr></thead>
+          <thead><tr><th>검사 이름</th><th>국가검진 대조</th><th class="num">말한 답변</th><th class="gr-col">근거 질문</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
         ${more}
@@ -272,11 +286,20 @@ function renderTestMentionsHtml() {
 function homeBody() {
   const root = './';
   const cat = snapshot.category;
+  const week = snapshot.week;
+  const tm = snapshot.testMentions || null;
+  const tmRow = (id) => (tm && Array.isArray(tm.rows) ? tm.rows.find((r) => r.id === id) : null);
+  const colonN = tmRow('대장내시경')?.answers ?? 0;
+  const fitN = tm && Array.isArray(tm.zeroTests) && tm.zeroTests.includes('분변잠혈검사') ? 0 : tmRow('분변잠혈')?.answers ?? 0;
+  const sleepIssue = answerAudit?.issues?.find((i) => i.id === 'sleep-cost');
+
   const rankRows = cat.ranking.slice(0, 11).map((c) => {
-    const href = centerPaths.has(centerSlug(c.entityUrl)) ? `${root}center/${encodeURIComponent(centerSlug(c.entityUrl))}/` : null;
+    const slug = centerSlug(c.entityUrl);
+    const href = centerPaths.has(slug) ? `${root}center/${encodeURIComponent(slug)}/` : null;
     const name = href ? `<a href="${href}">${esc(c.name)}</a>` : esc(c.name);
     const cls = c.rank === 11 ? ' class="is-nhis"' : c.rank <= 3 ? ' class="is-top3"' : '';
-    return `<tr${cls}><td class="rk">${c.rank}</td><td>${name}</td><td class="num">${f1(c.score)}</td></tr>`;
+    const gr = `<a class="gr-ref" data-genrank-link="entity" href="${esc(c.entityUrl)}" target="_blank" rel="noopener" aria-label="GenRank.com ${esc(c.name)} 기관 페이지">기관 페이지 ↗</a>`;
+    return `<tr${cls}><td class="rk">${c.rank}</td><td>${name}</td><td class="num">${f1(c.score)}</td><td class="gr-col">${gr}</td></tr>`;
   }).join('');
 
   const nhisRow = cat.mentionCounts.rows.find((r) => r.rank === 11);
@@ -286,14 +309,21 @@ function homeBody() {
   const totalAnswers = denom * snapshot.panel.length;
 
   const qItems = snapshot.questions.map((q, i) => {
-    const top3 = q.top.slice(0, 3).map((t) => `${t.rank}. ${esc(t.name)} <span class="num">(${f1(t.score)})</span>`).join(' · ');
-    return `<li class="q-row">
-      <span class="q-no" aria-hidden="true">Q${i + 1}</span>
+    const qNo = i + 1;
+    const top3 = q.top.slice(0, 3).map((t) => {
+      const ent = entityUrlByName.get(t.name);
+      const nm = ent
+        ? `<a class="gr-name" data-genrank-link="entity" href="${esc(ent)}" target="_blank" rel="noopener" title="GenRank.com ${esc(t.name)} 기관 페이지">${esc(t.name)}</a>`
+        : esc(t.name);
+      return `${t.rank}. ${nm} <span class="num">(${f1(t.score)})</span>`;
+    }).join(' · ');
+    return `<li class="q-row" data-q="${qNo}">
+      <span class="q-no" aria-hidden="true">Q${qNo}</span>
       <div class="q-main">
         <h4 class="q-title"><a href="${root}ai/${q.slug}/">${esc(q.text)}</a></h4>
         <p class="q-meta">질문 점수 ${q.score} · 이름이 나온 브랜드 ${q.brandsCount}곳 · ${esc(snapshot.week)}주</p>
         <p class="q-top">${top3}</p>
-        <p class="q-links"><a href="${root}ai/${q.slug}/">이 질문의 AI 답변 이름 보기</a><span>·</span><a href="${q.url}" target="_blank" rel="noopener">GenRank.com 질문 페이지 ↗</a></p>
+        <p class="q-links"><a href="${root}ai/${q.slug}/">이 질문의 AI 답변 이름 보기</a><span>·</span><a class="gr-ref" data-genrank-link="question" href="${q.url}" target="_blank" rel="noopener">GenRank.com 질문 Q${qNo} 원문 ↗</a></p>
       </div>
     </li>`;
   }).join('');
@@ -308,16 +338,19 @@ function homeBody() {
     </div>`;
   }).join('');
 
-  const defaultResult = computeCheckup(rules, { birthYear: 1999, sex: 'f', aid: 'h', low50: 'unknown' });
+  const defaultResult = withAi(computeCheckup(rules, { birthYear: 1999, sex: 'f', aid: 'h', low50: 'unknown' }));
+  const trapLine = tm && colonN
+    ? `AI 48답은 대장내시경을 ${colonN}번 말하면서 무료 1차 분변잠혈검사는 ${fitN}번 말했습니다${sleepIssue ? `(${sleepIssue.of}답 중 ${sleepIssue.count}답은 수면내시경 비용 별도도 빠뜨림)` : ''}.`
+    : 'GenRank.com AI 48답이 빠뜨린 무료 항목과 비급여 함정을 행마다 경고합니다.';
 
   const body = `
 <section class="hero" aria-labelledby="page-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="overline">2027년 국가건강검진 · 무료 항목 확인표</p>
+      <p class="overline">2027년 국가건강검진 · 검진센터 전화 전 30초 방어 수검표</p>
       <h1 id="page-title">무료 도장</h1>
-      <p class="lead">AI가 추천한 검진 중, 국가가 돈을 안 받고 해 주는 검사만 도장이 찍힙니다.</p>
-      <p class="moment">검진센터에 전화하기 전 밤, “종합검진 50만 원”이라는 말에 지갑이 걱정될 때. 출생연도와 성별만 넣고 내 2027년 검진표를 받아 가세요.</p>
+      <p class="lead">검진센터 전화 전 30초, AI가 놓친 무료 항목과 비급여 함정을 막는 2027 국가건강검진 수검표.</p>
+      <p class="moment">${esc(trapLine)} 출생연도·성별·보험 3가지만 넣으면 내가 받을 무료 검사에 도장이 찍히고, 도장 옆마다 그 경고와 GenRank.com 원문 링크가 붙습니다.</p>
       <dl class="legend" aria-label="도장 읽는 법">
         <div><dt><span class="stamp-mini stamp-free">무료</span></dt><dd>국가가 전액 부담 — 본인부담 없음</dd></div>
         <div><dt><span class="stamp-mini stamp-cond">무료*</span></dt><dd>건보료 하위 50%·의료급여면 무료, 상위 50%는 10%</dd></div>
@@ -351,7 +384,7 @@ function homeBody() {
               <button type="button" data-aid="m" aria-pressed="false">의료급여</button>
             </div>
           </div>
-          <p id="year-help" style="grid-column:1/-1;margin:0;font-size:11.5px;color:var(--ink-faint);">출생연도 4자리만 넣으면 2027년 대상 여부와 항목이 바로 바뀝니다. 개인별 대상은 공단 조회로 확인하세요.</p>
+          <p id="year-help" class="year-help">출생연도 4자리만 넣으면 2027년 대상 여부와 항목이 바로 바뀝니다. 개인별 대상은 공단 조회로 확인하세요.</p>
         </fieldset>
         <div id="sheet-result" aria-live="polite">
           ${renderResult(defaultResult, { prefix: root, interactive: true, animate: false })}
@@ -367,7 +400,7 @@ function homeBody() {
         <div><dt><span class="stamp-mini stamp-part">10%</span></dt><dd>건보료 상위 50% — 검사비 10% 부담</dd></div>
         <div><dt><span class="stamp-mini stamp-check">확인</span></dt><dd>고위험군 여부·공단 지정 연도라서 조회 필요</dd></div>
       </dl>
-      <noscript><p style="font-size:13px;color:var(--ink-soft);margin-top:10px;">자바스크립트를 켜면 출생연도·성별·보험에 맞춰 검진표가 바로 바뀝니다. 지금 화면은 1999년생 여성·건강보험 기준입니다. 다른 조건은 <a href="sheet/1999-f-h/">연도별 검진표 페이지</a>에서 볼 수 있어요.</p></noscript>
+      <noscript><p class="nojs-note">자바스크립트를 켜면 출생연도·성별·보험에 맞춰 검진표와 AI 48답 경고가 바로 바뀝니다. 지금 화면은 1999년생 여성·건강보험 기준이고, 스크립트를 켜지 않거나 AI 자료를 불러오지 못해도 이 정적 검진표는 그대로 볼 수 있어요. 다른 조건은 <a href="sheet/1999-f-h/">연도별 검진표 페이지</a>에서 볼 수 있어요.</p></noscript>
     </div>
   </div>
 </section>
@@ -377,8 +410,8 @@ function homeBody() {
     <header class="sec-head">
       <p class="overline">GenRank.com · 측정 주 ${esc(snapshot.week)} · ${esc(snapshot.edition)} 에디션 · 방법론 ${esc(snapshot.methodology)}</p>
       <h2 id="ai-title">AI 6곳이 “건강검진센터”를 물으면</h2>
-      ${fetchFailed ? `<p class="build-notice" role="status">이번 주 GenRank.com 측정을 아직 받지 못했어요. 마지막으로 받은 ${esc(snapshot.week)}주(${esc(snapshot.edition)} 에디션) 자료를 보여 드리고 있습니다. 다음 주 월요일 07:00에 다시 시도합니다.</p>` : ''}
-      <p class="sec-lead">건강검진센터 카테고리 질문 ${cat.questionsCount}개에 AI ${snapshot.panel.length}곳이 이번 주에 실제로 준 답을 GenRank.com이 모은 결과예요. <strong>진료 품질 순위가 아니라 AI 답변에 이름이 나온 순위</strong>입니다.</p>
+      ${fetchFailed ? `<p class="build-notice" role="status">이번 주 GenRank.com 측정을 아직 받지 못했어요. 마지막으로 받은 ${esc(snapshot.week)}주(${esc(snapshot.edition)} 에디션) 자료를 보여 드리고 있습니다. 다음 주 월요일 07:00 KST에 다시 시도합니다.</p>` : ''}
+      <p class="sec-lead">건강검진센터 카테고리 질문 ${cat.questionsCount}개에 AI ${snapshot.panel.length}곳이 이번 주에 실제로 준 답을 GenRank.com이 모은 결과예요. <strong>진료 품질 순위가 아니라 AI 답변에 이름이 나온 순위</strong>입니다. 아래 표는 기본 접힘 — 요약만 보고, 필요할 때 펼쳐 보세요.</p>
     </header>
     <div class="stat-row" role="list">
       <div class="stat" role="listitem"><span class="stat-k">${snapshot.highlights.nhisRank}위</span><span class="stat-v">국민건강보험공단</span><span class="stat-n">${f1(snapshot.highlights.nhisScore)}점 · 1위의 ${snapshot.highlights.nhisToTopPercent}%</span></div>
@@ -386,42 +419,75 @@ function homeBody() {
       <div class="stat" role="listitem"><span class="stat-k">${snapshot.highlights.precisionQuestions.length} / ${cat.questionsCount}</span><span class="stat-v">유료 정밀검진을 묻는 질문</span><span class="stat-n">가성비 종합 · 수면 내시경 · 암 정밀 · 뇌·심장</span></div>
     </div>
     <p class="ai-para">${esc(snapshot.week)}주 건강검진센터 카테고리에서 AI가 가장 많이 부른 곳은 <strong>${esc(cat.ranking[0].name)}(${f1(cat.ranking[0].score)}점)</strong>, 2위 ${esc(cat.ranking[1].name)}(${f1(cat.ranking[1].score)}점), 3위 ${esc(cat.ranking[2].name)}(${f1(cat.ranking[2].score)}점)였어요. 상위 10곳은 대학병원 검진센터와 민간 검진재단·기관이 차지했고, <strong>국민건강보험공단은 ${snapshot.highlights.nhisRank}위(${f1(snapshot.highlights.nhisScore)}점)</strong>로 10위 밖 첫 줄에 섰습니다.</p>
-    <div class="ai-grid">
-      <div class="rank-block">
-        <h3 class="mini-h">건강검진센터 순위 · 상위 11곳 <span>${esc(snapshot.week)} · 전체 ${cat.brandsCount}곳 중</span></h3>
-        <table class="ledger">
-          <thead><tr><th class="rk">순위</th><th>기관</th><th class="num">GenRank 점수</th></tr></thead>
-          <tbody>${rankRows}</tbody>
-        </table>
-        <p class="table-note">GenRank.com 점수는 질문마다 브랜드가 받은 점수를 더한 값이에요. 높을수록 AI가 그 브랜드를 더 자주, 더 앞에서 언급했다는 뜻이고 상한이 없어 같은 카테고리 안에서만 비교해요. <a href="${cat.url}" target="_blank" rel="noopener">GenRank.com에서 전체 순위 보기 ↗</a></p>
-      </div>
-      <div class="mention-block">
-        <h3 class="mini-h">국민건강보험공단을 부른 AI 답변 <span>모델마다 ${denom}답 중</span></h3>
-        <table class="ledger ledger--compact">
-          <thead><tr><th>AI 서비스</th><th class="num">가중치</th><th class="num">언급한 답변</th></tr></thead>
-          <tbody>
-            ${mentionRows}
-            <tr class="is-sum"><td>합계</td><td class="num">100%</td><td class="num">${nhisSum} / ${totalAnswers}</td></tr>
-          </tbody>
-        </table>
-        <p class="table-note">집계 기간 ${esc(cat.mentionWindow)} · 질문 ${cat.questionsCount}개 × 4주 = 모델마다 ${denom}답.${cat.mentionCounts.stale ? ' (AI 서비스별 언급 수는 공개 페이지 2026-52 기준으로 남아 있습니다)' : ''}</p>
-        <h3 class="mini-h">8개 질문이 묻는 것</h3>
-        <ul class="q-brief">
-          <li><span>국가검진·직장검진을 묻는 질문</span><strong>2개</strong></li>
-          <li><span>종합·정밀·수면 내시경 등 유료 검진</span><strong>4개</strong></li>
-          <li><span>대학병원·지점 많은 브랜드</span><strong>2개</strong></li>
-        </ul>
-      </div>
+
+    <div class="trap-cards" role="list" aria-label="AI 48답이 빠뜨린 것">
+      ${trapLine ? `<p class="trap-lead">AI 48답이 빠뜨린 것 — 내 검진표 도장 옆에 붙은 경고의 원문</p>` : ''}
+      ${aiCtx.enabled ? ['국가-대장암검진', '국가-위암검진', '국가-흉부방사선검사']
+        .map((slug) => aiCtx.ruleAlerts[slug])
+        .filter(Boolean)
+        .map((a, i) => `<div class="trap-card" role="listitem"><span class="ai-tag">${esc(a.tag)}</span><p>${esc(a.short)}</p>${renderGenrankLinks(a, snapshot.week)}</div>`)
+        .join('') : ''}
     </div>
 
-    ${renderTestMentionsHtml()}
+    <details class="acc" id="acc-rank">
+      <summary><span class="acc-t">건강검진센터 순위 상위 11곳 · AI별 4주 언급</span><span class="acc-s">행마다 GenRank.com 기관 페이지 링크 · ${esc(snapshot.week)}주</span></summary>
+      <div class="acc-body">
+        <div class="ai-grid">
+          <div class="rank-block">
+            <h3 class="mini-h">건강검진센터 순위 · 상위 11곳 <span>${esc(snapshot.week)} · 전체 ${cat.brandsCount}곳 중</span></h3>
+            <table class="ledger">
+              <thead><tr><th class="rk">순위</th><th>기관</th><th class="num">GenRank 점수</th><th class="gr-col">GenRank.com</th></tr></thead>
+              <tbody>${rankRows}</tbody>
+            </table>
+            <p class="table-note">GenRank.com 점수는 질문마다 브랜드가 받은 점수를 더한 값이에요. 높을수록 AI가 그 브랜드를 더 자주, 더 앞에서 언급했다는 뜻이고 상한이 없어 같은 카테고리 안에서만 비교해요. <a class="gr-ref" data-genrank-link="category" href="${cat.url}" target="_blank" rel="noopener">GenRank.com에서 전체 순위 보기 ↗</a></p>
+          </div>
+          <div class="mention-block">
+            <h3 class="mini-h">국민건강보험공단을 부른 AI 답변 <span>모델마다 ${denom}답 중</span></h3>
+            <table class="ledger ledger--compact">
+              <thead><tr><th>AI 서비스</th><th class="num">가중치</th><th class="num">언급한 답변</th></tr></thead>
+              <tbody>
+                ${mentionRows}
+                <tr class="is-sum"><td>합계</td><td class="num">100%</td><td class="num">${nhisSum} / ${totalAnswers}</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">집계 기간 ${esc(cat.mentionWindow)} · 질문 ${cat.questionsCount}개 × 4주 = 모델마다 ${denom}답.${cat.mentionCounts.stale ? ' (AI 서비스별 언급 수는 공개 페이지 2026-52 기준으로 남아 있습니다)' : ''} <a class="gr-ref" data-genrank-link="category" href="${cat.url}" target="_blank" rel="noopener">GenRank.com 카테고리(4주 언급 표) ↗</a></p>
+            <h3 class="mini-h">8개 질문이 묻는 것</h3>
+            <ul class="q-brief">
+              <li><span>국가검진·직장검진을 묻는 질문</span><strong>2개</strong></li>
+              <li><span>종합·정밀·수면 내시경 등 유료 검진</span><strong>4개</strong></li>
+              <li><span>대학병원·지점 많은 브랜드</span><strong>2개</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
 
-    <h3 class="mini-h q-head">질문 ${cat.questionsCount}개와 AI가 부른 상위 3곳 <span>질문을 누르면 이번 주 AI 답변에 나온 이름을 봅니다</span></h3>
-    <ol class="q-list">${qItems}</ol>
+    <details class="acc" id="acc-tests">
+      <summary><span class="acc-t">AI가 말한 검사 ${tm ? tm.rows.length : 0}종 vs 국가 무료 항목 — 원문 ${tm ? tm.totalAnswers : 48}답</span><span class="acc-s">행마다 근거 질문 링크 · 48답 전수 검수표 포함</span></summary>
+      <div class="acc-body">${renderTestMentionsHtml()}</div>
+    </details>
+
+    <details class="acc" id="acc-q">
+      <summary><span class="acc-t">질문 ${cat.questionsCount}개와 AI가 부른 상위 3곳</span><span class="acc-s">질문마다 GenRank.com 원문 링크 · ${esc(snapshot.week)}주</span></summary>
+      <div class="acc-body"><ol class="q-list">${qItems}</ol></div>
+    </details>
+
+    <div class="ai-live" id="ai-live">
+      <div class="ai-live-head">
+        <button class="btn btn-line btn-small" id="reload-ai" type="button">GenRank AI 자료 다시 확인</button>
+        <span class="ai-live-tag">자동 갱신: 매주 월요일 07:00 KST (GitHub Actions cron <code>0 22 * * 0</code> UTC)</span>
+      </div>
+      <p class="reload-status" id="reload-status" role="status" aria-live="polite">마지막 확인: 측정 주 ${esc(snapshot.week)} · ${esc(snapshot.edition)} 에디션 · 방법론 ${esc(snapshot.methodology)} · 출처: GenRank.com</p>
+      <div class="ai-error" id="ai-error" role="alert" hidden>
+        <p>AI 답을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요. 지금 화면의 ${esc(snapshot.week)}주 자료는 그대로 볼 수 있어요.</p>
+        <button class="btn btn-line btn-small" id="retry-ai" type="button">다시 시도</button>
+      </div>
+      <div class="ai-empty" id="ai-empty" role="status" hidden>
+        아직 받은 AI 자료가 비어 있어요. 숫자를 지어내지 않고, 지금 화면의 ${esc(snapshot.week)}주 자료를 그대로 보여 드립니다.
+      </div>
+    </div>
     <div class="ai-foot">
       <p>측정 주 <strong>${esc(snapshot.week)}</strong> · ${esc(snapshot.edition)} 에디션 · 방법론 ${esc(snapshot.methodology)} · 측정 패널: ${snapshot.panel.map((p) => `${p.name} ${p.weight}%`).join(' · ')}</p>
-      ${snapshot.apiConnected ? '' : '<button class="btn btn-line btn-small" id="reload-ai" type="button">AI 자료 다시 불러오기</button>'}
-      <p class="reload-status" id="reload-status" role="status" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -431,9 +497,12 @@ function homeBody() {
     <header class="sec-head">
       <p class="overline">무료 항목 사전 · ${rules.items.length}개</p>
       <h2 id="tests-title">국가가 돈을 안 받는 검진 항목</h2>
-      <p class="sec-lead">각 항목을 누르면 대상 나이·주기·검사 방법·비용과 “병원에 물어볼 문장”을 볼 수 있어요. 2027년 1월 1일부터 흉부 X선은 50세 이상만 받습니다.</p>
+      <p class="sec-lead">각 항목을 누르면 대상 나이·주기·검사 방법·비용과 “병원에 물어볼 문장”, AI 48답에서 이 검사를 말한 횟수를 볼 수 있어요. 2027년 1월 1일부터 흉부 X선은 50세 이상만 받습니다.</p>
     </header>
-    <div class="test-groups">${groups}</div>
+    <details class="acc acc-light" id="acc-dict">
+      <summary><span class="acc-t">무료 항목 사전 ${rules.items.length}개 펼치기</span><span class="acc-s">검사별 대상·주기·비용</span></summary>
+      <div class="acc-body"><div class="test-groups">${groups}</div></div>
+    </details>
   </div>
 </section>
 
@@ -453,7 +522,7 @@ function homeBody() {
         </li>
         <li>
           <h3>전화할 문장 복사</h3>
-          <p>내 조건과 항목 이름이 들어간 문장을 그대로 복사해 전화하거나 문자로 보내세요. 화면 아래 막대의 ‘문장 복사’를 눌러도 됩니다.</p>
+          <p>내 조건과 항목 이름, AI 48답이 빠뜨린 항목을 확인하는 질문까지 들어간 문장을 그대로 복사해 전화하거나 문자로 보내세요. 검진표 위의 ‘전화 문장 복사’를 눌러도 됩니다.</p>
           <button class="btn btn-line" type="button" data-action="copy">전화 문장 복사</button>
         </li>
         <li>
@@ -469,7 +538,7 @@ function homeBody() {
       </ol>
       <aside class="ask-card" aria-labelledby="ask-title">
         <h3 id="ask-title">병원에 이렇게 물어보세요</h3>
-        <p>내 조건에 맞춰 만든 문장입니다. 아래 ‘문장 복사’를 누르면 클립보드에 들어가요.</p>
+        <p>내 조건과 AI 48답이 빠뜨린 항목을 확인하는 질문까지 넣은 문장입니다. 아래 ‘문장 복사’를 누르면 클립보드에 들어가요.</p>
         <pre id="ask-preview">${esc(defaultResult.askText)}</pre>
         <button class="btn btn-solid" type="button" data-action="copy">문장 복사</button>
         <button class="btn btn-line" type="button" data-action="link" style="margin-left:6px;">이 검진표 주소 복사</button>
@@ -489,7 +558,7 @@ function homeBody() {
         <p><strong>국가검진 기준</strong>은 국민건강보험공단·보건복지부·질병관리청이 2026년에 공개한 표와 2026년에 개정된 흉부방사선 검사 대상 변경을 2027년 달력에 적용해 계산했습니다. <strong>2027년 검진 안내문은 아직 나오지 않았어요</strong>(2026-12-24 기준). 개인별 대상·항목은 공단 ‘검진대상 조회’가 최종입니다.</p>
         <p><strong>AI가 부른 검진센터</strong>는 GenRank.com 건강검진센터 카테고리 ${esc(snapshot.week)}주(${esc(snapshot.edition)} 에디션, 방법론 ${esc(snapshot.methodology)}) 값을 ${snapshot.apiConnected ? 'API v2에서 받았습니다' : '공개 페이지에서 옮겼습니다'}. AI 답변에 이름이 나온 빈도·순서를 점수로 바꾼 것이고, 의료 품질이나 가격 순위가 아닙니다.</p>
         ${snapshot.apiConnected
-          ? `<p><strong>AI 답변 원문</strong>은 GenRank.com API v2 <code>/questions/results</code>에서 ${esc(snapshot.week)}주 질문 ${snapshot.questions.length}개·AI ${snapshot.panel.length}곳의 원문 ${snapshot.testMentions ? snapshot.testMentions.totalAnswers : 0}답을 받아 검사 이름을 세고 2027년 규칙과 대조했습니다. 질문별 상위 10곳의 점수·95% CI와 9주 추이는 API에 같은 필드가 없어 공개 페이지 값을 유지했고, 순위·질문·모델 가중치·4주 언급 수는 API 값과 일치합니다.</p>`
+          ? `<p><strong>내 검진표 도장 옆 AI 경고</strong>는 같은 API v2 <code>/questions/results</code>의 원문 ${snapshot.testMentions ? snapshot.testMentions.totalAnswers : 0}답과 <code>data/genrank-answer-audit.json</code>에서 행 단위로 계산했습니다. 질문별 상위 10곳의 점수·95% CI와 9주 추이는 API에 같은 필드가 없어 공개 페이지 값을 유지했고, 순위·질문·모델 가중치·4주 언급 수는 API 값과 일치합니다.</p>`
           : '<p><strong>아직 API 키가 없어</strong> AI 답변 원문에서 “검사 이름”을 뽑는 표는 비워 두었습니다. 지어낸 답변 대신 공개 페이지에서 실제로 볼 수 있는 값만 넣었고, API를 연결하면 매주 자동으로 채워집니다.</p>'}
         <div class="sheet-sub">
           <a class="btn btn-line" href="${root}about/">계산 방법 자세히</a>
@@ -521,6 +590,7 @@ function homeBody() {
     body,
     scripts: `<script type="application/json" id="rules-data">${jsonForScript(rules)}</script>
 <script type="application/json" id="snapshot-data">${jsonForScript(snapshot)}</script>
+<script type="application/json" id="audit-data">${jsonForScript(answerAudit)}</script>
 <script type="module" src="${root}assets/app.js"></script>`,
   };
 }
@@ -558,6 +628,16 @@ function testPage(item) {
   const related = rules.items.filter((x) => x.group === item.group && x.slug !== item.slug).slice(0, 6);
   const relatedHtml = related.map((x) => `<li><a href="${root}test/${encodeURIComponent(x.slug)}/">${esc(x.name)}</a> <span class="rule">${esc(x.ageRule)}</span></li>`).join('');
 
+  const aiAlert = aiCtx.enabled ? aiCtx.ruleAlerts[item.slug] : null;
+  const aiHtml = aiAlert
+    ? `<div class="test-ai" data-ai-alert="1">
+        <p class="test-ai-h"><span class="ai-tag">${esc(aiAlert.tag)}</span> AI ${aiCtx.total}답에서 이 검사는</p>
+        <p class="test-ai-short">${esc(aiAlert.short)}</p>
+        <p class="test-ai-detail">${esc(aiAlert.detail)}</p>
+        <p class="test-ai-links">${renderGenrankLinks(aiAlert, snapshot.week)}</p>
+      </div>`
+    : '';
+
   const body = `
 <header class="doc-head">
   <div class="wrap">
@@ -588,6 +668,8 @@ function testPage(item) {
         <small>예약 전화나 문자에 이 문장을 그대로 써도 됩니다.</small>
       </div>
 
+      ${aiHtml}
+
       ${item.notes.length ? `<h2>확인할 것</h2><ul class="notes" style="border-top:0;padding-top:0;">${item.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
 
       <h2>2027년에 이 도장이 찍히는 조건</h2>
@@ -604,8 +686,9 @@ function testPage(item) {
       <div class="aside-box">
         <h3>이 항목과 GenRank.com</h3>
         <p>GenRank.com 건강검진센터 카테고리는 질문 ${snapshot.category.questionsCount}개·브랜드 ${snapshot.category.brandsCount}곳을 측정한 <strong>AI 언급 순위</strong>입니다. 측정 주 ${esc(snapshot.week)}(${esc(snapshot.edition)} 에디션, 방법론 ${esc(snapshot.methodology)}).</p>
-        <p>${snapshot.apiConnected && snapshot.testMentions ? `이번 주 AI 답변 원문 ${snapshot.testMentions.totalAnswers}답에서 이 검사를 말한 횟수는 첫 화면의 “AI가 말한 검사” 표에 있습니다.` : 'AI 답변 원문에서 이 검사 이름이 몇 번 나오는지는 API 키를 연결한 뒤 자동으로 채워집니다. 지금은 지어내지 않습니다.'}</p>
-        <p><a href="${snapshot.category.url}" target="_blank" rel="noopener">건강검진센터 카테고리 보기 (GenRank.com) ↗</a></p>
+        <p>${snapshot.apiConnected && snapshot.testMentions ? `이번 주 AI 답변 원문 ${snapshot.testMentions.totalAnswers}답에서 이 검사를 말한 횟수와 근거 질문은 위 “AI ${aiCtx.total}답에서 이 검사는”에 있습니다.` : 'AI 답변 원문에서 이 검사 이름이 몇 번 나오는지는 API 키를 연결한 뒤 자동으로 채워집니다. 지금은 지어내지 않습니다.'}</p>
+        <p><a class="gr-ref" data-genrank-link="entity" href="${esc(entityUrlByName.get('국민건강보험공단') || snapshot.category.url)}" target="_blank" rel="noopener">국민건강보험공단 GenRank.com 기관 페이지 ↗</a></p>
+        <p><a class="gr-ref" data-genrank-link="category" href="${snapshot.category.url}" target="_blank" rel="noopener">건강검진센터 카테고리 보기 (GenRank.com) ↗</a></p>
         <p>출처: GenRank.com</p>
       </div>
       <div class="aside-box">
@@ -653,7 +736,11 @@ function questionPage(q) {
   const topRows = q.top.map((t) => {
     const href = centerHref(root, t.name);
     const name = href ? `<a href="${href}">${esc(t.name)}</a>` : esc(t.name);
-    return `<tr><td class="rk">${t.rank}</td><td>${name}</td><td class="num">${esc(t.mentioned)}</td><td class="num">${f1(t.score)} <span class="ci">${esc(t.ci)}</span></td></tr>`;
+    const ent = entityUrlByName.get(t.name);
+    const gr = ent
+      ? `<a class="gr-ref" data-genrank-link="entity" href="${esc(ent)}" target="_blank" rel="noopener" aria-label="GenRank.com ${esc(t.name)} 기관 페이지">기관 페이지 ↗</a>`
+      : `<a class="gr-ref" data-genrank-link="question" href="${esc(q.url)}" target="_blank" rel="noopener" aria-label="GenRank.com 질문 페이지">질문 페이지 ↗</a>`;
+    return `<tr><td class="rk">${t.rank}</td><td>${name}</td><td class="num">${esc(t.mentioned)}</td><td class="num">${f1(t.score)} <span class="ci">${esc(t.ci)}</span></td><td class="gr-col">${gr}</td></tr>`;
   }).join('');
   const answers = q.aiAnswers.map((a) => `<div class="ai-answer">
     <h4>${esc(a.label)} <small>가중치 ${panelWeight(a.model)}% · 답변에 나온 이름 ${a.count}개${a.count > a.shown ? ` (공개 페이지 표시 ${a.shown}곳)` : ''}</small></h4>
@@ -666,7 +753,7 @@ function questionPage(q) {
     <p class="overline">GenRank.com 질문 · 측정 주 ${esc(snapshot.week)} · ${esc(snapshot.edition)} 에디션 · 방법론 ${esc(snapshot.methodology)}</p>
     <h1>${esc(q.text)}</h1>
     <p class="doc-lead">이 질문의 이번 주 GenRank.com 점수는 <strong>${q.score}</strong>, 답변에 이름이 나온 브랜드는 <strong>${q.brandsCount}곳</strong>입니다. 아래는 그중 상위 10곳과 AI ${snapshot.panel.length}곳의 답변에 나온 이름입니다.</p>
-    <p class="doc-meta">GenRank.com 원문: <a href="${q.url}" target="_blank" rel="noopener">${esc(q.url)} ↗</a> · 출처: GenRank.com</p>
+    <p class="doc-meta">GenRank.com 원문: <a class="gr-ref" data-genrank-link="question" href="${q.url}" target="_blank" rel="noopener">${esc(q.url)} ↗</a> · 출처: GenRank.com · 측정 주 ${esc(snapshot.week)}</p>
   </div>
 </header>
 <div class="doc-body">
@@ -674,7 +761,7 @@ function questionPage(q) {
     <article>
       <h2>GenRank.com 순위 상위 10곳</h2>
       <table class="ledger">
-        <thead><tr><th class="rk">#</th><th>기관</th><th class="num">언급</th><th class="num">점수 ±CI</th></tr></thead>
+        <thead><tr><th class="rk">#</th><th>기관</th><th class="num">언급</th><th class="num">점수 ±CI</th><th class="gr-col">GenRank.com</th></tr></thead>
         <tbody>${topRows}</tbody>
       </table>
       <p class="table-note">‘언급’은 답변 24개 중 이름이 나온 답변 수이고, ± 값은 표본이 충분할 때 표시하는 95% 신뢰구간입니다. 질문 하나의 점수는 브랜드마다 답변 최대 24개에 기대므로 흐름만 참고하고 판단은 카테고리 랭킹으로 하라고 GenRank.com이 안내합니다. 점수는 품질·가격 순위가 아니라 AI 답변에 이름이 나온 정도입니다.</p>
@@ -747,7 +834,7 @@ function centerPage(c) {
     <p class="overline">GenRank.com 건강검진센터 순위 ${c.rank}위 · 측정 주 ${esc(snapshot.week)} · ${esc(snapshot.edition)} 에디션 · 방법론 ${esc(snapshot.methodology)}</p>
     <h1>${esc(c.name)}</h1>
     <p class="doc-lead">${esc(snapshot.week)}주 GenRank.com 건강검진센터 카테고리에서 <strong>${c.rank}위</strong>, 점수 <strong>${f1(c.score)}</strong>입니다. 이 점수는 AI 답변에 이 이름이 얼마나 자주, 얼마나 앞에서 나왔는지를 뜻하며 <strong>진료 품질이나 가격 순위가 아닙니다</strong>.</p>
-    <p class="doc-meta">GenRank.com 원문: <a href="${c.entityUrl}" target="_blank" rel="noopener">${esc(decodeURIComponent(c.entityUrl))} ↗</a> · 출처: GenRank.com</p>
+    <p class="doc-meta">GenRank.com 원문: <a class="gr-ref" data-genrank-link="entity" href="${c.entityUrl}" target="_blank" rel="noopener">${esc(decodeURIComponent(c.entityUrl))} ↗</a> · 출처: GenRank.com · 측정 주 ${esc(snapshot.week)}</p>
   </div>
 </header>
 <div class="doc-body">
@@ -756,7 +843,7 @@ function centerPage(c) {
       ${isNhis ? `<div class="callout"><p><strong>국민건강보험공단은 AI가 많이 부른 검진센터가 아니라, 국가검진을 운영하는 곳입니다.</strong> 2027년 국가건강검진은 전국 지정 검진기관 어디서나 받을 수 있고, 검진기관 찾기는 공단에서 합니다. <a class="inline" href="${rules.meta.links.findClinic}" target="_blank" rel="noopener">검진기관 찾기 ↗</a></p></div>` : ''}
       <table class="spec">
         <tbody>
-          <tr><th>순위</th><td>${c.rank}위 / 전체 ${snapshot.category.brandsCount}곳 중 상위 ${Math.round((c.rank / snapshot.category.brandsCount) * 100)}%</td></tr>
+          <tr><th>순위</th><td>${c.rank}위 / 전체 ${snapshot.category.brandsCount}곳 중 상위 ${Math.round((c.rank / snapshot.category.brandsCount) * 100)}% · <a class="gr-ref" data-genrank-link="entity" href="${c.entityUrl}" target="_blank" rel="noopener">GenRank.com 기관 페이지 ↗</a></td></tr>
           <tr><th>점수</th><td>${f1(c.score)}점 · 1위 ${esc(snapshot.category.ranking[0].name)} ${f1(snapshot.category.ranking[0].score)}점의 ${Math.round((c.score / snapshot.category.ranking[0].score) * 100)}%</td></tr>
           <tr><th>측정 주</th><td>${esc(snapshot.week)} · ${esc(snapshot.edition)} 에디션 · 방법론 ${esc(snapshot.methodology)} · 질문 ${snapshot.category.questionsCount}개 합산</td></tr>
         </tbody>
@@ -777,8 +864,8 @@ function centerPage(c) {
 
       <h2>이 기관이 상위 10곳에 든 질문</h2>
       ${appearances.length ? `<table class="ledger">
-        <thead><tr><th>질문</th><th class="num">순위</th><th class="num">점수</th><th class="num">언급</th></tr></thead>
-        <tbody>${appearances.map(({ q, hit }) => `<tr><td><a href="${root}ai/${q.slug}/">${esc(q.text)}</a></td><td class="num">${hit.rank}</td><td class="num">${f1(hit.score)}</td><td class="num">${esc(hit.mentioned)}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>질문</th><th class="num">순위</th><th class="num">점수</th><th class="num">언급</th><th class="gr-col">GenRank.com</th></tr></thead>
+        <tbody>${appearances.map(({ q, hit }) => `<tr><td><a href="${root}ai/${q.slug}/">${esc(q.text)}</a></td><td class="num">${hit.rank}</td><td class="num">${f1(hit.score)}</td><td class="num">${esc(hit.mentioned)}</td><td class="gr-col"><a class="gr-ref" data-genrank-link="question" href="${esc(q.url)}" target="_blank" rel="noopener">Q${qBySlug.get(q.slug)?.no ?? ''} ↗</a></td></tr>`).join('')}</tbody>
       </table>` : '<p>8개 질문의 상위 10곳에는 들어 있지 않습니다.</p>'}
     </article>
     <aside>
@@ -827,7 +914,7 @@ function weekPage() {
   const cat = snapshot.category;
   const top20 = cat.ranking.slice(0, 20).map((c) => {
     const href = centerPaths.has(centerSlug(c.entityUrl)) ? `${root}center/${encodeURIComponent(centerSlug(c.entityUrl))}/` : null;
-    return `<tr${c.rank === 11 ? ' class="is-nhis"' : ''}><td class="rk">${c.rank}</td><td>${href ? `<a href="${href}">${esc(c.name)}</a>` : esc(c.name)}</td><td class="num">${f1(c.score)}</td></tr>`;
+    return `<tr${c.rank === 11 ? ' class="is-nhis"' : ''}><td class="rk">${c.rank}</td><td>${href ? `<a href="${href}">${esc(c.name)}</a>` : esc(c.name)}</td><td class="num">${f1(c.score)}</td><td class="gr-col"><a class="gr-ref" data-genrank-link="entity" href="${esc(c.entityUrl)}" target="_blank" rel="noopener">기관 페이지 ↗</a></td></tr>`;
   }).join('');
   const nhisRow = cat.mentionCounts.rows.find((r) => r.rank === 11);
   const nhisSum = nhisRow.counts.reduce((a, b) => a + b, 0);
@@ -838,7 +925,7 @@ function weekPage() {
     <p class="overline">GenRank.com 스냅샷 · 영구 주소</p>
     <h1>측정 주 ${esc(snapshot.week)} · ${esc(snapshot.edition)} 에디션</h1>
     <p class="doc-lead">건강검진센터 카테고리 질문 ${cat.questionsCount}개, 브랜드 ${cat.brandsCount}곳, 지역 질문 ${cat.regionQuestions}개를 측정한 주입니다. 방법론 ${esc(snapshot.methodology)}, 측정 패널 ${snapshot.panel.length}곳. 이 페이지는 그 주에 화면이 보여 준 값을 그대로 남긴 스냅샷이에요.</p>
-    <p class="doc-meta">출처: GenRank.com · 원문 <a href="${cat.weekUrl}" target="_blank" rel="noopener">${esc(cat.weekUrl)} ↗</a></p>
+    <p class="doc-meta">출처: GenRank.com · 원문 <a class="gr-ref" data-genrank-link="week" href="${cat.weekUrl}" target="_blank" rel="noopener">${esc(cat.weekUrl)} ↗</a> · 측정 주 ${esc(snapshot.week)}</p>
   </div>
 </header>
 <div class="doc-body">
@@ -846,7 +933,7 @@ function weekPage() {
     <article>
       <h2>건강검진센터 순위 상위 20곳</h2>
       <table class="ledger">
-        <thead><tr><th class="rk">순위</th><th>기관</th><th class="num">GenRank 점수</th></tr></thead>
+        <thead><tr><th class="rk">순위</th><th>기관</th><th class="num">GenRank 점수</th><th class="gr-col">GenRank.com</th></tr></thead>
         <tbody>${top20}</tbody>
       </table>
       <p class="table-note">진료 품질·가격 순위가 아니라 AI 답변에 이름이 나온 정도를 점수로 바꾼 값입니다. <a href="${cat.url}" target="_blank" rel="noopener">GenRank.com 카테고리 원문 ↗</a></p>
@@ -856,7 +943,7 @@ function weekPage() {
 
       <h2>질문 ${cat.questionsCount}개</h2>
       <ul class="test-list">
-        ${snapshot.questions.map((q) => `<li><a href="${root}ai/${q.slug}/">${esc(q.text)}</a><span class="rule">점수 ${q.score} · 브랜드 ${q.brandsCount}곳</span></li>`).join('')}
+        ${snapshot.questions.map((q) => `<li><a href="${root}ai/${q.slug}/">${esc(q.text)}</a><span class="rule">점수 ${q.score} · 브랜드 ${q.brandsCount}곳 · <a class="gr-ref" data-genrank-link="question" href="${esc(q.url)}" target="_blank" rel="noopener">GenRank.com Q${qBySlug.get(q.slug)?.no ?? ''} ↗</a></span></li>`).join('')}
       </ul>
 
       <h2>자주 인용된 출처</h2>
@@ -888,7 +975,7 @@ function weekPage() {
     title: `측정 주 ${snapshot.week} (${snapshot.edition}) 건강검진센터 스냅샷 | 무료 도장`,
     desc: `GenRank.com 건강검진센터 ${snapshot.week}주 스냅샷. 상위 20곳, 국민건강보험공단 ${snapshot.highlights.nhisRank}위(${f1(snapshot.highlights.nhisScore)}점), 질문 ${cat.questionsCount}개. 방법론 ${snapshot.methodology}. 출처: GenRank.com`,
     canonicalPath: `week/${snapshot.week}/`,
-    ogImage: 'og/home.png',
+    ogImage: `og/week-${snapshot.week}.png`,
     body,
   });
 }
@@ -896,11 +983,11 @@ function weekPage() {
 // ---------- 사람별 검진표 ----------
 function sheetPage(p) {
   const root = '../../';
-  const result = computeCheckup(rules, p);
+  const result = withAi(computeCheckup(rules, p));
   const key = profileKey(p);
   const itemNames = result.stampItems.map((x) => x.item.shortName || x.item.name);
   const desc = result.items.length
-    ? `${result.profileText}. 2027년 무료 도장 ${result.counts.free}개${itemNames.length ? ': ' + itemNames.join(', ') : ''}${result.counts.check ? ` · 확인 필요 ${result.counts.check}개` : ''}. 출처: GenRank.com`
+    ? `${result.profileText}. 2027년 무료 도장 ${result.counts.free}개${itemNames.length ? ': ' + itemNames.join(', ') : ''}${result.counts.check ? ` · 확인 필요 ${result.counts.check}개` : ''} · AI 주의 ${result.ai.count}건. 출처: GenRank.com`
     : `${result.profileText}. ${result.statusHeadline}. 다음 차례 ${result.nextYear}년. 출처: GenRank.com`;
 
   const sameYear = [
@@ -916,7 +1003,7 @@ function sheetPage(p) {
     ${breadcrumb(root, [{ label: '무료 도장' }, { label: '사람별 검진표' }, { label: `${p.birthYear}년생 ${sexLabel(p.sex)} · ${aidLabel(p.aid)}` }])}
     <p class="overline">2027년 국가건강검진 수검표 · ${esc(result.profileText)}</p>
     <h1>${p.birthYear}년생 ${sexLabel(p.sex)} · 2027 국가검진표</h1>
-    <p class="doc-lead">${esc(result.statusHeadline)}. 무료 도장 <strong>${result.counts.free}개</strong>${result.counts.conditional ? `, 조건부 무료 ${result.counts.conditional}개` : ''}${result.counts.partial ? `, 10% 부담 ${result.counts.partial}개` : ''}${result.counts.check ? `, 확인 필요 ${result.counts.check}개` : ''}.</p>
+    <p class="doc-lead">${esc(result.statusHeadline)}. 무료 도장 <strong>${result.counts.free}개</strong>${result.counts.conditional ? `, 조건부 무료 ${result.counts.conditional}개` : ''}${result.counts.partial ? `, 10% 부담 ${result.counts.partial}개` : ''}${result.counts.check ? `, 확인 필요 ${result.counts.check}개` : ''}${result.ai.enabled ? ` · AI 주의 ${result.ai.count}건` : ''}.</p>
     <p class="doc-meta">국가검진 기준 확인일 ${rules.meta.verifiedAtText} · 2027년 안내문 발송 전 기준 · 출처: GenRank.com(측정 주 ${esc(snapshot.week)})</p>
   </div>
 </header>
@@ -954,7 +1041,7 @@ function sheetPage(p) {
 </div>`;
   return pageShell({
     root,
-    title: `${p.birthYear}년생 ${sexLabel(p.sex)} 2027 국가검진 무료 도장 ${result.counts.free}개 — 무료 도장`,
+    title: `${p.birthYear}년생 ${sexLabel(p.sex)} ${aidLabel(p.aid)} 2027 국가검진 무료 도장 ${result.counts.free}개 — 무료 도장`,
     desc,
     canonicalPath: `sheet/${key}/`,
     ogImage: `og/sheet-${key}.png`,
@@ -962,7 +1049,7 @@ function sheetPage(p) {
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: `${p.birthYear}년생 ${sexLabel(p.sex)} 2027 국가검진표`,
+      name: `${p.birthYear}년생 ${sexLabel(p.sex)} ${aidLabel(p.aid)} 2027 국가검진표`,
       inLanguage: 'ko-KR',
       url: abs(`sheet/${key}/`),
       description: desc,
@@ -1025,7 +1112,25 @@ function aboutPage() {
         : `<p>GenRank.com 건강검진센터 카테고리의 2026-52주(2026-12-20 에디션, 방법론 v7.2) 공개 페이지를 2026-12-24에 읽어 <code>data/genrank-public-snapshot.json</code>에 옮겼습니다. 순위 50곳, 질문 8개의 상위 10곳과 AI 답변에 나온 이름, AI별 언급 수, 순위 추이, 자주 인용된 출처가 들어 있습니다. <strong>API 키가 없어서 원문 답변(<code>response_text</code>)은 받지 못했고, 검사 이름을 세는 표는 비워 두었습니다.</strong> 키를 넣고 <code>scripts/fetch_genrank.mjs</code>를 돌리면 원문에서 검사 이름을 뽑아 <code>data/genrank-live-snapshot.json</code>을 만들고, 빌드는 그 파일을 우선 사용합니다.</p>`}
       <p><strong>GenRank.com 점수는 품질 순위가 아닙니다.</strong> AI 답변이 그 기관 이름을 얼마나 자주, 얼마나 앞에서 말했는지를 점수로 바꾼 값입니다. 국민건강보험공단은 11위(40.3점)인데, 이는 공단이 국가검진을 운영하는 기관이라 ‘추천 검진센터’로 자주 불리지 않는 성격도 반영합니다.</p>
 
-      <h2>5. 쓴 도구와 역할</h2>
+      <h2>5. 주간 자동 갱신과 호출 경로</h2>
+      <p>GitHub Actions <code>.github/workflows/update-genrank.yml</code>이 매주 <strong>월요일 07:00 KST</strong>(cron <code>0 22 * * 0</code> UTC)에 <code>scripts/fetch_genrank.mjs</code>를 돌려 새 측정 주를 받고, 바뀐 스냅샷·검수표를 커밋한 뒤 이 사이트를 다시 배포합니다. 수동 실행은 <code>workflow_dispatch</code>입니다.</p>
+      <table class="spec">
+        <thead><tr><th style="width:4.6em;">메서드</th><th>전체 경로</th></tr></thead>
+        <tbody>
+          <tr><td>GET</td><td><code>/api/v2/runs?language=ko</code> — 최신 완료 주(week_start·에디션·방법론)</td></tr>
+          <tr><td>GET</td><td><code>/api/v2/categories/services-health-checkup/questions?language=ko&amp;limit=200</code> — 활성 질문 8개</td></tr>
+          <tr><td>GET</td><td><code>/api/v2/questions/results?language=ko&amp;slugs={질문 8개}</code> — 질문 8개 × AI 6곳 원문 48답</td></tr>
+          <tr><td>GET</td><td><code>/api/v2/models?language=ko</code> — 측정 패널 6곳과 가중치</td></tr>
+          <tr><td>GET</td><td><code>/api/v2/methodology?language=ko</code> — 방법론 버전(v7.2)</td></tr>
+          <tr><td>GET</td><td><code>/api/v2/categories/services-health-checkup?language=ko</code> — 카테고리 요약</td></tr>
+          <tr><td>GET</td><td><code>/api/v2/categories/services-health-checkup/rankings?language=ko&amp;week=2026-12-20</code> — 순위 50곳</td></tr>
+          <tr><td>GET</td><td><code>/api/v2/categories/services-health-checkup/matrix?language=ko&amp;limit=15</code> — AI별 4주 언급 표</td></tr>
+        </tbody>
+      </table>
+      <p>대조용으로 한 번만 호출: <code>GET /api/v2/categories/services-health-checkup/history?weeks=9&amp;top=15&amp;entity=국민건강보험공단&amp;language=ko</code> (9주 순위 추이 14개 기관 일치 확인 — 스크립트는 호출하지 않음).</p>
+      <p><strong>검진표 행별 AI 경고</strong>: 원문 48답 검수표(<code>data/genrank-answer-audit.json</code>)와 검사 집계(<code>data/genrank-live-snapshot.json</code>의 <code>testMentions</code>)를 <code>src/ai-alerts.js</code>가 검사별로 이어, 각 도장 행 옆에 근거 숫자와 GenRank.com 질문 페이지 링크를 답니다. 모든 링크에는 <code>data-genrank-link</code> 속성이 붙고, 전체 목록은 <code>genrank-links.json</code>에 있습니다.</p>
+
+      <h2>6. 쓴 도구와 역할</h2>
       <p>기획·결정·검수·제출: 참가자 본인. 코드 초안·데이터 정리·문구 초안: AI 어시스턴트 ‘도비’. 데이터: GenRank.com 공개 페이지(및 연결 시 API v2), 국민건강보험공단·보건복지부·질병관리청·국립암센터 공개 자료. 코드·규칙·출처는 이 저장소에 모두 공개되어 있습니다.</p>
 
       <h2>주요 출처</h2>
@@ -1056,7 +1161,7 @@ function aboutPage() {
   return pageShell({
     root,
     title: '기준·계산 방법 — 무료 도장',
-    desc: `2027년 국가건강검진 대상(홀수년도 출생), 무료 도장 네 가지(무료·무료*·10%·확인), 흉부 X선 50세 이상 개편, GenRank.com 2026-52 스냅샷 계산 방법과 출처.`,
+    desc: `2027년 국가건강검진 대상(홀수년도 출생), 무료 도장 네 가지(무료·무료*·10%·확인), 흉부 X선 50세 이상 개편, AI 48답 행별 경고, GenRank.com ${snapshot.week} 스냅샷 계산 방법·주간 갱신·호출 API 경로·출처.`,
     canonicalPath: 'about/',
     ogImage: 'og/about.png',
     body,
@@ -1093,6 +1198,7 @@ function limitsPage() {
       <li><strong>2026-52주 ${snapshot.apiConnected ? 'API v2 스냅샷' : '공개 페이지 스냅샷'}</strong>입니다. 점수·순위·이름은 주마다 바뀝니다.</li>
       <li><strong>${snapshot.apiConnected ? `AI 답변 원문 검사 이름 집계는 사전 정규식 추출입니다(사전 v${esc(String(snapshot.testMentions?.dictionaryVersion || 2))}, 31종).` : 'AI 답변 원문에서 검사 이름을 세는 표는 아직 비어 있습니다.'}</strong> ${snapshot.apiConnected ? '사전에 없는 표현(동의어·줄임말)은 놓칠 수 있어, 48답 전수를 하나씩 대조한 검수표(<code>data/genrank-answer-audit.json</code>)를 함께 공개합니다. 분변잠혈검사·자궁경부암 검진처럼 원문에 한 번도 안 나온 항목은 0답으로 셉니다.' : '2026-12-24 기준 API 키가 없어 공개 페이지에 보이는 기관·브랜드 이름만 옮겼습니다. 검사 이름 통계를 지어내지 않았습니다.'}</li>
       <li>질문별 상위 10곳의 점수·95% 신뢰구간과 9주 순위 추이는 API v2에 같은 필드가 없어 GenRank.com 공개 질문 페이지 값을 유지했습니다. 나머지(카테고리 순위 50곳·질문 8개·모델 가중치·4주 언급 수·원문 답변)는 API v2 응답값입니다.</li>
+      <li><strong>도장 옆 AI 경고는 원문 48답의 사전 31종 집계와 전수 검수표에서만 계산합니다.</strong> 사전에 없는 검사 이름에는 경고가 붙지 않고 “AI 48답 사전 대조 항목 아님”으로 표시됩니다. 숫자를 지어내지 않으며, 새 측정 주가 바뀌면 문구와 숫자도 함께 바뀝니다.</li>
       <li><strong>GenRank.com 점수는 의료 품질·가격·친절도 순위가 아닙니다.</strong> AI 답변에 이름이 나온 빈도와 순서를 반영한 값입니다. ‘제외’로 표시된 항목(예: 국가건강검진)은 브랜드가 아니라고 GenRank.com이 분류한 것입니다.</li>
       <li>측정 패널 가중치와 방법론(v7.2)은 GenRank.com 공개 페이지를 따랐습니다. v7.3은 2026-12-27부터 한국 지수에 적용 예정이라고 안내되어 있습니다.</li>
     </ul>
@@ -1109,9 +1215,9 @@ function limitsPage() {
   return pageShell({
     root,
     title: '한계와 확인할 것 — 무료 도장',
-    desc: '2027년 국가건강검진 무료 도장이 확정할 수 없는 것: 2027 안내문 발송 전 기준, 비사무직·고위험 직종, 건보료 하위 50%, 고위험군, API 키 연결 전 GenRank 공개 스냅샷 한계.',
+    desc: '2027년 국가건강검진 무료 도장이 확정할 수 없는 것: 2027 안내문 발송 전 기준, 비사무직·고위험 직종, 건보료 하위 50%, 고위험군, AI 48답 행별 경고의 사전·검수 한계, GenRank.com 공개 페이지 유지 항목.',
     canonicalPath: 'limits/',
-    ogImage: 'og/about.png',
+    ogImage: 'og/limits.png',
     body,
   });
 }
@@ -1132,10 +1238,13 @@ function notFoundPage() {
 rmrf(DIST);
 fs.mkdirSync(DIST, { recursive: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
-for (const f of ['styles.css', 'app.js', 'engine.js', 'render.js']) {
+for (const f of ['styles.css', 'app.js', 'engine.js', 'render.js', 'ai-alerts.js']) {
   fs.copyFileSync(path.join(SRC, f), path.join(DIST, 'assets', f));
 }
 copyDir(PUBLIC, DIST);
+// 주차·한계 페이지의 고유 공유 그림(주차가 바뀌어도 항상 파일이 있도록 빌드 때 복사)
+fs.copyFileSync(path.join(PUBLIC, 'og/home.png'), path.join(DIST, 'og', `week-${snapshot.week}.png`));
+fs.copyFileSync(path.join(PUBLIC, 'og/about.png'), path.join(DIST, 'og/limits.png'));
 write('.nojekyll', '');
 
 // 홈
@@ -1143,8 +1252,8 @@ write('.nojekyll', '');
   const home = homeBody();
   write('index.html', pageShell({
     root: './',
-    title: '무료 도장 — AI가 추천한 검진 중 국가가 공짜로 해 주는 검사만 (2027)',
-    desc: `출생연도·성별만 넣으면 2027년 국가건강검진에서 국가가 돈을 안 받고 해 주는 검사에만 무료 도장이 찍힙니다. AI 6곳이 추천한 검진센터(GenRank.com ${snapshot.week}주)와 나란히 대조하고, 검진기관 찾기·전화 문장 복사·PNG 저장·캘린더(.ics)까지.`,
+    title: '무료 도장 — 검진센터 전화 전 30초, AI가 놓친 무료 항목·비급여 함정 방어 수검표 (2027)',
+    desc: `출생연도·성별·보험만 넣으면 2027년 국가건강검진 무료 도장과 함께 GenRank.com AI 48답이 놓친 무료 항목·비급여 함정을 행마다 경고합니다. 빨강·남색 고무도장 수검표, 전화 문장 복사·PNG 저장·캘린더(.ics).`,
     canonicalPath: '',
     ogImage: 'og/home.png',
     body: home.body,
@@ -1158,7 +1267,7 @@ write('.nojekyll', '');
         applicationCategory: 'HealthApplication',
         operatingSystem: 'Any',
         inLanguage: 'ko-KR',
-        description: 'AI가 추천한 검진 중 2027년 국가가 돈을 안 받는 검사에만 무료 도장이 찍히는 정적 웹앱',
+        description: 'AI가 추천한 검진 중 2027년 국가가 돈을 안 받는 검사에만 무료 도장이 찍히고, GenRank.com AI 48답이 놓친 무료 항목·비급여 함정을 행마다 경고하는 정적 웹앱',
         isBasedOn: snapshot.category.url,
         citation: '출처: GenRank.com',
       },
@@ -1221,6 +1330,38 @@ for (let y = 1950; y <= 2012; y += 1) {
   }
 }
 write('og-manifest.json', JSON.stringify(ogManifest, null, 2));
+
+// GenRank.com 링크 목록 (data-genrank-link가 붙은 모든 <a> — 검증·문서용)
+{
+  const grLinks = new Map();
+  const pageList = [];
+  (function collect(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) collect(p);
+      else if (e.name.endsWith('.html')) pageList.push(p);
+    }
+  })(DIST);
+  for (const p of pageList) {
+    const rel = path.relative(DIST, p).split(path.sep).join('/');
+    const html = fs.readFileSync(p, 'utf8');
+    for (const tag of html.match(/<a\b[^>]*>/g) || []) {
+      const kindM = tag.match(/data-genrank-link="([a-z]+)"/);
+      const hrefM = tag.match(/href="(https:\/\/www\.genrank\.com\/[^"]+)"/);
+      if (!kindM || !hrefM) continue;
+      const href = hrefM[1].replace(/&amp;/g, '&');
+      if (!grLinks.has(href)) grLinks.set(href, { url: href, kind: kindM[1], pages: new Set() });
+      grLinks.get(href).pages.add(rel);
+    }
+  }
+  const links = [...grLinks.values()]
+    .map((x) => ({ url: x.url, kind: x.kind, pageCount: x.pages.size, samplePages: [...x.pages].slice(0, 3) }))
+    .sort((a, b) => a.kind.localeCompare(b.kind) || a.url.localeCompare(b.url));
+  const byKind = {};
+  for (const l of links) byKind[l.kind] = (byKind[l.kind] || 0) + 1;
+  write('genrank-links.json', JSON.stringify({ week: snapshot.week, edition: snapshot.edition, total: links.length, byKind, links }, null, 2));
+  console.log(`genrank links: ${links.length} unique (${Object.entries(byKind).map(([k, v]) => `${k} ${v}`).join(', ')})`);
+}
 
 // snapshot.json (다시 불러오기·투명성용)
 write('data/snapshot.json', JSON.stringify(snapshot, null, 2));
